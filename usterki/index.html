@@ -44,7 +44,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
   <main class="home-main">
     <button class="big-add" id="btnNewProject">
       <span class="plus">+</span>
-      <span><b>Nowy projekt</b><br><small>Wgraj PDF z rysunkiem</small></span>
+      <span><b>Nowy projekt</b><br><small>Wgraj PDF z rysunkiem lub zacznij na czystej kartce</small></span>
     </button>
     <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden>
     <div class="home-row"><button class="btn ghost import-btn" id="btnImport">📂 Wczytaj projekt z kopii</button><button class="btn ghost import-btn" id="btnContractors">👷 Wykonawcy</button></div>
@@ -408,6 +408,23 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <div class="ind-list">
         <div class="ind" role="button" data-kind="defects"><span class="ii">⚠️</span><span class="it"><b>Raport usterkowy</b><br><small>Zdjęcia usterek z numerami, statusem „do usunięcia”, terminami i tabelą zestawienia.</small></span></div>
         <div class="ind" role="button" data-kind="visit"><span class="ii">📋</span><span class="it"><b>Raport z wizyty</b><br><small>Zdjęcia i uwagi z wizyty na budowie, np. BHP. Bez statusów, terminów i tabeli usterek.</small></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: SKĄD RYSUNEK ============ -->
+<div id="srcSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Na czym zaznaczać punkty?</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="ind-list">
+        <div class="ind" role="button" id="srcPdf"><span class="ii">📄</span><span class="it"><b>Rysunek z pliku PDF</b><br><small>Wgraj projekt lub rzut i zaznaczaj punkty na rysunku.</small></span></div>
+        <div class="ind" role="button" data-blank="p"><span class="ii">⬜</span><span class="it"><b>Czysta kartka (pionowo)</b><br><small>Bez PDF-a: pusta kartka A4, na której przytrzymujesz palcem i dodajesz punkty.</small></span></div>
+        <div class="ind" role="button" data-blank="l"><span class="ii">▭</span><span class="it"><b>Czysta kartka (poziomo)</b><br><small>To samo, ale kartka A4 ułożona poziomo.</small></span></div>
       </div>
     </div>
   </div>
