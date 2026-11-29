@@ -387,3 +387,8 @@ html.i18n-wait body{visibility:hidden}
 
 /* Raport z wizyty: ukrywamy elementy tylko dla usterek */
 body.kind-visit .only-defects{display:none!important}
+
+.photo-busy{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));transform:translate(-50%,0);background:#1b2430;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;display:none;align-items:center;gap:10px;z-index:101;border:1px solid var(--mint-d)}
+.photo-busy.show{display:flex}
+.photo-busy .spin{width:16px;height:16px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:pbspin .8s linear infinite}
+@keyframes pbspin{to{transform:rotate(360deg)}}
