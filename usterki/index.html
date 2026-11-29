@@ -293,6 +293,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <label class="lbl" for="psModules" id="psModulesLbl">Rodzaje modułów <small>(jeden w linii)</small></label>
       <textarea id="psModules" rows="2"></textarea>
       <hr>
+      <button class="btn ghost" id="psShare" style="width:100%;margin-bottom:10px">👥 Udostępnij współpracownikom</button>
       <button class="btn ghost" id="psArchive" style="width:100%;margin-bottom:10px">📦 Przenieś do archiwum</button>
       <button class="btn danger ghost" id="psDelete">Usuń projekt z tego urządzenia</button>
     </div>
@@ -471,6 +472,23 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     <div class="sheet-foot">
       <button class="btn ghost" data-close>Anuluj</button>
       <button class="btn big danger-solid" id="delGo">Usuń</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: UDOSTĘPNIANIE PROJEKTU ============ -->
+<div id="shareSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Udostępnij współpracownikom</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p id="shText"></p>
+      <p class="small-note"><b>Ważne:</b> każdy pracuje na własnej kopii. Zmiany nie łączą się same, a plik z nowszymi zmianami trzeba przesłać dalej ręcznie. Jeśli potrzebujesz wspólnej pracy na żywo, to wersja firmowa „Zespół” (wkrótce).</p>
+      <p class="cs-status" id="shInfo"></p>
+      <button class="btn primary big" id="shSend">👥 Wyślij plik projektu</button>
+      <button class="btn danger ghost" id="shOff" style="width:100%;margin-top:10px">Wyłącz udostępnianie</button>
     </div>
   </div>
 </div>
