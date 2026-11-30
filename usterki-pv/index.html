@@ -323,12 +323,24 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <label class="check"><input type="checkbox" id="asSafe"> Tryb oszczędny <small>(mniej pamięci: rysunek mniej ostry przy zbliżeniu; włącz, jeśli aplikacja się zawiesza)</small></label>
       <button class="btn" id="asFeedback" type="button" style="width:100%;margin-top:8px">💬 Zgłoś problem lub pomysł</button>
       <button class="btn hidden" id="asLic" type="button" style="width:100%;margin-top:8px"></button>
+      <button class="btn hidden" id="asTeam" type="button" style="width:100%;margin-top:8px"></button>
       <p class="small-note">Wersja <span id="appVersion"></span></p>
       <p class="small-note">© Julia Błaż. Wszelkie prawa zastrzeżone. Aplikacja jest chroniona prawem autorskim — kopiowanie, modyfikowanie, rozpowszechnianie lub odsprzedaż jej kodu albo wyglądu bez pisemnej zgody autorki jest zabronione.</p>
     </div>
     <div class="sheet-foot">
       <button class="btn primary big" id="asSave">Zapisz</button>
     </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: KONTO FIRMOWE (Zespół) ============ -->
+<div id="teamSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Konto firmowe</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body" id="teamBody"></div>
   </div>
 </div>
 
@@ -453,6 +465,11 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     <div class="sheet-body">
       <p class="small-note">Wpisz nazwę budowy lub zostaw podpowiedź z nazwy pliku. Zmienisz ją później w ⚙︎ projektu.</p>
       <input id="newProjName" type="text" maxlength="120" autocomplete="off" placeholder="Nazwa projektu">
+      <div id="newProjMode" class="hidden" style="margin-top:12px">
+        <label style="display:block;margin:6px 0"><input type="radio" name="newProjMode" id="newProjModeTeam" checked> <span id="newProjModeTeamLabel"></span></label>
+        <label style="display:block;margin:6px 0"><input type="radio" name="newProjMode" id="newProjModePrivate"> <span>🔒 Prywatny (tylko na tym urządzeniu)</span></label>
+        <p class="small-note">Projekty w trybie firmowym widzi administrator Twojej firmy.</p>
+      </div>
       <button id="newProjOk" class="btn" type="button" style="margin-top:12px;width:100%">Utwórz projekt</button>
     </div>
   </div>
