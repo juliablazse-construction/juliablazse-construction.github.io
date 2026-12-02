@@ -619,7 +619,9 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
     </div>
     <div class="sheet-body">
-      <p class="small-note" style="margin-top:0">Twoja baza wykonawców ze wszystkich budów. Podpowiadają się w każdym projekcie i w każdej usterce.</p>
+      <p class="small-note" style="margin-top:0">Twoja baza wykonawców, osobna dla każdej branży. Wybierz branżę: widzisz jej wykonawców i do niej dodajesz nowych. Podpowiadają się w projektach i usterkach tej branży.</p>
+      <label class="lbl" for="csInd">Branża</label>
+      <select id="csInd"></select>
       <div class="add-row"><input id="csIn" type="text" placeholder="nazwa wykonawcy" autocomplete="off"><button type="button" class="plus-btn" id="csAdd" aria-label="Dodaj wykonawcę">+</button></div>
       <div class="clist" id="csList"></div>
     </div>
