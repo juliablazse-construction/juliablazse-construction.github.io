@@ -47,7 +47,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <span><b>Nowy projekt</b><br><small>Wgraj PDF z rysunkiem lub zacznij na czystej kartce</small></span>
     </button>
     <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden>
-    <div class="home-row"><button class="btn ghost import-btn" id="btnImport">📂 Wczytaj projekt z kopii</button><button class="btn ghost import-btn" id="btnContractors">👷 Wykonawcy</button></div>
+    <div class="home-row"><button class="btn ghost import-btn" id="btnImport">📂 Wczytaj projekt z kopii</button><button class="btn ghost import-btn" id="btnContractors">👷 Wykonawcy</button><button class="btn ghost import-btn" id="btnCatBase">🏷 Kategorie</button></div>
     <input type="file" id="backupInput" hidden>
     <h2 class="section-title">Projekty</h2>
     <div id="projectList" class="project-list"></div>
@@ -287,6 +287,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <div class="sugg" id="psContractorsSugg"></div>
       <label class="lbl">Kategorie usterek <small>(stuknij kolor, żeby go zmienić)</small></label>
       <div id="psCats" class="cat-edit"></div>
+      <div class="sugg" id="psCatBase"></div>
       <button class="btn ghost" id="psAddCat" style="width:100%;margin-top:8px">+ Dodaj kategorię</button>
       <label class="lbl" for="psTables" id="psTablesLbl">Rodzaje stołów <small>(jeden w linii — pojawią się jako podpowiedzi)</small></label>
       <textarea id="psTables" rows="3"></textarea>
@@ -322,7 +323,6 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <p class="small-note" id="asStorage"></p>
       <p class="small-note">Wszystkie dane (rysunki, zdjęcia, usterki) są zapisywane tylko na tym urządzeniu. Kopię całego projektu zapisujesz na swoim dysku przyciskiem 💾 w projekcie, a raporty przyciskiem „Udostępnij”.</p>
       <label class="check"><input type="checkbox" id="asSafe"> Tryb oszczędny <small>(mniej pamięci: rysunek mniej ostry przy zbliżeniu; włącz, jeśli aplikacja się zawiesza)</small></label>
-      <button class="btn ghost" id="asMyCats" type="button" style="width:100%;margin-top:8px">🏷 Moje kategorie usterek</button>
       <button class="btn" id="asFeedback" type="button" style="width:100%;margin-top:8px">💬 Zgłoś problem lub pomysł</button>
       <button class="btn hidden" id="asLic" type="button" style="width:100%;margin-top:8px"></button>
       <button class="btn hidden" id="asTeam" type="button" style="width:100%;margin-top:8px"></button>
@@ -335,7 +335,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
   </div>
 </div>
 
-<!-- ============ ARKUSZ: MOJE KATEGORIE (ustawienia aplikacji) ============ -->
+<!-- ============ ARKUSZ: BAZA KATEGORII (ekran główny) ============ -->
 <div id="myCatSheet" class="sheet">
   <div class="sheet-card">
     <div class="sheet-head">
@@ -343,13 +343,12 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
     </div>
     <div class="sheet-body">
-      <p class="small-note">Ułóż swoją listę kategorii dla wybranej branży. Od tej listy będzie zaczynał każdy NOWY projekt tej branży na tym telefonie. Istniejące projekty się nie zmieniają (ich listę zmieniasz w ⚙ projektu).</p>
+      <p class="small-note">To Twoja baza własnych kategorii, osobna dla każdej branży (jak baza wykonawców). Nowy projekt zaczyna z kategoriami domyślnymi, a kategorię z bazy dodajesz do projektu jednym dotknięciem w ⚙ projektu. Każdy projekt ma własną listę: usunięcie kategorii w bazie albo w innym projekcie nie zmienia pozostałych projektów.</p>
       <label class="lbl" for="mcInd">Branża</label>
       <select id="mcInd"></select>
       <p class="small-note" id="mcState"></p>
       <div id="mcList" class="cat-edit"></div>
-      <button class="btn ghost" id="mcAdd" type="button" style="width:100%;margin-top:8px">+ Dodaj kategorię</button>
-      <button class="btn ghost" id="mcReset" type="button" style="width:100%;margin-top:8px">Przywróć domyślne kategorie</button>
+      <button class="btn ghost" id="mcAdd" type="button" style="width:100%;margin-top:8px">+ Dodaj kategorię do bazy</button>
     </div>
     <div class="sheet-foot">
       <button class="btn primary big" id="mcSave" type="button">Zapisz</button>
@@ -483,12 +482,12 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
 <div id="rememberSheet" class="sheet">
   <div class="sheet-card">
     <div class="sheet-head">
-      <h3>Zapamiętać kategorię?</h3>
+      <h3>Zapisać w bazie kategorii?</h3>
     </div>
     <div class="sheet-body">
       <p><b id="rememberName"></b></p>
-      <p>Zapamiętać tę kategorię na stałe? Będzie od razu w każdym NOWYM projekcie tej branży.</p>
-      <p class="small-note">Wybierz „Nie”, jeśli kategoria ma być tylko w tym projekcie. Listę zmienisz w ⚙ Ustawienia → Moje kategorie usterek.</p>
+      <p>Zapisać tę kategorię w swojej bazie? W nowym projekcie tej branży dodasz ją jednym dotknięciem w ⚙ projektu.</p>
+      <p class="small-note">„Nie” = kategoria zostaje tylko w tym projekcie. Bazę zmienisz na ekranie głównym (🏷 Kategorie).</p>
     </div>
     <div class="sheet-foot">
       <button class="btn ghost big" id="rememberNo" type="button">Nie</button>
