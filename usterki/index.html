@@ -479,6 +479,24 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
   </div>
 </div>
 
+<!-- ============ ARKUSZ: PYTANIE TAK / NIE (zapamiętanie kategorii) ============ -->
+<div id="rememberSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Zapamiętać kategorię?</h3>
+    </div>
+    <div class="sheet-body">
+      <p><b id="rememberName"></b></p>
+      <p>Zapamiętać tę kategorię na stałe? Będzie od razu w każdym NOWYM projekcie tej branży.</p>
+      <p class="small-note">Wybierz „Nie”, jeśli kategoria ma być tylko w tym projekcie. Listę zmienisz w ⚙ Ustawienia → Moje kategorie usterek.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn ghost big" id="rememberNo" type="button">Nie</button>
+      <button class="btn primary big" id="rememberYes" type="button">Tak</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ ARKUSZ: WŁASNE KATEGORIE (branża ogólna) ============ -->
 <div id="ownCatSheet" class="sheet">
   <div class="sheet-card">
