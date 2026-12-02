@@ -478,20 +478,22 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
   </div>
 </div>
 
-<!-- ============ ARKUSZ: PYTANIE TAK / NIE (zapamiętanie kategorii) ============ -->
-<div id="rememberSheet" class="sheet">
+<!-- ============ ARKUSZ: DODAJ KATEGORIĘ DO PROJEKTU ============ -->
+<div id="addCatSheet" class="sheet">
   <div class="sheet-card">
     <div class="sheet-head">
-      <h3>Zapisać w bazie kategorii?</h3>
+      <h3>Dodaj kategorię do projektu</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
     </div>
     <div class="sheet-body">
-      <p><b id="rememberName"></b></p>
-      <p>Zapisać tę kategorię w swojej bazie? W nowym projekcie tej branży dodasz ją jednym dotknięciem w ⚙ projektu.</p>
-      <p class="small-note">„Nie” = kategoria zostaje tylko w tym projekcie. Bazę zmienisz na ekranie głównym (🏷 Kategorie).</p>
-    </div>
-    <div class="sheet-foot">
-      <button class="btn ghost big" id="rememberNo" type="button">Nie</button>
-      <button class="btn primary big" id="rememberYes" type="button">Tak</button>
+      <div id="acBaseWrap">
+        <label class="lbl">Z Twojej bazy kategorii <small>(dotknij, aby dodać do tego projektu)</small></label>
+        <div class="cats" id="acBase"></div>
+      </div>
+      <label class="lbl" for="acName">Nowa kategoria tylko w tym projekcie</label>
+      <input id="acName" type="text" maxlength="60" autocomplete="off" placeholder="nazwa kategorii">
+      <button class="btn primary" id="acAdd" type="button" style="width:100%;margin-top:8px">Dodaj</button>
+      <p class="small-note">Kategorie na stałe (do nowych projektów) dodajesz na ekranie głównym: 🏷 Kategorie.</p>
     </div>
   </div>
 </div>
