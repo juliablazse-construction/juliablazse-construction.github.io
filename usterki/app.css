@@ -100,6 +100,11 @@ input:focus,textarea:focus{outline:2px solid var(--accent2);border-color:transpa
 .photos .ph{position:relative;flex:none}
 .photos img{height:150px;max-width:240px;object-fit:cover;border-radius:10px;display:block;background:#eee}
 .photos .rm{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px}
+.photos.multi{flex-direction:column;overflow-x:visible}
+.photos.multi .ph{width:100%}
+.photos.multi img{height:auto;max-height:220px;max-width:100%;width:auto}
+.photos .phn{position:absolute;top:4px;left:4px;z-index:1;background:rgba(0,0,0,.7);color:#fff;font-weight:700;font-size:13px;padding:2px 8px;border-radius:10px}
+.photos .phc{width:100%;margin-top:4px;box-sizing:border-box}
 .photo-btns{display:flex;gap:8px;margin-top:8px}
 .photo-btns .btn{flex:1}
 .cats{display:flex;flex-wrap:wrap;gap:6px}
