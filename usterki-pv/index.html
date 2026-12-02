@@ -456,6 +456,23 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
   </div>
 </div>
 
+<!-- ============ ARKUSZ: WŁASNE KATEGORIE (branża ogólna) ============ -->
+<div id="ownCatSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Kategorie usterek</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="small-note">Ułóż własną listę kategorii dla tego projektu: zmień nazwy, usuń niepotrzebne, dopisz swoje. Stuknij kolor, żeby go zmienić. Listę można później zmienić w ⚙︎ projektu.</p>
+      <div id="ocList" class="cat-edit"></div>
+      <button class="btn ghost" id="ocAdd" type="button" style="width:100%;margin-top:8px">+ Dodaj kategorię</button>
+      <button class="btn ghost" id="ocReset" type="button" style="width:100%;margin-top:8px">Przywróć listę domyślną</button>
+      <button class="btn" id="ocNext" type="button" style="width:100%;margin-top:12px">Dalej</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ ARKUSZ: NAZWA NOWEGO PROJEKTU ============ -->
 <div id="nameSheet" class="sheet">
   <div class="sheet-card">
