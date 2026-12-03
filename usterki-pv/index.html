@@ -460,6 +460,8 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
         <div class="ind" role="button" id="srcPdf"><span class="ii">📄</span><span class="it"><b>Rysunek z pliku PDF</b><br><small>Wgraj projekt lub rzut i zaznaczaj punkty na rysunku.</small></span></div>
         <div class="ind" role="button" data-blank="p"><span class="ii"><svg viewBox="0 0 30 30" width="30" height="30" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="1" width="20" height="28" rx="2"/></svg></span><span class="it"><b>Czysta kartka (A4)</b><br><small>Bez PDF-a: pusta kartka A4, na której przytrzymujesz palcem i dodajesz punkty.</small></span></div>
       </div>
+      <label style="display:block;margin:14px 4px 0"><input type="checkbox" id="srcFav"> ⭐ Zapamiętaj ten wybór jako ulubiony szablon</label>
+      <p class="small-note">Ulubiony szablon będzie na górze listy branż — jednym stuknięciem pominiesz te pytania.</p>
     </div>
   </div>
 </div>
@@ -472,7 +474,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
     </div>
     <div class="sheet-body">
-      <p class="small-note">Wybierz branżę — dostaniesz gotową listę kategorii usterek. Stuknij ☆, żeby dodać branżę do ulubionych: będzie na górze listy.</p>
+      <p class="small-note">Wybierz branżę — dostaniesz gotową listę kategorii usterek. Stuknij ☆, żeby dodać branżę do ulubionych: będzie na górze listy. Ulubiony szablon (branża + rodzaj raportu + rysunek/kartka) zapiszesz w ostatnim kroku kreatora.</p>
       <div id="indList" class="ind-list"></div>
     </div>
   </div>
