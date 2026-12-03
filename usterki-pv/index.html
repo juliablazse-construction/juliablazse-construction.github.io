@@ -456,12 +456,12 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
     </div>
     <div class="sheet-body">
+      <label class="fav-box"><input type="checkbox" id="srcFav"> <span>⭐ Zapamiętaj ten wybór — kolejnym razem jedno stuknięcie</span></label>
       <div class="ind-list">
         <div class="ind" role="button" id="srcPdf"><span class="ii">📄</span><span class="it"><b>Rysunek z pliku PDF</b><br><small>Wgraj projekt lub rzut i zaznaczaj punkty na rysunku.</small></span></div>
         <div class="ind" role="button" data-blank="p"><span class="ii"><svg viewBox="0 0 30 30" width="30" height="30" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="1" width="20" height="28" rx="2"/></svg></span><span class="it"><b>Czysta kartka (A4)</b><br><small>Bez PDF-a: pusta kartka A4, na której przytrzymujesz palcem i dodajesz punkty.</small></span></div>
       </div>
-      <label style="display:block;margin:14px 4px 0"><input type="checkbox" id="srcFav"> ⭐ Zapamiętaj ten wybór jako ulubiony szablon</label>
-      <p class="small-note">Ulubiony szablon będzie na górze listy branż — jednym stuknięciem pominiesz te pytania.</p>
+
     </div>
   </div>
 </div>
@@ -532,6 +532,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
         <label style="display:block;margin:6px 0"><input type="radio" name="newProjMode" id="newProjModePrivate"> <span>🔒 Prywatny (tylko na tym urządzeniu)</span></label>
         <p class="small-note">Projekty w trybie firmowym widzi administrator Twojej firmy.</p>
       </div>
+      <label id="nameFavBox" class="fav-box hidden"><input type="checkbox" id="nameFav"> <span>⭐ Zapamiętaj ten wybór — kolejnym razem jedno stuknięcie</span></label>
       <button id="newProjOk" class="btn" type="button" style="margin-top:12px;width:100%">Utwórz projekt</button>
     </div>
   </div>
