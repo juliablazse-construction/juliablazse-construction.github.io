@@ -401,3 +401,13 @@ body.kind-visit .only-defects{display:none!important}
 .fav-box{display:flex;gap:10px;align-items:center;background:#fff8e6;border:1px solid #f5a623;border-radius:12px;padding:12px;margin:0 0 12px;font-weight:600}
 .fav-box input{width:22px;height:22px;flex:none}
 .ind-sep{border:0;border-top:2px solid var(--line);margin:14px 0 4px}
+
+/* Zespół: przycisk konta firmowego w belce i przycisk wysyłania w projekcie */
+.team-top{border:1px solid var(--line);background:transparent;color:inherit;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto;margin-right:6px;flex:none}
+.team-top.hidden{display:none}
+.team-top~.lang-sw{margin-left:0}
+#btnSyncProj.hidden{display:none}
+#btnSyncProj.pend{border-color:#ff9800}
+#btnSyncProj.ok .bi{filter:none}
+#defectSheet.dfLocked :is(.photo-btns,#dfDelete,#dfMove,#dfSketch,#dfMic){display:none!important}
+#defectSheet.dfLocked :is(#dfCats,#dfComment,#dfContractor,.due-row,#dfDue,#dfMore .sugg,#dfPhotos .rm,#dfPhotos .ed,#dfCommentSugg,#dfContractorSugg){pointer-events:none;opacity:.65}

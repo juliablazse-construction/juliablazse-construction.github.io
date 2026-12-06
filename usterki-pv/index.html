@@ -23,6 +23,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
 <section id="home" class="screen active">
   <header class="topbar">
     <div class="brand" data-notr><img class="logo-img" src="icons/icon-64.png" alt="">Usterki</div>
+    <button class="team-top hidden" id="btnTeamTop" type="button" aria-label="Konto firmowe"></button>
     <div class="lang-sw" id="langSw" role="group" aria-label="Język / Language"></div>
     <button class="icon-btn look-btn" id="btnLookHome" aria-label="Wygląd raportu">🎨</button>
     <button class="icon-btn" id="btnAppSettings" aria-label="Ustawienia">⚙︎</button>
@@ -85,6 +86,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     <button id="btnFit"><span class="bi">⤢</span>Cały rysunek</button>
     <button id="btnList"><span class="bi">☰</span>Usterki <b id="defCount">0</b></button>
     <button id="btnSite"><span class="bi">📷</span>Dodaj zdjęcie <b id="siteCount" class="hidden">0</b></button>
+    <button id="btnSyncProj" class="hidden" type="button"><span class="bi">🔄</span><span id="syncProjLbl">Wyślij</span></button>
     <button id="btnReport" class="primary"><span class="bi">⎙</span>Raport</button>
   </nav>
 </section>
@@ -532,6 +534,9 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <input id="newProjName" type="text" maxlength="120" autocomplete="off" placeholder="Nazwa projektu">
       <div id="newProjMode" class="hidden" style="margin-top:12px">
         <label style="display:block;margin:6px 0"><input type="radio" name="newProjMode" id="newProjModeTeam" checked> <span id="newProjModeTeamLabel"></span></label>
+        <label class="lbl" for="newProjVis" style="margin:6px 0 2px">Kto widzi ten projekt?</label>
+        <select id="newProjVis" style="width:100%"><option value="">👥 Cały zespół firmy</option><option value="admin">🔒 Tylko administrator (i ja)</option></select>
+        <select id="newProjTeamSel" class="hidden" style="width:100%;margin:2px 0 6px" aria-label="Firma"></select>
         <label style="display:block;margin:6px 0"><input type="radio" name="newProjMode" id="newProjModePrivate"> <span>🔒 Prywatny (tylko na tym urządzeniu)</span></label>
         <p class="small-note">Projekty w trybie firmowym widzi administrator Twojej firmy.</p>
       </div>
