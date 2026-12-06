@@ -204,6 +204,8 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <div id="rpProgress" class="progress hidden"><div class="bar"><i></i></div><span>Tworzenie raportu…</span></div>
       <div id="rpResult" class="hidden result-box">
         <p id="rpResultText"></p>
+        <button class="btn hidden" id="rpRegen">♻️ Odśwież raport (bez nowej wersji)</button>
+        <small class="btn-note hidden" id="rpRegenNote">Buduje ten sam raport od nowa, np. po aktualizacji aplikacji. Dane i numer wersji zostają bez zmian.</small>
         <button class="btn primary big" id="rpPreview">👁 Podgląd raportu</button>
         <small class="btn-note">Obejrzyj cały raport przed wysłaniem lub zapisaniem.</small>
         <button class="btn primary big" id="rpView">📤 Udostępnij</button>
