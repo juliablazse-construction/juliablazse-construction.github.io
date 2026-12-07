@@ -219,8 +219,11 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
         <small class="btn-note hidden" id="rpViewNote">Mały plik, zdjęcia w słabszej jakości. Do wysłania mailem lub WhatsAppem.</small>
         <button class="btn" id="rpShare">💾 Zapisz raport</button>
         <small class="btn-note hidden" id="rpShareNote">Pełna jakość, duży plik. Zapisz na dysku (Dysk Google, iCloud).</small>
+        <button class="btn primary big hidden" id="rpCardBoth">📋 Wyślij Kartę i raport</button>
+        <small class="btn-note hidden" id="rpCardBothNote">Wykonawca dostaje od razu dwa pliki: Kartę (otwiera ją dotknięciem, bez rozpakowywania ZIP-a) i raport PDF. Jeśli telefon nie pozwala wysłać dwóch plików naraz, wyślij je po kolei przyciskami poniżej.</small>
         <button class="btn primary hidden" id="rpCardOnly">📋 Wyślij samą Kartę wykonawcy (jeden plik)</button>
-        <small class="btn-note hidden" id="rpCardNote">Wykonawca dotyka pliku i od razu otwiera Kartę, bez rozpakowywania ZIP-a. Raport PDF wyślij osobno („Zapisz plik” powyżej).</small>
+        <small class="btn-note hidden" id="rpCardNote">Wykonawca dotyka pliku i od razu otwiera Kartę, bez rozpakowywania ZIP-a.</small>
+        <button class="btn primary hidden" id="rpPdfOnly">📄 Wyślij też raport PDF</button>
         <button class="btn hidden" id="rpFolder"></button>
         <button class="link-btn hidden" id="rpFolderPick">Wybierz inny folder</button>
         <button class="btn ghost hidden" id="rpDownload">Pobierz plik</button>
