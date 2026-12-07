@@ -247,6 +247,9 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <div id="rpContrPanel" class="result-box hidden">
         <button type="button" class="link-btn" id="rpContrBack">‹ Wróć do wszystkich opcji</button>
         <p class="contr-q">👷 Jak przygotować raport dla wykonawców?</p>
+        <label class="lbl" for="rpDocLang">Język raportu i Karty wykonawcy</label>
+        <select id="rpDocLang" data-notr><option value="pl">Polski</option><option value="en">English</option><option value="uk">Українська</option></select>
+        <small class="btn-note">Zmienia się język napisów w raporcie i w Karcie (nagłówki, instrukcja, przyciski). Opisy usterek wpisane w aplikacji zostają bez zmian.</small>
         <button class="btn" id="rpContrAll">Osobny raport dla każdego wykonawcy</button>
         <button class="btn" id="rpContrOne">Raport dla wybranego wykonawcy ›</button>
         <div id="rpContrList" class="hidden"></div>
@@ -746,6 +749,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
 
 <script src="i18n.js"></script>
 <script src="lang-en.js"></script>
+<script src="lang-uk.js"></script>
 <script src="guard.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/jspdf.umd.min.js"></script>
