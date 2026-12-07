@@ -169,7 +169,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <h3>Usterki</h3>
       <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
     </div>
-    <div class="reply-row only-defects"><button class="btn ghost" id="btnReplyImport" type="button">📥 Wczytaj odpowiedź wykonawcy</button><input type="file" id="replyInput" accept=".json,application/json" hidden></div>
+    <div class="reply-row only-defects"><button class="btn ghost" id="btnReplyImport" type="button">📥 Wczytaj odpowiedź wykonawcy</button><input type="file" id="replyInput" accept=".json,application/json" multiple hidden></div>
     <div class="filter-row only-defects" id="listStatus"></div>
     <div class="filter-row" id="listFilter"></div>
     <div class="filter-row only-defects hidden" id="listContr"></div>
@@ -214,6 +214,8 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
         <small class="btn-note hidden" id="rpViewNote">Mały plik, zdjęcia w słabszej jakości. Do wysłania mailem lub WhatsAppem.</small>
         <button class="btn" id="rpShare">💾 Zapisz raport</button>
         <small class="btn-note hidden" id="rpShareNote">Pełna jakość, duży plik. Zapisz na dysku (Dysk Google, iCloud).</small>
+        <button class="btn primary hidden" id="rpCardOnly">📋 Wyślij samą Kartę wykonawcy (jeden plik)</button>
+        <small class="btn-note hidden" id="rpCardNote">Wykonawca dotyka pliku i od razu otwiera Kartę, bez rozpakowywania ZIP-a. Raport PDF wyślij osobno („Zapisz plik” powyżej).</small>
         <button class="btn hidden" id="rpFolder"></button>
         <button class="link-btn hidden" id="rpFolderPick">Wybierz inny folder</button>
         <button class="btn ghost hidden" id="rpDownload">Pobierz plik</button>
