@@ -136,6 +136,11 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <input id="dfContractor" class="only-defects" type="text" placeholder="wybierz poniżej albo wpisz nowego" autocomplete="off" list="contractorList">
       <datalist id="contractorList"></datalist>
       <div class="sugg only-defects" id="dfContractorSugg"></div>
+      <div class="contr-all only-defects hidden" id="dfContrAll">
+        <label><input type="checkbox" id="dfContrAllChk"> <span id="dfContrAllLbl"></span></label>
+        <div class="small-note" id="dfContrAllInfo"></div>
+        <label class="contr-over hidden" id="dfContrOverWrap"><input type="checkbox" id="dfContrOver"> <span>Nadpisz też usterki, które mają już innego wykonawcę</span></label>
+      </div>
       <label class="lbl only-defects" for="dfDue">Termin usunięcia <small>(opcjonalnie)</small></label>
       <div class="due-row only-defects"><input id="dfDue" type="date">
         <button type="button" data-days="3">+3 dni</button><button type="button" data-days="7">+7</button><button type="button" data-days="14">+14</button><button type="button" data-days="0" aria-label="Bez terminu">✕</button></div>

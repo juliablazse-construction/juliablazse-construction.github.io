@@ -410,6 +410,12 @@ body.kind-visit .only-defects{display:none!important}
 #btnSyncProj.pend{border-color:#ff9800}
 #btnSyncProj.ok .bi{filter:none}
 #defectSheet.dfLocked :is(.photo-btns,#dfDelete,#dfMove,#dfSketch,#dfMic){display:none!important}
-#defectSheet.dfLocked :is(#dfCats,#dfComment,#dfContractor,.due-row,#dfDue,#dfMore .sugg,#dfPhotos .rm,#dfPhotos .ed,#dfCommentSugg,#dfContractorSugg){pointer-events:none;opacity:.65}
+#defectSheet.dfLocked :is(#dfContrAll,#dfCats,#dfComment,#dfContractor,.due-row,#dfDue,#dfMore .sugg,#dfPhotos .rm,#dfPhotos .ed,#dfCommentSugg,#dfContractorSugg){pointer-events:none;opacity:.65}
 
 .rq .rqp{font-size:13px;color:#6b7684}.rq .rqimg{display:block;max-width:100%;max-height:220px;border-radius:8px;margin:4px 0}
+
+.contr-all{margin:6px 0 4px;padding:8px 10px;background:#f6f8fa;border:1px solid var(--line);border-radius:12px;font-size:14px}
+.contr-all label{display:flex;gap:8px;align-items:flex-start}
+.contr-all input{margin-top:3px}
+.contr-all .contr-over{margin-top:6px}
+.contr-all .small-note{margin:4px 0 0}
