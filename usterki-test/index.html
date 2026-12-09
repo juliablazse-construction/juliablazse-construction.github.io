@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="pl">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Usterki</title>
+<meta name="theme-color" content="#0d1013">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Usterki">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="app.css">
+<script>/* język: jeśli wybrano inny niż polski, ukryj stronę do czasu przetłumaczenia (zabezpieczenie: najdalej 2,5 s) */
+try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { document.documentElement.classList.add('i18n-wait'); setTimeout(function () { document.documentElement.classList.remove('i18n-wait'); }, 2500); } } catch (e) { }
+</script>
+</head>
+<body>
+
+<!-- ============ EKRAN: LISTA PROJEKTÓW ============ -->
+<section id="home" class="screen active">
+  <header class="topbar">
+    <div class="brand" data-notr><img class="logo-img" src="icons/icon-64.png" alt="">Usterki</div>
+    <button class="team-top hidden" id="btnTeamTop" type="button" aria-label="Konto firmowe"></button>
+    <div class="lang-sw" id="langSw" role="group" aria-label="Język / Language"></div>
+    <button class="icon-btn look-btn" id="btnLookHome" aria-label="Wygląd raportu">🎨</button>
+    <button class="icon-btn" id="btnAppSettings" aria-label="Ustawienia">⚙︎</button>
+  </header>
+  <div id="installHint" class="hint-banner install-card hidden">
+    <b>📲 Dodaj aplikację do ekranu głównego</b>
+    <p class="inst-why">Dzięki temu działa bez internetu, otwiera się jak zwykła aplikacja, a przeglądarka (np. Safari na iPhonie) nie skasuje Twoich projektów po kilku dniach.</p>
+    <ol id="installSteps" class="inst-steps"></ol>
+    <p class="inst-why"><b>Masz już ikonę Usterki na ekranie? Nie dodawaj drugiej.</b></p>
+    <div class="inst-btns">
+      <button class="primary" id="btnInstallNow" type="button" hidden>Zainstaluj aplikację</button>
+      <button class="link-btn" id="btnHideInstall" type="button">Mam już ikonę, zamknij</button>
+    </div>
+  </div>
+  <div id="licBanner" class="hint-banner hidden">
+    <span id="licBannerTxt"></span>
+    <button class="link-btn" id="licBannerBtn" type="button">Wpisz kod</button>
+    <a class="link-btn" id="licBannerBuy" href="kup/" target="_blank" rel="noopener">Kup</a>
+  </div>
+  <main class="home-main">
+    <button class="big-add" id="btnNewProject">
+      <span class="plus">+</span>
+      <span><b>Nowy projekt</b><br><small>Wgraj PDF z rysunkiem lub zacznij na czystej kartce</small></span>
+    </button>
+    <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden>
+    <div class="home-row"><button class="btn ghost import-btn" id="btnImport">📂 Wczytaj projekt z kopii</button><button class="btn ghost import-btn" id="btnContractors">👷 Wykonawcy</button><button class="btn ghost import-btn" id="btnCatBase">🏷 Kategorie</button></div>
+    <input type="file" id="backupInput" hidden>
+    <h2 class="section-title">Projekty</h2>
+    <div id="projectList" class="project-list"></div>
+    <p id="emptyProjects" class="empty">Brak projektów. Zacznij od wgrania PDF z rysunkiem budowy.</p>
+    <button id="archToggle" class="arch-toggle hidden" type="button"></button>
+    <div id="archList" class="project-list arch-list hidden"></div>
+  </main>
+</section>
+
+<!-- ============ EKRAN: RYSUNEK ============ -->
+<section id="project" class="screen">
+  <header class="topbar">
+    <button class="icon-btn" id="btnBack" aria-label="Wróć">‹</button>
+    <div class="title" id="projTitle">Projekt</div>
+    <button class="icon-btn backup-btn" id="btnBackup" aria-label="Kopia projektu na dysku">💾<i class="cdot"></i></button>
+    <button class="icon-btn look-btn" id="btnLook" aria-label="Wygląd raportu">🎨</button>
+    <button class="icon-btn" id="btnProjSettings" aria-label="Ustawienia projektu">⚙︎</button>
+  </header>
+  <div id="viewer">
+    <div id="stage">
+      <canvas id="baseCanvas"></canvas>
+      <canvas id="detailCanvas"></canvas>
+    </div>
+    <div id="pins"></div>
+    <canvas id="loupe" width="10" height="10"></canvas>
+    <div id="loading" class="loading hidden"><div class="spinner"></div><span id="loadingText">Wczytywanie rysunku…</span></div>
+    <button id="planBtn" class="plan-btn" type="button">📄 Rysunek ▾</button>
+    <div id="pageNav" class="page-nav hidden">
+      <button id="btnPrevPage">‹</button><span id="pageLabel">1/1</span><button id="btnNextPage">›</button>
+    </div>
+    <div id="holdHint" class="hold-hint">Przytrzymaj palec w miejscu usterki</div>
+  </div>
+  <nav class="bottombar">
+    <button id="btnFit"><span class="bi">⤢</span>Cały rysunek</button>
+    <button id="btnList"><span class="bi">☰</span>Usterki <b id="defCount">0</b></button>
+    <button id="btnSite"><span class="bi">📷</span>Dodaj zdjęcie <b id="siteCount" class="hidden">0</b></button>
+    <button id="btnSyncProj" class="hidden" type="button"><span class="bi">🔄</span><span id="syncProjLbl">Wyślij</span></button>
+    <button id="btnReport" class="primary"><span class="bi">⎙</span>Raport</button>
+  </nav>
+</section>
+
+<!-- ============ ARKUSZ: USTERKA ============ -->
+<div id="defectSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <span class="badge" id="dfBadge">1</span>
+      <h3 id="dfTitle">Nowa usterka</h3>
+      <button class="icon-btn" id="dfClose" aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div id="dfVerify" class="verify only-defects hidden">
+        <label class="lbl" style="margin-top:2px">Weryfikacja usterki</label>
+        <div class="vstat" id="dfStatus">
+          <button type="button" data-s="open">○ Do usunięcia</button>
+          <button type="button" data-s="fixed">✓ Usunięta</button>
+          <button type="button" data-s="remarks">⚠ Uwagi</button>
+        </div>
+        <label class="lbl" for="dfVBy" style="margin-top:0">Inspektor</label>
+        <input id="dfVBy" type="text" placeholder="imię i nazwisko" style="margin-bottom:8px">
+        <textarea id="dfVComment" rows="2" placeholder="Komentarz z weryfikacji (opcjonalnie), np. poprawione tylko częściowo"></textarea>
+        <div class="photos" id="dfVPhotos"></div>
+        <button class="btn ghost" id="dfVCamera" type="button" style="width:100%;margin-top:6px">📷 Zdjęcie z weryfikacji</button>
+        <div id="dfHistory" class="history"></div>
+      </div>
+      <label class="lbl hidden" id="dfPhotosLbl">Zdjęcia usterki</label>
+      <div class="photos" id="dfPhotos"></div>
+      <div class="photo-btns">
+        <button class="btn" id="dfCamera">📷 Zrób zdjęcie</button>
+        <button class="btn ghost" id="dfGallery">🖼 Z galerii</button>
+      </div>
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+      <input type="file" id="galleryInput" accept="image/*" multiple hidden>
+
+      <label class="lbl">Kategoria</label>
+      <div class="cats" id="dfCats"></div>
+
+      <div class="lbl-row"><label class="lbl" for="dfComment">Komentarz <small>(opcjonalnie)</small></label>
+        <button type="button" class="mini-btn hidden" id="dfMic">🎤 Dyktuj</button>
+        <button type="button" class="mini-btn" id="dfSketch">✏️ Dodaj szkic</button></div>
+      <textarea id="dfComment" rows="3" placeholder="np. opis usterki…"></textarea>
+      <div class="sugg" id="dfCommentSugg"></div>
+      <div id="dfVoices" class="voices"></div>
+      <button type="button" class="btn ghost" id="dfVoiceRec">🎤 Nagraj komentarz głosowy</button>
+      <p class="small-note" id="dfVoiceNote">Możesz nagrać krótką wiadomość głosową (do 1,5 min) zamiast pisać albo oprócz pisania. Usłyszy ją każdy, kto dostanie projekt lub raport z Kartą wykonawcy.</p>
+
+      <label class="lbl only-defects" for="dfContractor">Wykonawca <small>(opcjonalnie)</small></label>
+      <input id="dfContractor" class="only-defects" type="text" placeholder="wybierz poniżej albo wpisz nowego" autocomplete="off" list="contractorList">
+      <datalist id="contractorList"></datalist>
+      <div class="sugg only-defects" id="dfContractorSugg"></div>
+      <div class="contr-all only-defects hidden" id="dfContrAll">
+        <label><input type="checkbox" id="dfContrAllChk"> <span id="dfContrAllLbl"></span></label>
+        <div class="small-note" id="dfContrAllInfo"></div>
+        <label class="contr-over hidden" id="dfContrOverWrap"><input type="checkbox" id="dfContrOver"> <span>Nadpisz też usterki, które mają już innego wykonawcę</span></label>
+      </div>
+      <label class="lbl only-defects" for="dfDue">Termin usunięcia <small>(opcjonalnie)</small></label>
+      <div class="due-row only-defects"><input id="dfDue" type="date">
+        <button type="button" data-days="3">+3 dni</button><button type="button" data-days="7">+7</button><button type="button" data-days="14">+14</button><button type="button" data-days="0" aria-label="Bez terminu">✕</button></div>
+
+      <details class="more" id="dfMore">
+        <summary>Szczegóły / lokalizacja <small>(opcjonalnie)</small></summary>
+        <label class="lbl" for="dfTable">Element</label>
+        <input id="dfTable" type="text" placeholder="np. 2x28, 2x14…" autocomplete="off">
+        <div class="sugg" data-for="dfTable"></div>
+        <label class="lbl" for="dfModule">Materiał / typ</label>
+        <input id="dfModule" type="text" placeholder="" autocomplete="off">
+        <div class="sugg" data-for="dfModule"></div>
+        <label class="lbl" for="dfPlace">Lokalizacja / opis miejsca</label>
+        <input id="dfPlace" type="text" placeholder="" autocomplete="off">
+        <div class="sugg" id="dfPlaceSugg"></div>
+      </details>
+      <div class="meta" id="dfMeta"></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn danger ghost hidden" id="dfDelete">Usuń</button>
+      <button class="btn ghost hidden" id="dfMove">Przesuń pinezkę</button>
+      <button class="btn primary big" id="dfAccept">✓ Akceptuj</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: LISTA USTEREK ============ -->
+<div id="listSheet" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head">
+      <h3>Usterki</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="reply-row only-defects"><button class="btn ghost" id="btnReplyImport" type="button">📥 Wczytaj odpowiedź wykonawcy</button><input type="file" id="replyInput" accept=".json,application/json" multiple hidden></div>
+    <div class="filter-row only-defects" id="listStatus"></div>
+    <div class="filter-row" id="listFilter"></div>
+    <div class="filter-row only-defects hidden" id="listContr"></div>
+    <div class="sheet-body" id="defList"></div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: RAPORT ============ -->
+<div id="reportSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Raport</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="lbl" for="rpFile">Nazwa raportu <small>(do nazwy pliku: nazwa_raport_rev0.pdf)</small></label>
+      <input id="rpFile" type="text" autocomplete="off">
+      <label class="lbl" for="rpTitle">Tytuł raportu</label>
+      <input id="rpTitle" type="text">
+      <div class="srow"><input type="checkbox" class="shk" data-k="author" checked title="Pokaż w raporcie" aria-label="Pokaż w raporcie"><div class="sf"><label class="lbl" for="rpAuthor">Sporządził(a) raport</label>
+      <input id="rpAuthor" type="text" placeholder="imię i nazwisko"></div></div>
+      <div class="srow"><input type="checkbox" class="shk" data-k="insp" checked title="Pokaż w raporcie" aria-label="Pokaż w raporcie"><div class="sf"><label class="lbl" for="rpInspector">Inspektor <small>(kto był na odbiorze / weryfikacji)</small></label>
+      <input id="rpInspector" type="text" placeholder="imię i nazwisko"></div></div>
+      <div class="srow"><input type="checkbox" class="shk" data-k="note" checked title="Pokaż w raporcie" aria-label="Pokaż w raporcie"><div class="sf"><label class="lbl" for="rpNote">Uwagi ogólne <small>(opcjonalnie)</small></label>
+      <textarea id="rpNote" rows="2"></textarea></div></div>
+      <div id="rpScopeBox" class="hidden"><label class="lbl" for="rpScope">Zakres raportu</label><select id="rpScope"></select></div>
+      <div id="rpCatBox" class="hidden"><label class="lbl">Kategorie usterek w raporcie <small>(odznacz te, których nie chcesz – np. zostaw tylko 2)</small></label><div id="rpCatList"></div><button type="button" class="link-btn" id="rpCatAll">Zaznacz wszystkie</button></div>
+      <div id="rpPagesBox" class="hidden"><label class="lbl">Strony rysunków w raporcie <small>(odznacz te, których nie chcesz)</small></label><div id="rpPagesList"></div><button type="button" class="link-btn" id="rpPagesAll">Zaznacz wszystkie</button></div>
+      <div id="rpAreaBox" class="hidden"><label class="lbl">🔍 Powiększenie obszaru odbioru <small>(gdy pinezki zlewają się w jedną plamę; można dodać kilka obszarów)</small></label><div id="rpAreaList"></div></div>
+      <div id="rpContrBox" class="hidden" hidden><label class="lbl" for="rpContr">Wykonawca <small>(raport tylko dla jednego wykonawcy)</small></label><select id="rpContr"></select></div>
+      <label class="check"><input type="checkbox" id="rpMap" checked> Wycinek rysunku przy każdej usterce</label>
+      <button type="button" class="look-row" id="rpLookOpen"><span>🎨</span><span><b>Wygląd raportu</b><br><small id="rpLookSum">logo, wielkość zdjęć, przed/po</small></span><span>›</span></button>
+      <details class="show-more" id="rpShowMore"><summary>👁 Co jeszcze pokazać w raporcie <small id="rpShowSum"></small></summary><div id="rpShowList"></div><button type="button" class="link-btn" id="rpShowAll">Zaznacz wszystkie</button></details>
+      <div id="rpProgress" class="progress hidden"><div class="bar"><i></i></div><span>Tworzenie raportu…</span></div>
+      <div id="rpResult" class="hidden result-box">
+        <p id="rpResultText"></p>
+        <button class="btn hidden" id="rpRegen">♻️ Odśwież raport (bez nowej wersji)</button>
+        <small class="btn-note hidden" id="rpRegenNote">Buduje ten sam raport od nowa, np. po aktualizacji aplikacji. Dane i numer wersji zostają bez zmian.</small>
+        <button class="btn primary big" id="rpPreview">👁 Podgląd raportu</button>
+        <small class="btn-note">Obejrzyj cały raport przed wysłaniem lub zapisaniem.</small>
+        <button class="btn primary big" id="rpView">📤 Udostępnij</button>
+        <small class="btn-note hidden" id="rpViewNote">Mały plik, zdjęcia w słabszej jakości. Do wysłania mailem lub WhatsAppem.</small>
+        <button class="btn" id="rpShare">💾 Zapisz raport</button>
+        <small class="btn-note hidden" id="rpShareNote">Pełna jakość, duży plik. Zapisz na dysku (Dysk Google, iCloud).</small>
+        <button class="btn primary big hidden" id="rpCardBoth">📋 Wyślij Kartę i raport</button>
+        <small class="btn-note hidden" id="rpCardBothNote">Wykonawca dostaje od razu dwa pliki: Kartę (otwiera ją dotknięciem, bez rozpakowywania ZIP-a) i raport PDF. Jeśli telefon nie pozwala wysłać dwóch plików naraz, wyślij je po kolei przyciskami poniżej.</small>
+        <button class="btn primary hidden" id="rpCardOnly">📋 Wyślij samą Kartę wykonawcy (jeden plik)</button>
+        <small class="btn-note hidden" id="rpCardNote">Wykonawca dotyka pliku i od razu otwiera Kartę, bez rozpakowywania ZIP-a.</small>
+        <button class="btn primary hidden" id="rpPdfOnly">📄 Wyślij też raport PDF</button>
+        <button class="btn hidden" id="rpFolder"></button>
+        <button class="link-btn hidden" id="rpFolderPick">Wybierz inny folder</button>
+        <button class="btn ghost hidden" id="rpDownload">Pobierz plik</button>
+        <div id="rpMulti"></div>
+        <button class="btn hidden" id="rpBackupNow">💾 Zapisz też kopię projektu na dysku (zalecane)</button>
+        <button class="btn ghost hidden" id="rpArchive">📦 Odbiór zakończony – przenieś projekt do archiwum</button>
+      </div>
+      <div class="saved-reports hidden" id="rpSavedBox">
+        <label class="lbl">Zapisane raporty</label>
+        <div id="rpSaved"></div>
+        <button type="button" class="link-btn hidden" id="rpSavedMore"></button>
+      </div>
+    </div>
+    <div class="sheet-foot col collapsed" id="rpFoot">
+      <button type="button" class="foot-handle" id="rpFootToggle" aria-expanded="false"><i class="grip"></i><span><b>📄 Utwórz raport</b><small>aktualizacja · nowy · końcowy · dla wykonawców · Excel</small></span><em>▴</em></button>
+      <p class="lbl foot-lbl">📋 Raport dla całej inwestycji <small>(wszystkie usterki i wykonawcy – np. na naradę)</small></p>
+      <p class="small-note hidden" id="rpChoice">Od ostatniego raportu zaszły zmiany. Co zrobić?</p>
+      <button class="btn primary big" id="rpMake">Generuj raport dla całej inwestycji</button>
+      <button class="btn primary big hidden" id="rpUpdate">🔄 Zaktualizuj ostatni raport</button>
+      <button class="btn big only-defects hidden" id="rpNew">➕ Nowy raport – ponowna weryfikacja</button>
+      <button class="btn big only-defects hidden" id="rpFinal">🏁 Zakończ odbiór i scal raporty</button>
+      <p class="lbl foot-lbl only-defects hidden" id="rpContrLbl">👷 Raporty dla wykonawców</p>
+      <button class="btn big only-defects hidden" id="rpContrBtn">👷 Raport dla wykonawcy ›</button>
+      <div id="rpContrPanel" class="result-box hidden">
+        <button type="button" class="link-btn" id="rpContrBack">‹ Wróć do wszystkich opcji</button>
+        <p class="contr-q">👷 Jak przygotować raport dla wykonawców?</p>
+        <label class="lbl" for="rpDocLang">Język raportu i Karty wykonawcy</label>
+        <select id="rpDocLang" data-notr><option value="pl">Polski</option><option value="en">English</option><option value="uk">Українська</option></select>
+        <small class="btn-note">Zmienia się język napisów w raporcie i w Karcie (nagłówki, instrukcja, przyciski). Opisy usterek wpisane w aplikacji zostają bez zmian.</small>
+        <button class="btn" id="rpContrAll">Osobny raport dla każdego wykonawcy</button>
+        <button class="btn" id="rpContrOne">Raport dla wybranego wykonawcy ›</button>
+        <div id="rpContrList" class="hidden"></div>
+      </div>
+      <p class="lbl foot-lbl">Inne pliki</p>
+      <button class="btn ghost" id="rpExcel">📊 Tabela Excel (.xlsx)</button>
+      <button class="btn ghost" id="rpZip">Paczka ZIP: raport + zdjęcia + tabela CSV</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: ZDJĘCIA OGÓLNE BUDOWY ============ -->
+<div id="siteSheet" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head">
+      <h3 aria-label="Zdjęcia"></h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="small-note">Zdjęcia całej budowy (nie usterki, bez pinezki). Trafią do raportu na osobną stronę zaraz po rysunkach.</p>
+      <p class="small-note hidden" id="siteEmpty">Na razie brak zdjęć. Dodaj pierwsze przyciskiem poniżej.</p>
+      <div id="siteGrid" class="site-grid"></div>
+      <div class="photo-btns">
+        <button class="btn" id="siteCamera">📷 Zrób zdjęcie</button>
+        <button class="btn ghost" id="siteGallery">🖼 Z galerii</button>
+      </div>
+      <input type="file" id="siteCamInput" accept="image/*" capture="environment" hidden>
+      <input type="file" id="siteGalInput" accept="image/*" multiple hidden>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary big" data-close>Gotowe</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: USTAWIENIA PROJEKTU ============ -->
+<div id="projSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Ustawienia projektu</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="lbl" for="psName">Nazwa projektu / budowy</label>
+      <input id="psName" type="text">
+      <p class="small-note" id="psIndustry"></p>
+      <label class="lbl" for="psContrIn">👷 Wykonawcy na tej budowie <small>(opcjonalnie — można też dopisywać w usterce)</small></label>
+      <div class="add-row"><input id="psContrIn" type="text" placeholder="nazwa wykonawcy" autocomplete="off" list="contractorList"><button type="button" class="plus-btn" id="psContrAdd" aria-label="Dodaj wykonawcę">+</button></div>
+      <div class="clist" id="psContrList"></div>
+      <div class="sugg" id="psContractorsSugg"></div>
+      <label class="lbl">Kategorie usterek <small>(stuknij kolor, żeby go zmienić)</small></label>
+      <div id="psCats" class="cat-edit"></div>
+      <div class="sugg" id="psCatBase"></div>
+      <button class="btn ghost" id="psAddCat" style="width:100%;margin-top:8px">+ Dodaj kategorię</button>
+      <label class="lbl" for="psTables" id="psTablesLbl">Rodzaje stołów <small>(jeden w linii — pojawią się jako podpowiedzi)</small></label>
+      <textarea id="psTables" rows="3"></textarea>
+      <label class="lbl" for="psModules" id="psModulesLbl">Rodzaje modułów <small>(jeden w linii)</small></label>
+      <textarea id="psModules" rows="2"></textarea>
+      <hr>
+      <button class="btn ghost" id="psShare" style="width:100%;margin-bottom:10px">👥 Udostępnij współpracownikom</button>
+      <button class="btn ghost hidden" id="psToTeam" style="width:100%;margin-bottom:10px">👥 Kopiuj do firmy</button>
+      <button class="btn ghost" id="psArchive" style="width:100%;margin-bottom:10px">📦 Przenieś do archiwum</button>
+      <button class="btn danger ghost" id="psDelete">Usuń projekt z tego urządzenia</button>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary big" id="psSave">Zapisz</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: USTAWIENIA APLIKACJI ============ -->
+<div id="appSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Ustawienia</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="lbl" for="asAuthor">Sporządził(a) raport <small>(domyślnie w raportach)</small></label>
+      <input id="asAuthor" type="text" placeholder="imię i nazwisko">
+      <label class="lbl" for="asInspector">Inspektor <small>(domyślnie przy weryfikacji i w raportach)</small></label>
+      <input id="asInspector" type="text" placeholder="imię i nazwisko">
+      <label class="lbl" for="asReplyEmail">Mój e-mail i telefon do odpowiedzi wykonawców <small>(wpisują się do instrukcji w raporcie i do Karty wykonawcy – tam wykonawca wyśle swoją odpowiedź)</small></label>
+      <input id="asReplyEmail" type="email" placeholder="e-mail" autocomplete="off">
+      <input id="asReplyPhone" type="tel" placeholder="telefon (WhatsApp), np. 600 100 200" autocomplete="off" style="margin-top:6px">
+      <p class="small-note" id="asStorage"></p>
+      <p class="small-note">Wszystkie dane (rysunki, zdjęcia, usterki) są zapisywane tylko na tym urządzeniu. Kopię całego projektu zapisujesz na swoim dysku przyciskiem 💾 w projekcie, a raporty przyciskiem „Udostępnij”.</p>
+      <label class="check"><input type="checkbox" id="asSafe"> Tryb oszczędny <small>(mniej pamięci: rysunek mniej ostry przy zbliżeniu; włącz, jeśli aplikacja się zawiesza)</small></label>
+      <button class="btn" id="asFeedback" type="button" style="width:100%;margin-top:8px">💬 Zgłoś problem lub pomysł</button>
+      <button class="btn hidden" id="asLic" type="button" style="width:100%;margin-top:8px"></button>
+      <button class="btn hidden" id="asTeam" type="button" style="width:100%;margin-top:8px"></button>
+      <p class="small-note">Wersja <span id="appVersion"></span></p>
+      <p class="small-note">© Julia Błaż. Wszelkie prawa zastrzeżone. Aplikacja jest chroniona prawem autorskim — kopiowanie, modyfikowanie, rozpowszechnianie lub odsprzedaż jej kodu albo wyglądu bez pisemnej zgody autorki jest zabronione.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary big" id="asSave">Zapisz</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: BAZA KATEGORII (ekran główny) ============ -->
+<div id="myCatSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Moje kategorie usterek</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="small-note">To Twoja baza własnych kategorii, osobna dla każdej branży (jak baza wykonawców). Nowy projekt tej branży dostaje je razem z kategoriami domyślnymi, a do istniejącego projektu dodasz je przyciskiem „+ Dodaj” w formularzu usterki. Każdy projekt ma własną listę, więc zmiany w bazie nie ruszają istniejących projektów. Zmiany zapisują się od razu.</p>
+      <label class="lbl" for="mcInd">Branża</label>
+      <select id="mcInd"></select>
+      <p class="small-note" id="mcState"></p>
+      <div id="mcList" class="cat-edit"></div>
+      <button class="btn ghost" id="mcAdd" type="button" style="width:100%;margin-top:8px">+ Dodaj kategorię do bazy</button>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary big" id="mcSave" type="button">Gotowe</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: KONTO FIRMOWE (Zespół) ============ -->
+<div id="teamSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Konto firmowe</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body" id="teamBody"></div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: LICENCJA ============ -->
+<div id="licSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Licencja</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p id="licState"><b></b></p>
+      <label class="lbl" for="licCode">Kod licencji <small>(dostajesz go e-mailem po zakupie)</small></label>
+      <textarea id="licCode" rows="4" placeholder="USTERKI.…" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+      <button class="btn" id="licPaste" type="button">📋 Wklej kod ze schowka</button>
+      <p class="small-note" id="licMsg" style="color:#c0392b"></p>
+      <p class="small-note">Kod jest przypisany do jednej osoby i działa na 2 urządzeniach (np. telefon i iPad): jej imię i nazwisko widać w stopce raportów. Dane w aplikacji są zawsze Twoje i nigdy nie są kasowane.</p>
+    </div>
+    <div class="sheet-foot">
+      <a class="btn big" id="licBuy" href="kup/" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Kup licencję</a>
+      <button class="btn primary big" id="licSave" type="button">Aktywuj</button>
+      <button class="btn big hidden" id="licRelease" type="button">Odłącz to urządzenie</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: KOD Z MAILA OTWARTY W PRZEGLĄDARCE (iPhone) ============ -->
+<div id="licLinkSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Kod licencji gotowy</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p><b>Jeśli masz Usterki na ekranie głównym telefonu</b>, aktywuj kod w tej aplikacji z ikonki (przeglądarka i aplikacja z ikonki to na iPhonie dwa osobne miejsca):</p>
+      <ol class="small-note" style="font-size:1rem;line-height:1.5;padding-left:20px">
+        <li>Dotknij „Kopiuj kod” poniżej.</li>
+        <li>Zamknij tę stronę i otwórz Usterki z ikonki na ekranie głównym.</li>
+        <li>Wejdź w ⚙ Ustawienia → Licencja i dotknij „Wklej kod ze schowka”, potem „Aktywuj”.</li>
+      </ol>
+      <button class="btn primary big" id="llCopy" type="button">Kopiuj kod</button>
+      <textarea id="llCode" rows="3" readonly style="margin-top:10px"></textarea>
+      <p class="small-note"><b>Nie masz jeszcze aplikacji na ekranie głównym?</b> W Safari dotknij „Udostępnij” (kwadrat ze strzałką) → „Do ekranu początkowego”, otwórz Usterki z nowej ikonki i zrób kroki 2–3. Możesz też używać aplikacji od razu w przeglądarce: dotknij przycisku poniżej.</p>
+      <p class="small-note">Jeśli ta strona otworzyła się w innej przeglądarce niż Safari (np. Edge albo Chrome), skopiuj adres usterkiapp.com/usterki, otwórz go w Safari i dodaj ikonkę stamtąd.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn big" id="llHere" type="button">Wolę aktywować w tej przeglądarce</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: DODAJ DO EKRANU GŁÓWNEGO (iPhone, Safari) ============ -->
+<div id="iosInstallSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Ostatni krok: ikona na ekranie</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p>Teraz jesteś w przeglądarce. Żeby mieć Usterki jak zwykłą aplikację (bez internetu, z własną ikonką), dodaj je do ekranu głównego:</p>
+      <ol class="ios-steps" id="iosStepsSafari">
+        <li><span class="ios-n">1</span><span>Na dole ekranu dotknij przycisku <b>Udostępnij</b> <span class="ios-ico">⬆︎</span> (kwadrat ze strzałką w górę).</span></li>
+        <li><span class="ios-n">2</span><span>Przewiń listę w dół i wybierz <b>„Do ekranu początkowego”</b> <span class="ios-ico">➕</span>.</span></li>
+        <li><span class="ios-n">3</span><span>Dotknij <b>„Dodaj”</b> w prawym górnym rogu.</span></li>
+        <li><span class="ios-n">4</span><span>Zamknij przeglądarkę i otwórz <b>Usterki z nowej ikonki</b>.</span></li>
+      </ol>
+      <div id="iosOther" class="hidden">
+        <p><b>Uwaga:</b> ta strona jest otwarta w innej przeglądarce niż Safari (np. Edge, Chrome). Na iPhonie najpewniej dodasz ikonkę przez Safari:</p>
+        <ol class="ios-steps">
+          <li><span class="ios-n">1</span><span>Dotknij <b>„Kopiuj adres strony”</b> poniżej.</span></li>
+          <li><span class="ios-n">2</span><span>Otwórz <b>Safari</b> (niebieski kompas) i wklej adres w pasek na górze lub na dole (przytrzymaj palec, <b>„Wklej i przejdź”</b>).</span></li>
+          <li><span class="ios-n">3</span><span>W Safari dotknij <b>Udostępnij</b> <span class="ios-ico">⬆︎</span> → <b>„Do ekranu początkowego”</b> → <b>„Dodaj”</b>.</span></li>
+          <li><span class="ios-n">4</span><span>Otwórz Usterki <b>z nowej ikonki</b> i wklej tam kod licencji.</span></li>
+        </ol>
+        <button class="btn primary big" id="iosCopyUrl" type="button">Kopiuj adres strony</button>
+      </div>
+      <p class="small-note"><b>Ważne:</b> aplikacja z ikonki nie widzi kodu wpisanego w przeglądarce, więc trzeba go tam wpisać jeszcze raz. Dotknij „Kopiuj kod licencji” poniżej, a w aplikacji z ikonki wejdź w ⚙ → Licencja → „Wklej kod ze schowka” → „Aktywuj”. Kod działa na 2 urządzeniach, więc mieści się i przeglądarka, i ikonka.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary big" id="iosCopyCode" type="button">Kopiuj kod licencji</button>
+      <button class="btn big" id="iosLater" type="button">Zrobię to później</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: ZGŁOSZENIE PROBLEMU / POMYSŁU ============ -->
+<div id="fbSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Zgłoś problem lub pomysł</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="lbl">Czego dotyczy?</label>
+      <div class="cats" id="fbType">
+        <button type="button" class="cat sel" data-t="Błąd">🐞 Coś nie działa</button>
+        <button type="button" class="cat" data-t="Pomysł">💡 Pomysł / co dodać</button>
+        <button type="button" class="cat" data-t="Inne">✉️ Inne</button>
+      </div>
+      <label class="lbl" for="fbText">Opisz krótko</label>
+      <textarea id="fbText" rows="5" placeholder="np. po kliknięciu „Raport” nic się nie dzieje / przydałaby się opcja…"></textarea>
+      <p class="small-note">Po kliknięciu „Wyślij” otworzy się Twoja poczta z gotową wiadomością. Możesz dołączyć do niej zrzut ekranu. Do wiadomości dodamy automatycznie wersję aplikacji i rodzaj telefonu, żeby łatwiej było znaleźć problem.</p>
+    </div>
+    <div class="sheet-foot col">
+      <button class="btn primary big" id="fbSend">✉️ Wyślij</button>
+      <button class="btn ghost" id="fbCopy">Kopiuj treść (gdy poczta się nie otwiera)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: RYSUNKI PROJEKTU ============ -->
+<div id="plansSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Rysunki w projekcie</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="small-note">Jeden projekt może mieć kilka rysunków PDF, np. osobno każdą kondygnację budynku (Parter, Piętro 1…) albo każdy etap. Stuknij rysunek, żeby go otworzyć.</p>
+      <div id="plansList"></div>
+      <input type="file" id="planInput" accept="application/pdf,.pdf" hidden>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary big" id="planAdd">+ Dodaj rysunek (PDF)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: RODZAJ RAPORTU ============ -->
+<div id="kindSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Jaki to będzie raport?</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="ind-list">
+        <div class="ind" role="button" data-kind="defects"><span class="ii">⚠️</span><span class="it"><b>Raport usterkowy</b><br><small>Zdjęcia usterek z numerami, statusem „do usunięcia”, terminami i tabelą zestawienia.</small></span></div>
+        <div class="ind" role="button" data-kind="visit"><span class="ii">📋</span><span class="it"><b>Raport z wizyty</b><br><small>Zdjęcia i uwagi z wizyty na budowie, np. BHP. Bez statusów, terminów i tabeli usterek.</small></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: SKĄD RYSUNEK ============ -->
+<div id="srcSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Na czym zaznaczać punkty?</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="fav-box"><input type="checkbox" id="srcFav"> <span>⭐ Zapamiętaj ten wybór</span></label>
+      <div class="ind-list">
+        <div class="ind" role="button" id="srcPdf"><span class="ii">📄</span><span class="it"><b>Rysunek z pliku PDF</b><br><small>Wgraj projekt lub rzut i zaznaczaj punkty na rysunku.</small></span></div>
+        <div class="ind" role="button" data-blank="p"><span class="ii"><svg viewBox="0 0 30 30" width="30" height="30" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="1" width="20" height="28" rx="2"/></svg></span><span class="it"><b>Czysta kartka (A4)</b><br><small>Bez PDF-a: pusta kartka A4, na której przytrzymujesz palcem i dodajesz punkty.</small></span></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: WYBÓR BRANŻY ============ -->
+<div id="indSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Jaka to budowa?</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="small-note">Wybierz branżę — dostaniesz gotową listę kategorii usterek. Stuknij ☆, żeby dodać branżę do ulubionych: będzie na górze listy. Ulubiony szablon (branża + rodzaj raportu + rysunek/kartka) zapiszesz w ostatnim kroku kreatora.</p>
+      <div id="indList" class="ind-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: DODAJ KATEGORIĘ DO PROJEKTU ============ -->
+<div id="addCatSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Dodaj kategorię do projektu</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div id="acBaseWrap">
+        <label class="lbl">Z Twojej bazy kategorii <small>(dotknij, aby dodać do tego projektu)</small></label>
+        <div class="cats" id="acBase"></div>
+      </div>
+      <label class="lbl" for="acName">Nowa kategoria tylko w tym projekcie</label>
+      <input id="acName" type="text" maxlength="60" autocomplete="off" placeholder="nazwa kategorii">
+      <button class="btn primary" id="acAdd" type="button" style="width:100%;margin-top:8px">Dodaj</button>
+      <p class="small-note">Kategorie na stałe (do nowych projektów) dodajesz na ekranie głównym: 🏷 Kategorie.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: WŁASNE KATEGORIE (branża ogólna) ============ -->
+<div id="ownCatSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Kategorie usterek</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="small-note">Ułóż własną listę kategorii dla tego projektu: zmień nazwy, usuń niepotrzebne, dopisz swoje. Stuknij kolor, żeby go zmienić. Listę można później zmienić w ⚙︎ projektu.</p>
+      <div id="ocList" class="cat-edit"></div>
+      <button class="btn ghost" id="ocAdd" type="button" style="width:100%;margin-top:8px">+ Dodaj kategorię</button>
+      <button class="btn ghost" id="ocReset" type="button" style="width:100%;margin-top:8px">Przywróć listę domyślną</button>
+      <button class="btn" id="ocNext" type="button" style="width:100%;margin-top:12px">Dalej</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: NAZWA NOWEGO PROJEKTU ============ -->
+<div id="nameSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Jak nazwać projekt?</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="small-note">Wpisz nazwę budowy lub zostaw podpowiedź z nazwy pliku. Zmienisz ją później w ⚙︎ projektu.</p>
+      <input id="newProjName" type="text" maxlength="120" autocomplete="off" placeholder="Nazwa projektu">
+      <div id="newProjMode" class="hidden" style="margin-top:12px">
+        <label style="display:block;margin:6px 0"><input type="radio" name="newProjMode" id="newProjModeTeam" checked> <span id="newProjModeTeamLabel"></span></label>
+        <label class="lbl" for="newProjVis" style="margin:6px 0 2px">Kto widzi ten projekt?</label>
+        <select id="newProjVis" style="width:100%"><option value="">👥 Cały zespół firmy</option><option value="admin">🔒 Tylko administrator (i ja)</option></select>
+        <select id="newProjTeamSel" class="hidden" style="width:100%;margin:2px 0 6px" aria-label="Firma"></select>
+        <label style="display:block;margin:6px 0"><input type="radio" name="newProjMode" id="newProjModePrivate"> <span>🔒 Prywatny (tylko na tym urządzeniu)</span></label>
+        <p class="small-note">Projekty w trybie firmowym widzi administrator Twojej firmy.</p>
+      </div>
+      <label id="nameFavBox" class="fav-box hidden"><input type="checkbox" id="nameFav"> <span>⭐ Zapamiętaj ten wybór</span></label>
+      <button id="newProjOk" class="btn" type="button" style="margin-top:12px;width:100%">Utwórz projekt</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: PODGLĄD RAPORTU ============ -->
+<div id="prevSheet" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head">
+      <h3 id="prevTitle">Podgląd raportu</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body prev-body" id="prevBody"></div>
+    <div class="sheet-foot">
+      <button class="btn ghost" data-close>Zamknij</button>
+      <button class="btn primary big" id="prevShare">📤 Udostępnij</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: USUWANIE PROJEKTU ============ -->
+<div id="delSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Usunąć projekt?</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p>Projekt <b id="delName"></b> zostanie usunięty z tego urządzenia razem z całą zawartością:</p>
+      <p class="small-note" id="delInfo"></p>
+      <p class="cs-status" id="delBackup"></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn ghost" data-close>Anuluj</button>
+      <button class="btn big danger-solid" id="delGo">Usuń</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: UDOSTĘPNIANIE PROJEKTU ============ -->
+<div id="shareSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Udostępnij współpracownikom</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p id="shText"></p>
+      <p class="small-note"><b>Ważne:</b> każdy pracuje na własnej kopii. Zmiany nie łączą się same, a plik z nowszymi zmianami trzeba przesłać dalej ręcznie. Jeśli potrzebujesz wspólnej pracy na żywo, to wersja firmowa „Zespół” (wkrótce).</p>
+      <p class="cs-status" id="shInfo"></p>
+      <button class="btn primary big" id="shSend">👥 Wyślij plik projektu</button>
+      <button class="btn danger ghost" id="shOff" style="width:100%;margin-top:10px">Wyłącz udostępnianie</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: KOPIA PROJEKTU ============ -->
+<div id="backupSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Kopia projektu na dysku</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p>Zapisz cały projekt w jednym pliku na swoim dysku (Dysk Google, iCloud, OneDrive lub inny). Plik zawiera rysunek, wszystkie usterki, zdjęcia i historię raportów. Same pliki PDF raportów zapisujesz osobno przyciskiem „💾 Zapisz raport” – dzięki temu kopia jest mała i zapisuje się szybko.</p>
+      <p class="small-note">Gdy zgubisz telefon albo wyczyścisz przeglądarkę: otwórz aplikację na nowym urządzeniu → „Wczytaj projekt z kopii” → wybierz ten plik.</p>
+      <p class="cs-status" id="bkStatus"></p>
+      <div id="bkProgress" class="progress hidden"><div class="bar"><i></i></div><span>Tworzenie kopii…</span></div>
+      <div id="bkResult" class="hidden result-box">
+        <p id="bkResultText"></p>
+        <button class="btn primary big" id="bkShare">💾 Zapisz kopię projektu</button>
+        <button class="btn primary hidden" id="bkAllow"></button>
+        <button class="btn hidden" id="bkFolder"></button>
+        <button class="link-btn hidden" id="bkFolderPick">Wybierz inny folder</button>
+        <button class="btn ghost hidden" id="bkDownload">Pobierz plik</button>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary big hidden" id="bkMake">💾 Utwórz kopię ponownie</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: BAZA WYKONAWCÓW ============ -->
+<div id="contrSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>👷 Wykonawcy</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="small-note" style="margin-top:0">Twoja baza wykonawców, osobna dla każdej branży. Wybierz branżę: widzisz jej wykonawców i do niej dodajesz nowych. Podpowiadają się w projektach i usterkach tej branży.</p>
+      <label class="lbl" for="csInd">Branża</label>
+      <select id="csInd"></select>
+      <div class="add-row"><input id="csIn" type="text" placeholder="nazwa wykonawcy" autocomplete="off"><button type="button" class="plus-btn" id="csAdd" aria-label="Dodaj wykonawcę">+</button></div>
+      <div class="clist" id="csList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WYBÓR: SZKIC NA CZYM ============ -->
+<div id="skPick" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>✏️ Dodaj szkic</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div id="skPickPhotosBox" class="hidden">
+        <label class="lbl" style="margin-top:0">Rysuj na zdjęciu tej usterki <small>(dotknij zdjęcia)</small></label>
+        <div class="photos" id="skPickPhotos"></div>
+      </div>
+      <label class="lbl">albo</label>
+      <div class="col-btns">
+        <button class="btn" id="skPickCam" type="button">📷 Zrób nowe zdjęcie i rysuj na nim</button>
+        <button class="btn" id="skPickGal" type="button">🖼 Wybierz zdjęcie z galerii i rysuj</button>
+        <button class="btn" id="skPickBlank" type="button">📄 Rysuj na pustej kartce</button>
+      </div>
+      <input type="file" id="skCamInput" accept="image/*" capture="environment" hidden>
+      <input type="file" id="skGalInput" accept="image/*" hidden>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: WYGLĄD RAPORTU ============ -->
+<div id="lookSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>🎨 Wygląd raportu</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="small-note" style="margin-top:0">Ustawienia obowiązują we wszystkich projektach na tym urządzeniu.</p>
+        <label class="lbl">Logo firmy <small>(na pierwszej stronie)</small></label>
+        <div class="logo-row"><img id="rpLogoImg" class="hidden" alt="Logo"><button type="button" class="btn ghost" id="rpLogoAdd">Dodaj logo</button><button type="button" class="link-btn hidden" id="rpLogoDel">Usuń</button></div>
+        <input type="file" id="logoInput" accept="image/*" hidden>
+        <label class="lbl" for="rpPhotoSize">Wielkość zdjęć</label>
+        <select id="rpPhotoSize"><option value="h">Pół strony na usterkę (2 usterki na stronie)</option><option value="l">Duże (jedno pod drugim)</option><option value="m">Średnie</option><option value="s">Małe (dwa obok siebie)</option></select>
+        <label class="check"><input type="checkbox" id="rpShowContr" checked> Pokazuj nazwy wykonawców w raporcie dla całej inwestycji i końcowym <small>(w raporcie dla wykonawcy nazwa jest zawsze)</small></label>
+        <label class="check only-defects"><input type="checkbox" id="rpCard" checked> Karta wykonawcy: instrukcja „Zgłoś do odbioru” na 1. stronie raportu i plik Karty w paczce ZIP oraz w raportach dla wykonawców</label>
+        <label class="check"><input type="checkbox" id="rpVector" checked> Rysunki w pełnej jakości: oryginalny rysunek z PDF-a, ostre napisy przy zbliżeniu <small>(raport jest większy o rozmiar stron rysunku; odznacz, jeśli plik ma być mały)</small></label>
+        <label class="check"><input type="checkbox" id="rpBeforeAfter" checked> Zdjęcia „przed” i „po” obok siebie (gdy jest zdjęcie z weryfikacji)</label>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary big" data-close type="button">✓ Gotowe</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WYBÓR OBSZARU ODBIORU ============ -->
+<div id="areaPick" class="sketch hidden">
+  <div class="sk-top">
+    <button class="icon-btn" id="apCancel" aria-label="Anuluj">✕</button>
+    <div class="sk-title" id="apTitle">Obszar odbioru</div>
+    <button class="btn primary" id="apSave">✓ Gotowe</button>
+  </div>
+  <div class="sk-area" id="apArea"><canvas id="apCanvas"></canvas></div>
+  <div class="sk-tools"><div class="sk-row"><span id="apHint">Dwoma palcami powiększysz i przesuniesz rysunek. Jednym palcem przeciągnij prostokąt wokół obszaru. Możesz dodać kilka obszarów na jednej stronie. W raporcie każdy ma swoją stronę powiększenia, a pod nią usterki z tego obszaru.</span><button id="apClear">Usuń zaznaczenie</button></div></div>
+</div>
+
+<div id="areaPrev" class="sketch hidden">
+  <div class="sk-top"><button class="icon-btn" id="apvClose" aria-label="Zamknij">✕</button><div class="sk-title">Podgląd obszaru odbioru</div></div>
+  <div class="sk-area" id="apvArea" style="overflow:auto;touch-action:pan-x pan-y pinch-zoom;align-items:flex-start"><img id="apvImg" alt="Podgląd obszaru" style="max-width:100%;background:#fff"></div>
+  <div class="sk-tools"><div class="sk-row"><span id="apvInfo"></span></div><div class="sk-row"><button id="apvChange">✏️ Zmień obszar</button><button id="apvDel">🗑 Usuń obszar</button><button id="apvClose2">Zamknij</button></div></div>
+</div>
+
+<!-- ============ EDYTOR SZKICU ============ -->
+<div id="sketch" class="sketch hidden">
+  <div class="sk-top">
+    <button class="icon-btn" id="skCancel" aria-label="Anuluj">✕</button>
+    <div class="sk-bgs" id="skBgs">
+      <button type="button" class="sk-tile" id="skTilePhoto"><img id="skTileImg" alt=""><span>Zdjęcie</span></button>
+      <button type="button" class="sk-tile" id="skTileBlank"><i></i><span>Czysta kartka</span></button>
+    </div>
+    <button class="btn primary" id="skSave">✓ Gotowe</button>
+  </div>
+  <div class="sk-area" id="skArea"><canvas id="skCanvas"></canvas></div>
+  <div class="sk-tools">
+    <div class="sk-row" id="skTools">
+      <button data-tool="pen" class="sel">✏️ Pisak</button><button data-tool="arrow">➜ Strzałka</button><button data-tool="circle">◯ Kółko</button><button data-tool="text">T Tekst</button>
+    </div>
+    <div class="sk-row">
+      <span id="skColors"><button data-c="#e53935" class="sel" style="background:#e53935"></button><button data-c="#ffd600" style="background:#ffd600"></button><button data-c="#1e88e5" style="background:#1e88e5"></button><button data-c="#111111" style="background:#111"></button><button data-c="#ffffff" style="background:#fff"></button></span>
+      <button id="skUndo">↶ Cofnij</button>
+    </div>
+  </div>
+</div>
+
+<div id="updBar" class="upd-bar hidden">
+  <span>🔄 <b>Dostępna nowa wersja aplikacji.</b> Twoje dane zostaną.</span>
+  <button class="btn primary" id="updGo" type="button">Zaktualizuj</button>
+  <button class="link-btn" id="updLater" type="button">Później</button>
+</div>
+<div id="toast" class="toast"></div>
+<div id="photoBusy" class="photo-busy" role="status" aria-live="polite"><span class="spin"></span><span>Przetwarzam zdjęcie…</span></div>
+
+<script src="i18n.js"></script>
+<script src="lang-en.js"></script>
+<script src="lang-uk.js"></script>
+<script src="guard.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
