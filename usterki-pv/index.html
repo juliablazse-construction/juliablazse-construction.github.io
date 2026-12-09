@@ -432,6 +432,30 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
   </div>
 </div>
 
+<!-- ============ ARKUSZ: DODAJ DO EKRANU GŁÓWNEGO (iPhone, Safari) ============ -->
+<div id="iosInstallSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Ostatni krok: ikona na ekranie</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p>Teraz jesteś w przeglądarce. Żeby mieć Usterki jak zwykłą aplikację (bez internetu, z własną ikonką), dodaj je do ekranu głównego:</p>
+      <ol class="ios-steps">
+        <li><span class="ios-n">1</span><span>Na dole ekranu dotknij przycisku <b>Udostępnij</b> <span class="ios-ico">⬆︎</span> (kwadrat ze strzałką w górę).</span></li>
+        <li><span class="ios-n">2</span><span>Przewiń listę w dół i wybierz <b>„Do ekranu początkowego”</b> <span class="ios-ico">➕</span>.</span></li>
+        <li><span class="ios-n">3</span><span>Dotknij <b>„Dodaj”</b> w prawym górnym rogu.</span></li>
+        <li><span class="ios-n">4</span><span>Zamknij przeglądarkę i otwórz <b>Usterki z nowej ikonki</b>.</span></li>
+      </ol>
+      <p class="small-note"><b>Ważne:</b> aplikacja z ikonki nie widzi kodu wpisanego w przeglądarce, więc trzeba go tam wpisać jeszcze raz. Dotknij „Kopiuj kod licencji” poniżej, a w aplikacji z ikonki wejdź w ⚙ → Licencja → „Wklej kod ze schowka” → „Aktywuj”. Kod działa na 2 urządzeniach, więc mieści się i przeglądarka, i ikonka.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary big" id="iosCopyCode" type="button">Kopiuj kod licencji</button>
+      <button class="btn big" id="iosLater" type="button">Zrobię to później</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ ARKUSZ: ZGŁOSZENIE PROBLEMU / POMYSŁU ============ -->
 <div id="fbSheet" class="sheet">
   <div class="sheet-card">
