@@ -131,6 +131,9 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
         <button type="button" class="mini-btn" id="dfSketch">✏️ Dodaj szkic</button></div>
       <textarea id="dfComment" rows="3" placeholder="np. opis usterki…"></textarea>
       <div class="sugg" id="dfCommentSugg"></div>
+      <div id="dfVoices" class="voices"></div>
+      <button type="button" class="btn ghost" id="dfVoiceRec">🎤 Nagraj komentarz głosowy</button>
+      <p class="small-note" id="dfVoiceNote">Możesz nagrać krótką wiadomość głosową (do 1,5 min) zamiast pisać albo oprócz pisania. Usłyszy ją każdy, kto dostanie projekt lub raport z Kartą wykonawcy.</p>
 
       <label class="lbl only-defects" for="dfContractor">Wykonawca <small>(opcjonalnie)</small></label>
       <input id="dfContractor" class="only-defects" type="text" placeholder="wybierz poniżej albo wpisz nowego" autocomplete="off" list="contractorList">

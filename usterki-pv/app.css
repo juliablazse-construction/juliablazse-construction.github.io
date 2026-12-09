@@ -212,6 +212,14 @@ select{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid
 .lbl-row{display:flex;align-items:flex-end;gap:6px}
 .lbl-row .lbl{flex:1}
 .mini-btn{border:1px solid var(--line);background:#fff;border-radius:14px;padding:5px 10px;font-size:13px;font-weight:600;margin-bottom:5px;white-space:nowrap}
+.voices{margin:6px 0 0}
+.vn{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.vn audio{flex:1;min-width:0;height:38px}
+.vn .vs{font-size:13px;color:var(--muted,#6b7684);white-space:nowrap}
+.vn .vm{font-size:13px;color:#8a5a00;background:#fff4e0;border-radius:8px;padding:6px 8px}
+.vn .rm{border:0;background:#fdecea;color:#b71c1c;border-radius:50%;width:30px;height:30px;font-size:15px}
+#dfVoiceRec{width:100%;margin-top:6px}
+#dfVoiceRec.rec{background:#fdecea;border-color:#d32f2f;color:#b71c1c}
 .mini-btn.rec{background:#fdecea;border-color:#d32f2f;color:#b71c1c}
 .due-row{display:flex;gap:6px;align-items:center}
 .due-row input{flex:1;min-width:0}
@@ -410,7 +418,7 @@ body.kind-visit .only-defects{display:none!important}
 #btnSyncProj.hidden{display:none}
 #btnSyncProj.pend{border-color:#ff9800}
 #btnSyncProj.ok .bi{filter:none}
-#defectSheet.dfLocked :is(.photo-btns,#dfDelete,#dfMove,#dfSketch,#dfMic){display:none!important}
+#defectSheet.dfLocked :is(.photo-btns,#dfDelete,#dfMove,#dfSketch,#dfMic,#dfVoiceRec,#dfVoices .rm){display:none!important}
 #defectSheet.dfLocked :is(#dfContrAll,#dfCats,#dfComment,#dfContractor,.due-row,#dfDue,#dfMore .sugg,#dfPhotos .rm,#dfPhotos .ed,#dfCommentSugg,#dfContractorSugg){pointer-events:none;opacity:.65}
 
 .rq .rqp{font-size:13px;color:#6b7684}.rq .rqimg{display:block;max-width:100%;max-height:220px;border-radius:8px;margin:4px 0}
