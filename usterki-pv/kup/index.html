@@ -119,6 +119,7 @@ section{padding-block:56px}
 .plan .btn{margin-top:auto}
 .pay-note{font-size:.92rem;color:var(--muted);text-align:center}
 .consent{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:.92rem;line-height:1.4;margin:14px 0 12px;cursor:pointer}.consent input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--navy)}.consent a{color:inherit}#buyBtn[aria-disabled="true"]{opacity:.55}
+.buyform{display:grid;gap:10px;margin:14px 0 4px;text-align:left}.buyform .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.buyform input[type=text],.buyform input[type=email]{font:inherit;width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line,#c9d2d9);border-radius:10px;background:#fff;color:inherit}.buyform small{color:var(--muted);font-size:.85rem}button.btn{font:inherit;cursor:pointer;border:0}
 .soon{display:none;font-size:.95rem;background:var(--grid);border-radius:8px;padding:12px 14px}
 .soon.show{display:block}
 @media (max-width:760px){.price{grid-template-columns:1fr}}
@@ -359,9 +360,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
           <li>Możesz udostępnić projekt do 5 współpracownikom, którzy pracują bez własnego kodu</li>
         </ul>
         <label class="consent"><input type="checkbox" id="consent"><span>Chcę, aby kod aktywacyjny został wysłany od razu po zapłacie. Wiem, że po jego wysłaniu tracę ustawowe prawo odstąpienia od umowy (zasady zwrotu opisuje <a href="regulamin/">regulamin, § 6</a>). Akceptuję <a href="regulamin/">regulamin</a>.</span></label>
-        <a class="btn main" id="buyBtn" href="https://paywall.pay.ing.pl/multipayment/1bcbf7b2-af02-44c1-8913-5156a090a946" aria-disabled="true">Kupuję · BLIK lub karta</a>
+        <form class="buyform" id="buyForm" method="post" action="https://usterki-licencje.usterki-aplikacja.workers.dev/kup">
+        <div class="two"><input type="text" name="first" placeholder="Imię" autocomplete="given-name" maxlength="40" required><input type="text" name="last" placeholder="Nazwisko" autocomplete="family-name" maxlength="40" required></div>
+        <input type="email" name="email" placeholder="E-mail, na który wyślę kod" autocomplete="email" maxlength="120" required>
+        <input type="text" name="firma" placeholder="Firma i NIP (do faktury)" maxlength="120">
+        <small>Imię i nazwisko pojawi się w Twoich raportach PDF. Kod dostaniesz na ten e-mail.</small>
+        <input type="hidden" name="lang" value="pl">
+        <button type="submit" class="btn main" id="buyBtn" aria-disabled="true">Kupuję · BLIK lub karta</button>
+        </form>
         <p class="soon" id="soonMsg" role="status">Zaznacz zgodę powyżej, aby przejść do płatności.</p>
-        <p class="pay-note">Po zapłacie dostajesz maila z kodem aktywacyjnym. Chcesz fakturę? W polu „Wiadomość do sprzedawcy" wpisz imię i nazwisko albo nazwę firmy i NIP.</p>
+        <p class="pay-note">Po zapłacie dostajesz maila z kodem aktywacyjnym. Chcesz fakturę? Wpisz firmę i NIP w polu powyżej.</p>
       </div>
     </div>
     <div class="price" style="margin-top:20px;grid-template-columns:1fr">
@@ -438,6 +446,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   if(b && c){
     c.addEventListener('change',function(){ b.setAttribute('aria-disabled', c.checked?'false':'true'); if(c.checked) m.classList.remove('show'); });
     b.addEventListener('click',function(e){ if(!c.checked){ e.preventDefault(); m.classList.add('show'); c.focus(); } });
+    if(/[?&]blad=dane/.test(location.search)){ m.textContent=document.documentElement.lang==='en'?'Please fill in first name, last name and a valid e-mail.':'Uzupełnij imię, nazwisko i poprawny e-mail.'; m.classList.add('show'); }
   }
 })();
 </script>
