@@ -396,6 +396,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <p id="licState"><b></b></p>
       <label class="lbl" for="licCode">Kod licencji <small>(dostajesz go e-mailem po zakupie)</small></label>
       <textarea id="licCode" rows="4" placeholder="USTERKI.…" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+      <button class="btn" id="licPaste" type="button">📋 Wklej kod ze schowka</button>
       <p class="small-note" id="licMsg" style="color:#c0392b"></p>
       <p class="small-note">Kod jest przypisany do jednej osoby i działa na 2 urządzeniach (np. telefon i iPad): jej imię i nazwisko widać w stopce raportów. Dane w aplikacji są zawsze Twoje i nigdy nie są kasowane.</p>
     </div>
@@ -403,6 +404,30 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <a class="btn big" id="licBuy" href="kup/" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Kup licencję</a>
       <button class="btn primary big" id="licSave" type="button">Aktywuj</button>
       <button class="btn big hidden" id="licRelease" type="button">Odłącz to urządzenie</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: KOD Z MAILA OTWARTY W PRZEGLĄDARCE (iPhone) ============ -->
+<div id="licLinkSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Kod licencji gotowy</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p><b>Jeśli masz Usterki na ekranie głównym telefonu</b>, aktywuj kod w tej aplikacji z ikonki (przeglądarka i aplikacja z ikonki to na iPhonie dwa osobne miejsca):</p>
+      <ol class="small-note" style="font-size:1rem;line-height:1.5;padding-left:20px">
+        <li>Dotknij „Kopiuj kod” poniżej.</li>
+        <li>Zamknij tę stronę i otwórz Usterki z ikonki na ekranie głównym.</li>
+        <li>Wejdź w ⚙ Ustawienia → Licencja i dotknij „Wklej kod ze schowka”, potem „Aktywuj”.</li>
+      </ol>
+      <button class="btn primary big" id="llCopy" type="button">Kopiuj kod</button>
+      <textarea id="llCode" rows="3" readonly style="margin-top:10px"></textarea>
+      <p class="small-note"><b>Nie masz jeszcze aplikacji na ekranie głównym?</b> W Safari dotknij „Udostępnij” (kwadrat ze strzałką) → „Do ekranu początkowego”, otwórz Usterki z nowej ikonki i zrób kroki 2–3. Możesz też używać aplikacji od razu w przeglądarce: dotknij przycisku poniżej.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn big" id="llHere" type="button">Wolę aktywować w tej przeglądarce</button>
     </div>
   </div>
 </div>
