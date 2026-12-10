@@ -126,6 +126,10 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
 
       <label class="lbl">Kategoria</label>
       <div class="cats" id="dfCats"></div>
+      <div id="dfAccWrap" class="hidden">
+        <label class="lbl" for="dfAcc">Warunek odbioru <small>(opcjonalnie)</small></label>
+        <select id="dfAcc" style="width:100%"></select>
+      </div>
 
       <div class="lbl-row"><label class="lbl" for="dfComment">Komentarz <small>(opcjonalnie)</small></label>
         <button type="button" class="mini-btn hidden" id="dfMic">🎤 Dyktuj</button>
