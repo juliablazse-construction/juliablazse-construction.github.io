@@ -87,6 +87,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     <button id="btnList"><span class="bi">☰</span>Usterki <b id="defCount">0</b></button>
     <button id="btnSite"><span class="bi">📷</span>Dodaj zdjęcie <b id="siteCount" class="hidden">0</b></button>
     <button id="btnSyncProj" class="hidden" type="button"><span class="bi">🔄</span><span id="syncProjLbl">Wyślij</span></button>
+    <button id="btnAcc" class="hidden" type="button"><span class="bi">✅</span>Odbiór <b id="accCount" class="hidden">0</b></button>
     <button id="btnReport" class="primary"><span class="bi">⎙</span>Raport</button>
   </nav>
 </section>
@@ -310,6 +311,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <div id="psCats" class="cat-edit"></div>
       <div class="sugg" id="psCatBase"></div>
       <button class="btn ghost" id="psAddCat" style="width:100%;margin-top:8px">+ Dodaj kategorię</button>
+      <button class="btn ghost" id="psAcc" style="width:100%;margin-top:8px">📋 Warunki odbioru</button>
       <label class="lbl" for="psTables" id="psTablesLbl">Rodzaje stołów <small>(jeden w linii — pojawią się jako podpowiedzi)</small></label>
       <textarea id="psTables" rows="3"></textarea>
       <label class="lbl" for="psModules" id="psModulesLbl">Rodzaje modułów <small>(jeden w linii)</small></label>
@@ -373,6 +375,50 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     </div>
     <div class="sheet-foot">
       <button class="btn primary big" id="mcSave" type="button">Gotowe</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZE: WARUNKI ODBIORU ============ -->
+<div id="accEditSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Warunki odbioru</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="small-note">Punkty do sprawdzenia przy odbiorze, osobno dla każdej kategorii. Przy odbiorze oznaczysz każdy jako zgodny, niezgodny albo nie dotyczy.</p>
+      <div id="aeList"></div>
+      <hr>
+      <button class="btn ghost" id="aeFromProj" type="button" style="width:100%;margin-bottom:8px">📥 Kopiuj z innego projektu</button>
+      <button class="btn ghost" id="aeFromBase" type="button" style="width:100%;margin-bottom:8px">📥 Dodaj z bazy na urządzeniu</button>
+      <button class="btn ghost" id="aeToBase" type="button" style="width:100%">📤 Zapisz do bazy na urządzeniu</button>
+      <p class="small-note">Kopiowanie dopasowuje kategorie po nazwie. Baza jest osobna dla każdej branży.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary big" id="aeSave" type="button">Zapisz</button>
+    </div>
+  </div>
+</div>
+<div id="aePickSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Wybierz projekt</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body"><div id="aePickList"></div></div>
+  </div>
+</div>
+<div id="accSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>Odbiór</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="small-note" id="accSum"></p>
+      <div id="accTabs" class="acc-tabs"></div>
+      <div id="accList"></div>
     </div>
   </div>
 </div>

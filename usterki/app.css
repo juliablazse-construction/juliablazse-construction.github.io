@@ -435,3 +435,13 @@ body.kind-visit .only-defects{display:none!important}
 
 #pcCanvas{background:#e9eef3;touch-action:none}
 #planCrop .sk-row button{flex:1}
+
+/* Warunki odbioru (v1.74.0) */
+.ae-head{display:flex;align-items:center;gap:8px;margin:14px 0 6px}.ae-head .dot,.acc-tab .dot{width:12px;height:12px;border-radius:3px;flex:none;display:inline-block}
+.ae-head b{flex:1}.ae-n{color:var(--muted);font-size:13px}.ae-head .btn{min-height:36px;padding:4px 10px;font-size:14px}.ae-row{margin-bottom:6px}
+.acc-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}.acc-tab{flex:none;border:1px solid var(--line);background:#fff;border-radius:18px;padding:7px 12px;font-size:14px;display:flex;align-items:center;gap:6px}
+.acc-tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}.acc-tab small{opacity:.8}
+.acc-item{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;background:#fff}.acc-item.r-nok{border-color:#c0392b}.acc-item.r-ok{border-color:#1f7a5a}
+.acc-txt{font-size:15px;margin-bottom:8px}.acc-btns{display:flex;gap:6px}.acc-b{flex:1;min-height:46px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:14px}
+.acc-b.ok.on{background:#1f7a5a;color:#fff;border-color:#1f7a5a}.acc-b.nok.on{background:#c0392b;color:#fff;border-color:#c0392b}.acc-b.na.on{background:#6b7684;color:#fff;border-color:#6b7684}
+.acc-nok{margin-top:8px;display:flex;flex-direction:column;gap:6px}.acc-nok input{padding:8px 10px}
