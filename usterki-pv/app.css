@@ -462,3 +462,13 @@ details.hint>summary{cursor:pointer;font-size:12px;list-style:none}
 details.hint>summary::-webkit-details-marker{display:none}
 details.hint>summary::before{content:'ℹ︎ '}
 details.hint .small-note{margin:4px 0 0}
+
+/* Czysta kartka: lista zamiast białej strony (v1.81.0) */
+.bl-foot{display:none}
+body.blank-list #viewer{position:absolute;left:-9999px;top:0;width:100vw;height:100vh;visibility:hidden;pointer-events:none}
+body.blank-list #btnFit,body.blank-list #btnList{display:none!important}
+body.blank-list #listSheet{position:static;flex:1;min-height:0;background:var(--bg,#fff);display:flex;align-items:stretch;justify-content:center;z-index:auto}
+body.blank-list #listSheet .sheet-card{height:auto;max-height:none;flex:1;border-radius:0;animation:none;box-shadow:none}
+body.blank-list #listSheet .sheet-head{display:none}
+body.blank-list .bl-foot{display:flex}
+body.blank-list .bl-foot .btn{flex:1;min-height:52px;font-size:16px;font-weight:700}
