@@ -100,20 +100,6 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <button class="icon-btn" id="dfClose" aria-label="Zamknij">✕</button>
     </div>
     <div class="sheet-body">
-      <div id="dfVerify" class="verify only-defects hidden">
-        <label class="lbl" style="margin-top:2px">Weryfikacja usterki</label>
-        <div class="vstat" id="dfStatus">
-          <button type="button" data-s="open">○ Do usunięcia</button>
-          <button type="button" data-s="fixed">✓ Usunięta</button>
-          <button type="button" data-s="remarks">⚠ Uwagi</button>
-        </div>
-        <label class="lbl" for="dfVBy" style="margin-top:0">Inspektor</label>
-        <input id="dfVBy" type="text" placeholder="imię i nazwisko" style="margin-bottom:8px">
-        <textarea id="dfVComment" rows="2" placeholder="Komentarz z weryfikacji (opcjonalnie), np. poprawione tylko częściowo"></textarea>
-        <div class="photos" id="dfVPhotos"></div>
-        <button class="btn ghost" id="dfVCamera" type="button" style="width:100%;margin-top:6px">📷 Zdjęcie z weryfikacji</button>
-        <div id="dfHistory" class="history"></div>
-      </div>
       <label class="lbl hidden" id="dfPhotosLbl">Zdjęcia usterki</label>
       <div class="photos" id="dfPhotos"></div>
       <div class="photo-btns">
@@ -125,11 +111,6 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
 
       <label class="lbl">Kategoria</label>
       <div class="cats" id="dfCats"></div>
-      <div id="dfAccWrap" class="hidden">
-        <label class="lbl">Warunki odbioru</label>
-        <div id="dfAccList"></div>
-      </div>
-
       <div class="lbl-row"><label class="lbl" for="dfComment">Komentarz <small>(opcjonalnie)</small></label>
         <button type="button" class="mini-btn hidden" id="dfMic">🎤 Dyktuj</button>
         <button type="button" class="mini-btn" id="dfSketch">✏️ Dodaj szkic</button></div>
@@ -137,8 +118,11 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <div class="sugg" id="dfCommentSugg"></div>
       <div id="dfVoices" class="voices"></div>
       <button type="button" class="btn ghost" id="dfVoiceRec">🎤 Nagraj komentarz głosowy</button>
-      <p class="small-note" id="dfVoiceNote">Możesz nagrać krótką wiadomość głosową (do 1,5 min) zamiast pisać albo oprócz pisania. Usłyszy ją każdy, kto dostanie projekt lub raport z Kartą wykonawcy.</p>
+      <details class="hint" id="dfVoiceNote"><summary>Jak działa nagrywanie?</summary><p class="small-note">Możesz nagrać krótką wiadomość głosową (do 1,5 min) zamiast pisać albo oprócz pisania. Usłyszy ją każdy, kto dostanie projekt lub raport z Kartą wykonawcy.</p></details>
 
+      <details class="bar only-defects" id="dfContrBar">
+        <summary><span class="bar-t">👷 Wykonawca i termin</span><small class="bar-s" id="barContrS"></small></summary>
+        <div class="bar-body">
       <label class="lbl only-defects" for="dfContractor">Wykonawca <small>(opcjonalnie)</small></label>
       <input id="dfContractor" class="only-defects" type="text" placeholder="wybierz poniżej albo wpisz nowego" autocomplete="off" list="contractorList">
       <datalist id="contractorList"></datalist>
@@ -151,9 +135,17 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <label class="lbl only-defects" for="dfDue">Termin usunięcia <small>(opcjonalnie)</small></label>
       <div class="due-row only-defects"><input id="dfDue" type="date">
         <button type="button" data-days="3">+3 dni</button><button type="button" data-days="7">+7</button><button type="button" data-days="14">+14</button><button type="button" data-days="0" aria-label="Bez terminu">✕</button></div>
+        </div>
+      </details>
 
-      <details class="more" id="dfMore">
-        <summary>Szczegóły / lokalizacja <small>(opcjonalnie)</small></summary>
+      <details id="dfAccWrap" class="bar hidden">
+        <summary><span class="bar-t">📋 Warunki odbioru</span><small class="bar-s" id="barAccS"></small></summary>
+        <div class="bar-body"><div id="dfAccList"></div></div>
+      </details>
+
+      <details class="bar" id="dfMore">
+        <summary><span class="bar-t">📍 Szczegóły i lokalizacja</span><small class="bar-s" id="barMoreS"></small></summary>
+        <div class="bar-body">
         <label class="lbl" for="dfTable">Element</label>
         <input id="dfTable" type="text" placeholder="np. 2x28, 2x14…" autocomplete="off">
         <div class="sugg" data-for="dfTable"></div>
@@ -163,7 +155,25 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
         <label class="lbl" for="dfPlace">Lokalizacja / opis miejsca</label>
         <input id="dfPlace" type="text" placeholder="" autocomplete="off">
         <div class="sugg" id="dfPlaceSugg"></div>
+        </div>
       </details>
+      <details id="dfVerify" class="bar only-defects hidden">
+        <summary><span class="bar-t">✅ Weryfikacja i historia</span><small class="bar-s" id="barVerS"></small></summary>
+        <div class="bar-body">
+        <div class="vstat" id="dfStatus">
+          <button type="button" data-s="open">○ Do usunięcia</button>
+          <button type="button" data-s="fixed">✓ Usunięta</button>
+          <button type="button" data-s="remarks">⚠ Uwagi</button>
+        </div>
+        <label class="lbl" for="dfVBy" style="margin-top:0">Inspektor</label>
+        <input id="dfVBy" type="text" placeholder="imię i nazwisko" style="margin-bottom:8px">
+        <textarea id="dfVComment" rows="2" placeholder="Komentarz z weryfikacji (opcjonalnie), np. poprawione tylko częściowo"></textarea>
+        <div class="photos" id="dfVPhotos"></div>
+        <button class="btn ghost" id="dfVCamera" type="button" style="width:100%;margin-top:6px">📷 Zdjęcie z weryfikacji</button>
+        <div id="dfHistory" class="history"></div>
+        </div>
+      </details>
+
       <div class="meta" id="dfMeta"></div>
     </div>
     <div class="sheet-foot">

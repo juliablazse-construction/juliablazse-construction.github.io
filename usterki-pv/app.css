@@ -445,3 +445,20 @@ body.kind-visit .only-defects{display:none!important}
 .acc-txt{font-size:15px;margin-bottom:8px}.acc-btns{display:flex;gap:6px}.acc-b{flex:1;min-height:46px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:14px}
 .acc-b.ok.on{background:#1f7a5a;color:#fff;border-color:#1f7a5a}.acc-b.nok.on{background:#c0392b;color:#fff;border-color:#c0392b}.acc-b.na.on{background:#6b7684;color:#fff;border-color:#6b7684}
 .acc-nok{margin-top:8px;display:flex;flex-direction:column;gap:6px}.acc-nok input{padding:8px 10px}
+
+/* Belki rozwijane (v1.78.0): formularz usterki; ten sam wzór posłuży oknu Raport i ustawieniom */
+details.bar{margin:10px 0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+details.bar>summary{list-style:none;display:flex;flex-direction:column;gap:2px;padding:11px 38px 11px 14px;position:relative;cursor:pointer;font-weight:600;font-size:15px;color:#1b2430}
+details.bar>summary::-webkit-details-marker{display:none}
+details.bar>summary::after{content:'▾';position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#6b7684}
+details.bar[open]>summary::after{content:'▴'}
+details.bar[open]{border-color:#7ee2b8}
+details.bar[open]>summary{background:#eef9f4}
+details.bar .bar-s{font-weight:400;font-size:12px;color:var(--muted,#6b7684);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.bar>.bar-body{padding:2px 14px 14px}
+details.bar>.bar-body .lbl:first-child{margin-top:10px}
+details.hint{margin:4px 2px 0;font-size:13px;color:var(--muted,#6b7684)}
+details.hint>summary{cursor:pointer;font-size:12px;list-style:none}
+details.hint>summary::-webkit-details-marker{display:none}
+details.hint>summary::before{content:'ℹ︎ '}
+details.hint .small-note{margin:4px 0 0}
