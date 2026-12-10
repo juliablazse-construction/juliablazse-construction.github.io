@@ -87,7 +87,6 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     <button id="btnList"><span class="bi">☰</span>Usterki <b id="defCount">0</b></button>
     <button id="btnSite"><span class="bi">📷</span>Dodaj zdjęcie <b id="siteCount" class="hidden">0</b></button>
     <button id="btnSyncProj" class="hidden" type="button"><span class="bi">🔄</span><span id="syncProjLbl">Wyślij</span></button>
-    <button id="btnAcc" class="hidden" type="button"><span class="bi">✅</span>Odbiór <b id="accCount" class="hidden">0</b></button>
     <button id="btnReport" class="primary"><span class="bi">⎙</span>Raport</button>
   </nav>
 </section>
@@ -127,8 +126,8 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <label class="lbl">Kategoria</label>
       <div class="cats" id="dfCats"></div>
       <div id="dfAccWrap" class="hidden">
-        <label class="lbl" for="dfAcc">Warunek odbioru <small>(opcjonalnie)</small></label>
-        <select id="dfAcc" style="width:100%"></select>
+        <label class="lbl">Warunki odbioru</label>
+        <div id="dfAccList"></div>
       </div>
 
       <div class="lbl-row"><label class="lbl" for="dfComment">Komentarz <small>(opcjonalnie)</small></label>
@@ -316,6 +315,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <div class="sugg" id="psCatBase"></div>
       <button class="btn ghost" id="psAddCat" style="width:100%;margin-top:8px">+ Dodaj kategorię</button>
       <button class="btn ghost" id="psAcc" style="width:100%;margin-top:8px">📋 Warunki odbioru</button>
+      <button class="btn ghost" id="psAccView" style="width:100%;margin-top:8px">✅ Przegląd odbioru (zgodne / niezgodne)</button>
       <label class="lbl" for="psTables" id="psTablesLbl">Rodzaje stołów <small>(jeden w linii — pojawią się jako podpowiedzi)</small></label>
       <textarea id="psTables" rows="3"></textarea>
       <label class="lbl" for="psModules" id="psModulesLbl">Rodzaje modułów <small>(jeden w linii)</small></label>
