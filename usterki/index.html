@@ -87,6 +87,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     <button id="btnList"><span class="bi">☰</span>Usterki <b id="defCount">0</b></button>
     <button id="btnSite"><span class="bi">📷</span>Dodaj zdjęcie <b id="siteCount" class="hidden">0</b></button>
     <button id="btnSyncProj" class="hidden" type="button"><span class="bi">🔄</span><span id="syncProjLbl">Wyślij</span></button>
+    <button id="btnAcc" class="hidden" type="button"><span class="bi">✅</span>Odbiór</button>
     <button id="btnReport" class="primary"><span class="bi">⎙</span>Raport</button>
   </nav>
 </section>
@@ -575,6 +576,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <div class="ind-list">
         <div class="ind" role="button" data-kind="defects"><span class="ii">⚠️</span><span class="it"><b>Raport usterkowy</b><br><small>Zdjęcia usterek z numerami, statusem „do usunięcia”, terminami i tabelą zestawienia.</small></span></div>
         <div class="ind" role="button" data-kind="visit"><span class="ii">📋</span><span class="it"><b>Raport z wizyty</b><br><small>Zdjęcia i uwagi z wizyty na budowie, np. BHP. Bez statusów, terminów i tabeli usterek.</small></span></div>
+        <div class="ind" role="button" data-kind="accept"><span class="ii">✅</span><span class="it"><b>Raport odbiorowy</b><br><small>Lista warunków odbioru dla kategorii: przy każdym „zgodne / niezgodne”. Niezgodne punkty łatwo zamienisz w usterki.</small></span></div>
       </div>
     </div>
   </div>
