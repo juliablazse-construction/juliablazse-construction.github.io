@@ -149,7 +149,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .warn-txt{color:#b26a00}
 .import-btn{width:100%;margin-top:10px}
 .cs-status{padding:10px 12px;border-radius:10px;background:#f3f5f8;font-size:14px}
-.saved-reports{margin-top:16px;border-top:1px solid var(--line);padding-top:2px}
+.saved-reports{margin-top:10px}
 .rep{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 .rep span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rep button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-size:13px}
