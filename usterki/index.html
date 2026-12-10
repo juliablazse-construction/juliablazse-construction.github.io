@@ -321,28 +321,41 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
     </div>
     <div class="sheet-body">
+      <details class="bar" id="psBarName"><summary><span class="bar-t">Nazwa i branża</span><small class="bar-s" id="psBarNameS"></small></summary><div class="bar-body">
       <label class="lbl" for="psName">Nazwa projektu / budowy</label>
       <input id="psName" type="text">
       <p class="small-note" id="psIndustry"></p>
+      </div></details>
+      <details class="bar" id="psBarContr"><summary><span class="bar-t">👷 Wykonawcy</span><small class="bar-s" id="psBarContrS"></small></summary><div class="bar-body">
       <label class="lbl" for="psContrIn">👷 Wykonawcy na tej budowie <small>(opcjonalnie — można też dopisywać w usterce)</small></label>
       <div class="add-row"><input id="psContrIn" type="text" placeholder="nazwa wykonawcy" autocomplete="off" list="contractorList"><button type="button" class="plus-btn" id="psContrAdd" aria-label="Dodaj wykonawcę">+</button></div>
       <div class="clist" id="psContrList"></div>
       <div class="sugg" id="psContractorsSugg"></div>
+      </div></details>
+      <details class="bar" id="psBarCats"><summary><span class="bar-t">🏷 Kategorie usterek</span><small class="bar-s" id="psBarCatsS"></small></summary><div class="bar-body">
       <label class="lbl">Kategorie usterek <small>(stuknij kolor, żeby go zmienić)</small></label>
       <div id="psCats" class="cat-edit"></div>
       <div class="sugg" id="psCatBase"></div>
       <button class="btn ghost" id="psAddCat" style="width:100%;margin-top:8px">+ Dodaj kategorię</button>
+      </div></details>
+      <details class="bar" id="psBarAcc"><summary><span class="bar-t">📋 Warunki odbioru</span><small class="bar-s" id="psBarAccS"></small></summary><div class="bar-body">
       <button class="btn ghost" id="psAcc" style="width:100%;margin-top:8px">📋 Warunki odbioru</button>
       <button class="btn ghost" id="psAccView" style="width:100%;margin-top:8px">✅ Przegląd odbioru (zgodne / niezgodne)</button>
+      </div></details>
+      <details class="bar" id="psBarExtra"><summary><span class="bar-t">📝 Pola dodatkowe</span><small class="bar-s" id="psBarExtraS"></small></summary><div class="bar-body">
       <label class="lbl" for="psTables" id="psTablesLbl">Rodzaje stołów <small>(jeden w linii — pojawią się jako podpowiedzi)</small></label>
       <textarea id="psTables" rows="3"></textarea>
       <label class="lbl" for="psModules" id="psModulesLbl">Rodzaje modułów <small>(jeden w linii)</small></label>
       <textarea id="psModules" rows="2"></textarea>
-      <hr>
-      <button class="btn ghost" id="psShare" style="width:100%;margin-bottom:10px">👥 Udostępnij współpracownikom</button>
-      <button class="btn ghost hidden" id="psToTeam" style="width:100%;margin-bottom:10px">👥 Kopiuj do firmy</button>
-      <button class="btn ghost" id="psArchive" style="width:100%;margin-bottom:10px">📦 Przenieś do archiwum</button>
+      </div></details>
+      <details class="bar" id="psBarShare"><summary><span class="bar-t">👥 Udostępnianie i kopie</span><small class="bar-s" id="psBarShareS"></small></summary><div class="bar-body">
+      <button class="btn ghost" id="psShare" style="width:100%;margin-top:8px">👥 Udostępnij współpracownikom</button>
+      <button class="btn ghost hidden" id="psToTeam" style="width:100%;margin-top:8px">👥 Kopiuj do firmy</button>
+      </div></details>
+      <details class="bar" id="psBarDanger"><summary><span class="bar-t">⚠ Archiwum i usuwanie</span><small class="bar-s" id="psBarDangerS"></small></summary><div class="bar-body">
+      <button class="btn ghost" id="psArchive" style="width:100%;margin-top:8px">📦 Przenieś do archiwum</button>
       <button class="btn danger ghost" id="psDelete">Usuń projekt z tego urządzenia</button>
+      </div></details>
     </div>
     <div class="sheet-foot">
       <button class="btn primary big" id="psSave">Zapisz</button>
@@ -358,6 +371,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
     </div>
     <div class="sheet-body">
+      <details class="bar" id="asBarMine"><summary><span class="bar-t">Moje dane</span><small class="bar-s" id="asBarMineS"></small></summary><div class="bar-body">
       <label class="lbl" for="asAuthor">Sporządził(a) raport <small>(domyślnie w raportach)</small></label>
       <input id="asAuthor" type="text" placeholder="imię i nazwisko">
       <label class="lbl" for="asInspector">Inspektor <small>(domyślnie przy weryfikacji i w raportach)</small></label>
@@ -365,12 +379,17 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <label class="lbl" for="asReplyEmail">Mój e-mail i telefon do odpowiedzi wykonawców <small>(wpisują się do instrukcji w raporcie i do Karty wykonawcy – tam wykonawca wyśle swoją odpowiedź)</small></label>
       <input id="asReplyEmail" type="email" placeholder="e-mail" autocomplete="off">
       <input id="asReplyPhone" type="tel" placeholder="telefon (WhatsApp), np. 600 100 200" autocomplete="off" style="margin-top:6px">
+      </div></details>
+      <details class="bar" id="asBarApp"><summary><span class="bar-t">Aplikacja</span><small class="bar-s" id="asBarAppS"></small></summary><div class="bar-body">
       <p class="small-note" id="asStorage"></p>
       <p class="small-note">Wszystkie dane (rysunki, zdjęcia, usterki) są zapisywane tylko na tym urządzeniu. Kopię całego projektu zapisujesz na swoim dysku przyciskiem 💾 w projekcie, a raporty przyciskiem „Udostępnij”.</p>
       <label class="check"><input type="checkbox" id="asSafe"> Tryb oszczędny <small>(mniej pamięci: rysunek mniej ostry przy zbliżeniu; włącz, jeśli aplikacja się zawiesza)</small></label>
+      </div></details>
+      <details class="bar" id="asBarHelp"><summary><span class="bar-t">Licencja i pomoc</span><small class="bar-s" id="asBarHelpS"></small></summary><div class="bar-body">
       <button class="btn" id="asFeedback" type="button" style="width:100%;margin-top:8px">💬 Zgłoś problem lub pomysł</button>
       <button class="btn hidden" id="asLic" type="button" style="width:100%;margin-top:8px"></button>
       <button class="btn hidden" id="asTeam" type="button" style="width:100%;margin-top:8px"></button>
+      </div></details>
       <p class="small-note">Wersja <span id="appVersion"></span></p>
       <p class="small-note">© Julia Błaż. Wszelkie prawa zastrzeżone. Aplikacja jest chroniona prawem autorskim — kopiowanie, modyfikowanie, rozpowszechnianie lub odsprzedaż jej kodu albo wyglądu bez pisemnej zgody autorki jest zabronione.</p>
     </div>
