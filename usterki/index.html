@@ -734,6 +734,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <div class="col-btns">
         <button class="btn" id="skPickCam" type="button">📷 Zrób nowe zdjęcie i rysuj na nim</button>
         <button class="btn" id="skPickGal" type="button">🖼 Wybierz zdjęcie z galerii i rysuj</button>
+        <button class="btn" id="skPickPlan" type="button">🗺 Rysuj na fragmencie rysunku projektu</button>
         <button class="btn" id="skPickBlank" type="button">📄 Rysuj na pustej kartce</button>
       </div>
       <input type="file" id="skCamInput" accept="image/*" capture="environment" hidden>
@@ -803,6 +804,22 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <span id="skColors"><button data-c="#e53935" class="sel" style="background:#e53935"></button><button data-c="#ffd600" style="background:#ffd600"></button><button data-c="#1e88e5" style="background:#1e88e5"></button><button data-c="#111111" style="background:#111"></button><button data-c="#ffffff" style="background:#fff"></button></span>
       <button id="skUndo">↶ Cofnij</button>
     </div>
+  </div>
+</div>
+
+<!-- ============ WYCINEK RYSUNKU DO SZKICU ============ -->
+<div id="planCrop" class="sketch hidden">
+  <div class="sk-top">
+    <button class="icon-btn" id="pcCancel" aria-label="Anuluj">✕</button>
+    <div class="sk-title">Zaznacz fragment rysunku</div>
+    <button class="btn primary" id="pcOk">✓ Dalej</button>
+  </div>
+  <div class="sk-area" id="pcArea"><canvas id="pcCanvas"></canvas></div>
+  <div class="sk-tools">
+    <div class="sk-row">
+      <button id="pcMinus" type="button">➖ Mniejszy</button><button id="pcPlus" type="button">➕ Większy</button><button id="pcZoom" type="button">🔍 Przybliż do ramki</button>
+    </div>
+    <small style="color:#555">Przeciągnij ramkę, żeby ją przesunąć. Żółty kwadracik w rogu zmienia jej wielkość. Czerwone kółko to pinezka.</small>
   </div>
 </div>
 
