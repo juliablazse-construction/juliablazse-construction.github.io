@@ -326,6 +326,8 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <label class="lbl" for="psName">Nazwa projektu / budowy</label>
       <input id="psName" type="text">
       <p class="small-note" id="psIndustry"></p>
+      <label class="lbl" for="psKind">Rodzaj raportu <small>(rysunek PDF, pinezki, zdjęcia i dane zostają)</small></label>
+      <select id="psKind"><option value="defects">Raport usterkowy</option><option value="visit">Raport z wizyty</option><option value="accept">Raport odbiorowy</option></select>
       </div></details>
       <details class="bar" id="psBarContr"><summary><span class="bar-t">👷 Wykonawcy</span><small class="bar-s" id="psBarContrS"></small></summary><div class="bar-body">
       <label class="lbl" for="psContrIn">👷 Wykonawcy na tej budowie <small>(opcjonalnie — można też dopisywać w usterce)</small></label>
