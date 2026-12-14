@@ -53,7 +53,8 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     <input type="file" id="backupInput" hidden>
     <h2 class="section-title">Projekty</h2>
     <div id="projectList" class="project-list"></div>
-    <p id="emptyProjects" class="empty">Brak projektów. Zacznij od wgrania PDF z rysunkiem budowy.</p>
+    <p id="loadingProjects" class="empty">Wczytywanie projektów…</p>
+    <p id="emptyProjects" class="empty hidden">Brak projektów. Zacznij od wgrania PDF z rysunkiem budowy.</p>
     <button id="archToggle" class="arch-toggle hidden" type="button"></button>
     <div id="archList" class="project-list arch-list hidden"></div>
   </main>
