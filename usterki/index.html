@@ -112,6 +112,10 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
 
       <label class="lbl">Kategoria</label>
       <div class="cats" id="dfCats"></div>
+      <details id="dfAccWrap" class="bar hidden" style="margin-top:12px">
+        <summary><span class="bar-t">✅ Odbiór: zgodne / niezgodne</span><small class="bar-s" id="barAccS"></small></summary>
+        <div class="bar-body"><div id="dfAccList"></div></div>
+      </details>
       <div class="lbl-row"><label class="lbl" for="dfComment">Komentarz <small>(opcjonalnie)</small></label>
         <button type="button" class="mini-btn hidden" id="dfMic">🎤 Dyktuj</button>
         <button type="button" class="mini-btn" id="dfSketch">✏️ Dodaj szkic</button></div>
@@ -139,10 +143,6 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
         </div>
       </details>
 
-      <details id="dfAccWrap" class="bar hidden">
-        <summary><span class="bar-t">✅ Odbiór: zgodne / niezgodne</span><small class="bar-s" id="barAccS"></small></summary>
-        <div class="bar-body"><div id="dfAccList"></div></div>
-      </details>
 
       <details class="bar" id="dfMore">
         <summary><span class="bar-t">📍 Szczegóły i lokalizacja</span><small class="bar-s" id="barMoreS"></small></summary>
