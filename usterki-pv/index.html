@@ -230,6 +230,8 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <details class="bar" id="rpBarLook"><summary><span class="bar-t">③ Wygląd i zawartość</span><small class="bar-s" id="rpBarLookS"></small></summary><div class="bar-body">
 <label class="check"><input type="checkbox" id="rpMap" checked> Wycinek rysunku przy każdej usterce</label>
       <button type="button" class="look-row" id="rpLookOpen"><span>🎨</span><span><b>Wygląd raportu</b><br><small id="rpLookSum">logo, wielkość zdjęć, przed/po</small></span><span>›</span></button>
+      <div id="rpAccDecWrap" class="hidden"><label class="lbl" for="rpAccDec">Wynik odbioru <small>(na końcu raportu)</small></label>
+        <select id="rpAccDec" style="width:100%"><option value="">— nie wpisuj —</option><option value="ok">Odbiór</option><option value="rem">Odbiór z uwagami</option><option value="no">Brak odbioru</option></select></div>
       <details class="show-more" id="rpShowMore"><summary>👁 Co jeszcze pokazać w raporcie <small id="rpShowSum"></small></summary><div id="rpShowList"></div><button type="button" class="link-btn" id="rpShowAll">Zaznacz wszystkie</button></details>
       </div></details>
       <div id="rpProgress" class="progress hidden"><div class="bar"><i></i></div><span>Tworzenie raportu…</span></div>
@@ -343,7 +345,6 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       </div></details>
       <details class="bar" id="psBarAcc"><summary><span class="bar-t">📋 Warunki odbioru</span><small class="bar-s" id="psBarAccS"></small></summary><div class="bar-body">
       <button class="btn ghost" id="psAcc" style="width:100%;margin-top:8px">📋 Warunki odbioru</button>
-      <button class="btn ghost" id="psAccView" style="width:100%;margin-top:8px">✅ Przegląd odbioru (zgodne / niezgodne)</button>
       </div></details>
       <details class="bar" id="psBarExtra"><summary><span class="bar-t">📝 Pola dodatkowe</span><small class="bar-s" id="psBarExtraS"></small></summary><div class="bar-body">
       <label class="lbl" for="psTables" id="psTablesLbl">Rodzaje stołów <small>(jeden w linii — pojawią się jako podpowiedzi)</small></label>
@@ -453,20 +454,6 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     <div class="sheet-body"><div id="aePickList"></div></div>
   </div>
 </div>
-<div id="accSheet" class="sheet">
-  <div class="sheet-card">
-    <div class="sheet-head">
-      <h3>Odbiór</h3>
-      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
-    </div>
-    <div class="sheet-body">
-      <p class="small-note" id="accSum"></p>
-      <div id="accTabs" class="acc-tabs"></div>
-      <div id="accList"></div>
-    </div>
-  </div>
-</div>
-
 <!-- ============ ARKUSZ: KONTO FIRMOWE (Zespół) ============ -->
 <div id="teamSheet" class="sheet">
   <div class="sheet-card">
