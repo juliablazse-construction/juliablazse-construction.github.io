@@ -78,6 +78,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     <canvas id="loupe" width="10" height="10"></canvas>
     <div id="loading" class="loading hidden"><div class="spinner"></div><span id="loadingText">Wczytywanie rysunku…</span></div>
     <button id="planBtn" class="plan-btn" type="button">📄 Rysunek ▾</button>
+    <button id="pinFBtn" class="plan-btn pinf-btn hidden" type="button">🔍 <span>Filtr</span></button>
     <div id="pageNav" class="page-nav hidden">
       <button id="btnPrevPage">‹</button><span id="pageLabel">1/1</span><button id="btnNextPage">›</button>
     </div>
@@ -185,6 +186,21 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
   </div>
 </div>
 
+<!-- ============ ARKUSZ: FILTR PINEZEK NA RYSUNKU ============ -->
+<div id="pinFSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head"><h3>Filtr pinezek</h3><button class="icon-btn" data-close aria-label="Zamknij">✕</button></div>
+    <div class="sheet-body">
+      <p class="hint" id="pfCount"></p>
+      <div class="filter-row only-defects" id="pfStatus"></div>
+      <div class="filter-row" id="pfCat"></div>
+      <div class="filter-row only-defects hidden" id="pfContr"></div>
+      <div class="filter-row hidden" id="pfAcc"></div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost" id="pfClear" type="button" style="flex:1">Pokaż wszystkie</button><button class="btn primary" id="pfDone" type="button" style="flex:1">Gotowe</button></div>
+    </div>
+  </div>
+</div>
+
 <!-- ============ ARKUSZ: LISTA USTEREK ============ -->
 <div id="listSheet" class="sheet">
   <div class="sheet-card tall">
@@ -196,6 +212,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     <div class="filter-row only-defects" id="listStatus"></div>
     <div class="filter-row" id="listFilter"></div>
     <div class="filter-row only-defects hidden" id="listContr"></div>
+    <div class="filter-row hidden" id="listAcc"></div>
     <div class="sheet-body" id="defList"></div>
     <div class="sheet-foot bl-foot"><button class="btn primary" id="blAdd" type="button">+ Dodaj usterkę</button></div>
   </div>

@@ -177,6 +177,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .ind-head{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:10px 4px 2px}
 .plan-btn{position:absolute;top:10px;left:10px;max-width:58%;display:flex;align-items:center;gap:4px;border:0;background:#fff;border-radius:20px;padding:9px 14px;font-size:14px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:3}
 .plan-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pinf-btn{top:54px}.pinf-btn.on{background:#1f7a5a;color:#fff}
 .plan-btn small{color:var(--muted);font-weight:500}
 .page-nav{left:auto;right:10px;transform:none}
 .plan-row{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
