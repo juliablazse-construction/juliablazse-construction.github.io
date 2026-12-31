@@ -473,6 +473,20 @@ body.blank-list #listSheet .sheet-head{display:none}
 body.blank-list .bl-foot{display:flex}
 body.blank-list .bl-foot .btn{flex:1;min-height:52px;font-size:16px;font-weight:700}
 
+/* Dziennik postępu robót (v1.86.0) */
+.bottombar button.only-visit{display:none}
+body.kind-visit .bottombar button.only-visit{display:flex}
+.prog-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.prog-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.prog-name{flex:1;color:#555}
+.prog-pct{font-weight:700}
+.prog-bar{height:8px;background:#e6e9ee;border-radius:4px;margin-top:6px;overflow:hidden}
+.prog-bar i{display:block;height:100%;background:var(--accent)}
+.prog-note{margin-top:6px;font-size:14px;white-space:pre-wrap}
+.prog-th{display:flex;gap:4px;margin-top:6px;align-items:center}
+.prog-th img{width:56px;height:56px;object-fit:cover;border-radius:8px;background:#eee}
+#progForm input[type=range]{width:100%;accent-color:var(--accent)}
+#progForm #pfDelete{margin-top:14px;width:100%}
 /* Kreator nowego projektu (v1.88.0): krok „Wstecz” i wybór rodzaju raportu / rysunku */
 .back-btn{border:0;background:none;color:var(--mint-d);font-weight:700;font-size:16px;min-height:44px;padding:0 10px 0 0;white-space:nowrap}
 .seg{display:flex;gap:8px}
@@ -539,3 +553,13 @@ input[type=checkbox],input[type=radio]{accent-color:var(--mint-d)}
 .quick-bar{position:absolute;left:10px;right:10px;top:62px;z-index:4;display:flex;align-items:center;gap:10px;background:#0d1013;border:1.5px solid var(--mint);color:#fff;border-radius:14px;padding:10px 12px;font-weight:600;font-size:15px}
 .quick-bar span{flex:1}
 .quick-opt{background:var(--mint-bg);border:1.5px solid var(--mint-d);border-radius:12px;padding:10px;margin-top:12px}
+
+/* Postęp robót: poprawki (v1.96.0) */
+.prog-no{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:700;padding:0 4px}
+.prog-desc{font-size:13px;color:#667;margin:2px 0 0}
+.prog-btns{display:flex;gap:8px;margin:8px 0}.prog-btns .btn{flex:1}
+.pf-hint{font-size:13px;color:#667;min-height:18px;margin:2px 0 6px}.pf-hint.same{color:#2e7d32}.pf-hint.chg{color:#1565c0;font-weight:600}
+#progForm .sheet-foot{display:flex;gap:8px}#progForm .sheet-foot .btn{flex:1;font-size:14px;padding:0 6px}
+.def.prog-done{opacity:.6}
+.help-body details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px}.help-body summary{font-weight:600;cursor:pointer}.help-body p{margin:6px 0 2px;font-size:14px}
+#rpProgDocBox{margin:12px 0}#rpProgDocBox .btn{width:100%}

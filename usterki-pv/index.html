@@ -89,6 +89,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
   <nav class="bottombar">
     <button id="btnList"><span class="bi">☰</span>Usterki <b id="defCount">0</b></button>
     <button id="btnSite"><span class="bi">📷</span>Zdjęcie ogólne <b id="siteCount" class="hidden">0</b></button>
+    <button id="btnProg" class="only-visit" type="button"><span class="bi">📈</span>Postęp <b id="progCount" class="hidden">0</b></button>
     <button id="btnSyncProj" class="hidden" type="button"><span class="bi">🔄</span><span id="syncProjLbl">Wyślij</span></button>
     <button id="btnReport" class="primary"><span class="bi">⎙</span>Raport</button>
   </nav>
@@ -113,6 +114,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
       <input type="file" id="galleryInput" accept="image/*" multiple hidden>
 
+      <div class="prog-btns"><button type="button" class="btn ghost hidden" id="dfProg">📈 Postęp</button><button type="button" class="btn ghost hidden" id="dfProgDone">✓ Gotowe (100%)</button></div>
       <label class="lbl">Kategoria</label>
       <div class="cats" id="dfCats"></div>
       <details id="dfAccWrap" class="bar hidden" style="margin-top:12px">
@@ -255,6 +257,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
         <select id="rpAccDec" style="width:100%"><option value="">— nie wpisuj —</option><option value="ok">Odbiór</option><option value="rem">Odbiór z uwagami</option><option value="no">Brak odbioru</option></select></div>
       <details class="show-more" id="rpShowMore"><summary>👁 Co jeszcze pokazać w raporcie <small id="rpShowSum"></small></summary><div id="rpShowList"></div><button type="button" class="link-btn" id="rpShowAll">Zaznacz wszystkie</button></details>
       </div></details>
+      <div id="rpProgDocBox" class="hidden"><button class="btn" id="rpProgDoc" type="button">📈 Raport postępu jako osobny PDF</button><small class="btn-note">Tylko tabela i zdjęcia postępu. Gdy chcesz wysłać go osobno, odznacz wyżej „Dziennik postępu robót”, a raport z obserwacjami będzie bez niego.</small></div>
       <div id="rpProgress" class="progress hidden"><div class="bar"><i></i></div><span>Tworzenie raportu…</span></div>
       <div id="rpResult" class="hidden result-box">
         <p id="rpResultText"></p>
@@ -312,6 +315,81 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <button class="btn ghost" id="rpExcel">📊 Tabela Excel (.xlsx)</button>
       <button class="btn ghost" id="rpZip">Paczka ZIP: raport + zdjęcia + tabela CSV</button>
     </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: DZIENNIK POSTĘPU ROBÓT (raport z wizyty) ============ -->
+<div id="progSheet" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head">
+      <h3>Postęp robót</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="small-note"><a href="#" id="progHelp" onclick="return false">ℹ️ Jak to działa</a></p>
+      <p class="small-note">Dopisuj wpis z każdej wizyty: dla całej budowy, kategorii albo jednej obserwacji. Zdjęcia, wykonane % i notatka. Do raportu trafi tabela z całą historią i zdjęcia z ostatniej wizyty.</p>
+      <p class="small-note hidden" id="progEmpty">Na razie brak wpisów. Dodaj pierwszy przyciskiem poniżej.</p>
+      <div id="progFilterBox" class="small-note hidden">Tylko wpisy: <b id="progFilterName"></b> · <a href="#" onclick="return false" id="progShowAll">pokaż wszystkie</a></div>
+      <div id="progList"></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary big" id="progAdd">+ Dodaj wpis</button>
+    </div>
+  </div>
+</div>
+
+<div id="progForm" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head">
+      <h3>Wpis postępu</h3>
+    </div>
+    <div class="sheet-body">
+      <label class="lbl" for="pfDay">Data</label>
+      <input type="date" id="pfDay">
+      <label class="lbl" for="pfTarget">Dotyczy</label>
+      <select id="pfTarget"></select>
+      <label class="lbl">Wykonano: <b id="pfPctVal">0%</b></label>
+      <input type="range" id="pfPct" min="0" max="100" step="5" value="0">
+      <div id="pfHint" class="pf-hint"></div>
+      <label class="check"><input type="checkbox" id="pfUsePct"> Podaję procent</label>
+      <label class="lbl" for="pfSec">Sekcja <small>(opcjonalnie, np. „sekcja A”, „rząd 3”)</small></label>
+      <input type="text" id="pfSec" list="pfSecs" maxlength="40" autocomplete="off" placeholder="np. sekcja A">
+      <datalist id="pfSecs"></datalist>
+      <label class="lbl" for="pfNote">Notatka</label>
+      <textarea id="pfNote" rows="3" maxlength="500" placeholder="Co zrobiono, co dalej (opcjonalnie)"></textarea>
+      <label class="lbl">Zdjęcia</label>
+      <div id="pfPhotos" class="site-grid"></div>
+      <div class="photo-btns">
+        <button class="btn" id="pfCamera" type="button">📷 Zrób zdjęcie</button>
+        <button class="btn ghost" id="pfGallery" type="button">🖼 Z galerii</button>
+      </div>
+      <input type="file" id="pfCamInput" accept="image/*" capture="environment" hidden>
+      <input type="file" id="pfGalInput" accept="image/*" multiple hidden>
+      <button class="btn ghost danger hidden" id="pfDelete" type="button">🗑 Usuń wpis</button>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn ghost" id="pfCancel" type="button">Anuluj</button>
+      <button class="btn big" id="pfSaveNext" type="button">Zapisz i dodaj kolejny</button>
+      <button class="btn primary big" id="pfSave" type="button">Zapisz</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: KRÓTKA INSTRUKCJA ============ -->
+<div id="helpSheet" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head"><h3>Krótka instrukcja</h3><button class="icon-btn" data-close aria-label="Zamknij">✕</button></div>
+    <div class="sheet-body help-body">
+      <details><summary>➕ Nowy projekt</summary><p>„Nowy projekt” → wybierz branżę i rodzaj raportu → wgraj rysunek PDF albo zacznij od czystej kartki → wpisz nazwę.</p></details>
+      <details><summary>📍 Usterka lub obserwacja</summary><p>Na rysunku przytrzymaj palec w miejscu usterki → zdjęcie → kategoria → „Akceptuj”. Na czystej kartce: „+ Dodaj”.</p></details>
+      <details><summary>📷 Zdjęcie ogólne budowy</summary><p>Przycisk „Zdjęcie ogólne” na dole. Trafia do raportu bez pinezki.</p></details>
+      <details id="hpProg"><summary>📈 Postęp robót (raport z wizyty)</summary><p>„Postęp” → „+ Dodaj wpis” → wybierz „Dotyczy” (cała budowa, kategoria albo obserwacja) → ustaw % (opcjonalnie wpisz „Sekcję”, gdy ta sama kategoria jest w kilku miejscach) → zdjęcia → „Zapisz”. „Zapisz i dodaj kolejny” zostawia datę, żeby dopisać następną pozycję. W karcie obserwacji „✓ Gotowe (100%)” oznacza ją jako skończoną: pinezka robi się zielona z ✓ i blednie (odhacza się tylko ta obserwacja, nie cała kategoria), więc od razu widać, co zostało do sprawdzenia.</p></details>
+      <details><summary>⎙ Raport</summary><p>„Raport” → „Utwórz raport” → „Udostępnij”. Postęp robót możesz wysłać też jako osobny PDF.</p></details>
+      <details><summary>💾 Kopia projektu</summary><p>Dane są tylko w tym telefonie. Dyskietka u góry zapisuje kopię do pliku. Rób ją co jakiś czas.</p></details>
+      <details><summary>⚡ Szybki tryb</summary><p>W ustawieniach włączysz tryb „kolejna usterka”: po „Akceptuj” od razu następna.</p></details>
+      <details><summary>👷 Wykonawcy</summary><p>Przy usterce wpisz wykonawcę i termin. W raporcie wyślij mu Kartę wykonawcy, odeśle zdjęcie naprawy.</p></details>
+    </div>
+    <div class="sheet-foot"><button class="btn primary big" data-close>Gotowe</button></div>
   </div>
 </div>
 
@@ -415,6 +493,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <label class="check quick-opt"><input type="checkbox" id="asQuick"> <span class="ct">⚡ Szybki tryb „kolejna usterka” <small>(po „Akceptuj” od razu aparat do następnej usterki; na rysunku najpierw wskazujesz miejsce. Wyjdziesz przez „Zakończ” albo „Anuluj” w aparacie. Domyślnie wyłączony)</small></span></label>
       </div></details>
       <details class="bar" id="asBarHelp"><summary><span class="bar-t">Licencja i pomoc</span><small class="bar-s" id="asBarHelpS"></small></summary><div class="bar-body">
+      <button class="btn" id="asHelp" type="button" style="width:100%;margin-top:8px">📖 Krótka instrukcja</button>
       <button class="btn" id="asFeedback" type="button" style="width:100%;margin-top:8px">💬 Zgłoś problem lub pomysł</button>
       <button class="btn hidden" id="asLic" type="button" style="width:100%;margin-top:8px"></button>
       <button class="btn hidden" id="asTeam" type="button" style="width:100%;margin-top:8px"></button>
