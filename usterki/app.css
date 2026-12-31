@@ -472,3 +472,62 @@ body.blank-list #listSheet .sheet-card{height:auto;max-height:none;flex:1;border
 body.blank-list #listSheet .sheet-head{display:none}
 body.blank-list .bl-foot{display:flex}
 body.blank-list .bl-foot .btn{flex:1;min-height:52px;font-size:16px;font-weight:700}
+
+/* Kreator nowego projektu (v1.88.0): krok „Wstecz” i wybór rodzaju raportu / rysunku */
+.back-btn{border:0;background:none;color:var(--mint-d);font-weight:700;font-size:16px;min-height:44px;padding:0 10px 0 0;white-space:nowrap}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:8px 6px;border:1.5px solid var(--line);background:#fff;border-radius:12px;font-weight:600;font-size:14px;line-height:1.2;text-align:center}
+.seg button span{font-size:22px}
+.seg button.sel{border-color:var(--mint-d);background:var(--mint-bg);box-shadow:inset 0 0 0 1px var(--mint-d)}
+
+/* Ekran startowy (v1.88.0): karta instalacji i pasek wersji bezpłatnej zwinięte do jednej linii */
+.inst-head{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left;color:inherit;font-size:15px}
+.inst-head .chev{font-size:18px;color:var(--mint);transition:transform .15s}
+.install-card.open .inst-head .chev{transform:rotate(180deg)}
+.install-card{padding-top:2px;padding-bottom:2px}
+.install-card .inst-btns:empty,.install-card .inst-btns:has(> button[hidden]:only-child){display:none}
+#licBanner:not(.hidden){display:flex;align-items:center;gap:12px}
+#licBannerTxt{flex:1;min-width:0;font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+#licBanner.open{flex-wrap:wrap}
+#licBanner.open #licBannerTxt{display:block;flex-basis:100%}
+#licBanner .link-btn{min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.home-row .import-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;line-height:1.2;font-size:14px;padding:10px 6px}
+
+/* Okno pytania (v1.89.0) */
+#askSheet{z-index:60}
+.ask-cats{display:flex;flex-direction:column;gap:8px}
+.cat.big{min-height:48px;font-size:16px;border-radius:12px;padding:8px 14px 8px 10px;width:100%}
+.cat.big i{width:16px;height:16px}
+#askBtns .btn.big{flex:none;width:100%}
+.topbar .icon-btn .ico{width:24px;height:24px}
+
+/* Czytelność w słońcu i obsługa w rękawicach (v1.90.0): napisy min. 13 px, ciemniejszy szary tekst (kontrast ≥ 4,5:1), cele dotyku 44 px */
+:root{--muted:#566170}
+.lbl small,.meta,.def .dm,.contr,.btn-note,.rep span small,details.bar .bar-s,details.hint>summary,.foot-handle small,.arch-badge,.spill,.due,.bottombar b{font-size:13px}
+.lbl small{color:var(--muted)}
+.foot-handle small{color:var(--muted)}
+.bottombar button{font-size:13px}
+.ind .star{color:#6b7684}
+#home .ind .star{color:#9aa6b2}
+.cat{min-height:44px}
+.def .da button,.rep button,.rep button:not(.x){min-height:44px}
+.photos .rm,.site-ph .rm,.vn .rm{width:44px;height:44px;font-size:18px}
+.cat-row .rm{width:44px;height:44px}
+.mini-btn{min-height:44px;padding:5px 12px}
+.check{min-height:44px}
+.check input{width:24px;height:24px;flex:none}
+.cat.big{min-height:48px}
+.check{align-items:flex-start}
+.check .ct{flex:1;min-width:0}
+.check .ct small{display:block;margin-top:2px}
+.check input{accent-color:var(--mint-d);margin-top:0}
+input[type=range]{accent-color:var(--mint-d);padding:0}
+input[type=checkbox],input[type=radio]{accent-color:var(--mint-d)}
+#rpMore:not(:has(.bar-body > :not(.hidden))){display:none}
+#rpMore .bar-body .btn{width:100%;margin-top:6px}
+/* Komunikaty u góry (v1.90.0): nie zasłaniają dolnego paska z przyciskami „+ Dodaj usterkę”, „Raport” */
+.toast{bottom:auto;top:calc(64px + var(--safe-t));transform:translate(-50%,-14px);max-width:calc(100% - 24px);font-size:15px}
+.toast.show{transform:translate(-50%,0)}
+
+/* Przypomnienie o kopii i znaczek „po terminie” (v1.91.0) */
+.late-pill{display:inline-block;margin-left:8px;padding:0 7px;border:1px solid #ff9c8f;border-radius:9px;color:#ff9c8f;font-size:13px;white-space:nowrap}

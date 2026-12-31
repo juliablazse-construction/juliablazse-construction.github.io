@@ -25,21 +25,21 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     <div class="brand" data-notr><img class="logo-img" src="icons/icon-64.png" alt="">Usterki</div>
     <button class="team-top hidden" id="btnTeamTop" type="button" aria-label="Konto firmowe"></button>
     <div class="lang-sw" id="langSw" role="group" aria-label="Język / Language"></div>
-    <button class="icon-btn look-btn" id="btnLookHome" aria-label="Wygląd raportu">🎨</button>
-    <button class="icon-btn" id="btnAppSettings" aria-label="Ustawienia">⚙︎</button>
+    <button class="icon-btn look-btn" id="btnLookHome" aria-label="Wygląd raportu"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.3 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.3-.3-.4-.5-.7-.5-1.2 0-1 .8-1.7 1.8-1.7H17a4 4 0 004-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="11" cy="7" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/></svg></button>
+    <button class="icon-btn" id="btnAppSettings" aria-label="Ustawienia"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
   </header>
   <div id="installHint" class="hint-banner install-card hidden">
-    <b>📲 Dodaj aplikację do ekranu głównego</b>
-    <p class="inst-why">Dzięki temu działa bez internetu, otwiera się jak zwykła aplikacja, a przeglądarka (np. Safari na iPhonie) nie skasuje Twoich projektów po kilku dniach.</p>
-    <ol id="installSteps" class="inst-steps"></ol>
-    <p class="inst-why"><b>Masz już ikonę Usterki na ekranie? Nie dodawaj drugiej.</b></p>
-    <div class="inst-btns">
-      <button class="primary" id="btnInstallNow" type="button" hidden>Zainstaluj aplikację</button>
-      <button class="link-btn" id="btnHideInstall" type="button">Mam już ikonę, zamknij</button>
+    <button class="inst-head" id="instToggle" type="button" aria-expanded="false"><b>📲 Dodaj aplikację do ekranu głównego</b><span class="chev" aria-hidden="true">▾</span></button>
+    <div class="inst-more hidden" id="instMore">
+      <p class="inst-why">Dzięki temu działa bez internetu, otwiera się jak zwykła aplikacja, a przeglądarka (np. Safari na iPhonie) nie skasuje Twoich projektów po kilku dniach.</p>
+      <ol id="installSteps" class="inst-steps"></ol>
+      <p class="inst-why"><b>Masz już ikonę Usterki na ekranie? Nie dodawaj drugiej.</b></p>
+      <div class="inst-btns"><button class="link-btn" id="btnHideInstall" type="button">Mam już ikonę, zamknij</button></div>
     </div>
+    <div class="inst-btns"><button class="primary" id="btnInstallNow" type="button" hidden>Zainstaluj aplikację</button></div>
   </div>
   <div id="licBanner" class="hint-banner hidden">
-    <span id="licBannerTxt"></span>
+    <span id="licBannerTxt" role="button" tabindex="0"></span>
     <button class="link-btn" id="licBannerBtn" type="button">Wpisz kod</button>
     <a class="link-btn" id="licBannerBuy" href="kup/" target="_blank" rel="noopener">Kup</a>
   </div>
@@ -65,9 +65,9 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
   <header class="topbar">
     <button class="icon-btn" id="btnBack" aria-label="Wróć">‹</button>
     <div class="title" id="projTitle">Projekt</div>
-    <button class="icon-btn backup-btn" id="btnBackup" aria-label="Kopia projektu na dysku">💾<i class="cdot"></i></button>
-    <button class="icon-btn look-btn" id="btnLook" aria-label="Wygląd raportu">🎨</button>
-    <button class="icon-btn" id="btnProjSettings" aria-label="Ustawienia projektu">⚙︎</button>
+    <button class="icon-btn backup-btn" id="btnBackup" aria-label="Kopia projektu na dysku"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l4 4v14H5z"/><path d="M8 3v6h8V3"/><path d="M8 21v-7h8v7"/></svg><i class="cdot"></i></button>
+    <button class="icon-btn look-btn" id="btnLook" aria-label="Wygląd raportu"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.3 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.3-.3-.4-.5-.7-.5-1.2 0-1 .8-1.7 1.8-1.7H17a4 4 0 004-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="11" cy="7" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/></svg></button>
+    <button class="icon-btn" id="btnProjSettings" aria-label="Ustawienia projektu"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
   </header>
   <div id="viewer">
     <div id="stage">
@@ -118,12 +118,13 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
         <div class="bar-body"><div id="dfAccList"></div></div>
       </details>
       <div class="lbl-row"><label class="lbl" for="dfComment">Komentarz <small>(opcjonalnie)</small></label>
-        <button type="button" class="mini-btn hidden" id="dfMic">🎤 Dyktuj</button>
+        <button type="button" class="mini-btn hidden" id="dfMic">🎤 Dyktuj tekst</button>
         <button type="button" class="mini-btn" id="dfSketch">✏️ Dodaj szkic</button></div>
       <textarea id="dfComment" rows="3" placeholder="np. opis usterki…"></textarea>
       <div class="sugg" id="dfCommentSugg"></div>
       <div id="dfVoices" class="voices"></div>
-      <button type="button" class="btn ghost" id="dfVoiceRec">🎤 Nagraj komentarz głosowy</button>
+      <p class="small-note" style="margin:8px 0 4px">„Dyktuj tekst” zamienia mowę na pisany komentarz. „Nagraj dźwięk” zapisuje Twój głos jako nagranie.</p>
+      <button type="button" class="btn ghost" id="dfVoiceRec">🎤 Nagraj dźwięk</button>
       <details class="hint" id="dfVoiceNote"><summary>Jak działa nagrywanie?</summary><p class="small-note">Możesz nagrać krótką wiadomość głosową (do 1,5 min) zamiast pisać albo oprócz pisania. Usłyszy ją każdy, kto dostanie projekt lub raport z Kartą wykonawcy.</p></details>
 
       <details class="bar only-defects" id="dfContrBar">
@@ -246,7 +247,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <div id="rpContrBox" class="hidden" hidden><label class="lbl" for="rpContr">Wykonawca <small>(raport tylko dla jednego wykonawcy)</small></label><select id="rpContr"></select></div>
       </div></details>
       <details class="bar" id="rpBarLook"><summary><span class="bar-t">③ Wygląd i zawartość</span><small class="bar-s" id="rpBarLookS"></small></summary><div class="bar-body">
-<label class="check"><input type="checkbox" id="rpMap" checked> Wycinek rysunku przy każdej usterce</label>
+<label class="check"><input type="checkbox" id="rpMap" checked> <span class="ct">Wycinek rysunku przy każdej usterce</span></label>
       <button type="button" class="look-row" id="rpLookOpen"><span>🎨</span><span><b>Wygląd raportu</b><br><small id="rpLookSum">logo, wielkość zdjęć, przed/po</small></span><span>›</span></button>
       <div id="rpAccDecWrap" class="hidden"><label class="lbl" for="rpAccDec">Wynik odbioru <small>(na końcu raportu)</small></label>
         <select id="rpAccDec" style="width:100%"><option value="">— nie wpisuj —</option><option value="ok">Odbiór</option><option value="rem">Odbiór z uwagami</option><option value="no">Brak odbioru</option></select></div>
@@ -261,16 +262,18 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
         <small class="btn-note">Obejrzyj cały raport przed wysłaniem lub zapisaniem.</small>
         <button class="btn primary big" id="rpView">📤 Udostępnij</button>
         <small class="btn-note hidden" id="rpViewNote">Mały plik, zdjęcia w słabszej jakości. Do wysłania mailem lub WhatsAppem.</small>
-        <button class="btn" id="rpShare">💾 Zapisz raport</button>
-        <small class="btn-note hidden" id="rpShareNote">Pełna jakość, duży plik. Zapisz na dysku (Dysk Google, iCloud).</small>
         <button class="btn primary big hidden" id="rpCardBoth">📋 Wyślij Kartę i raport</button>
         <small class="btn-note hidden" id="rpCardBothNote">Wykonawca dostaje od razu dwa pliki: Kartę (otwiera ją dotknięciem, bez rozpakowywania ZIP-a) i raport PDF. Jeśli telefon nie pozwala wysłać dwóch plików naraz, wyślij je po kolei przyciskami poniżej.</small>
         <button class="btn primary hidden" id="rpCardOnly">📋 Wyślij samą Kartę wykonawcy (jeden plik)</button>
         <small class="btn-note hidden" id="rpCardNote">Wykonawca dotyka pliku i od razu otwiera Kartę, bez rozpakowywania ZIP-a.</small>
         <button class="btn primary hidden" id="rpPdfOnly">📄 Wyślij też raport PDF</button>
+        <details class="bar" id="rpMore"><summary><span class="bar-t">Więcej opcji zapisu</span></summary><div class="bar-body">
+        <button class="btn" id="rpShare">💾 Zapisz raport</button>
+        <small class="btn-note hidden" id="rpShareNote">Pełna jakość, duży plik. Zapisz na dysku (Dysk Google, iCloud).</small>
         <button class="btn hidden" id="rpFolder"></button>
         <button class="link-btn hidden" id="rpFolderPick">Wybierz inny folder</button>
         <button class="btn ghost hidden" id="rpDownload">Pobierz plik</button>
+        </div></details>
         <div id="rpMulti"></div>
         <button class="btn hidden" id="rpBackupNow">💾 Zapisz też kopię projektu na dysku (zalecane)</button>
         <button class="btn ghost hidden" id="rpArchive">📦 Odbiór zakończony – przenieś projekt do archiwum</button>
@@ -285,9 +288,9 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     </div>
     <div class="sheet-foot col collapsed" id="rpFoot">
       <button type="button" class="foot-handle" id="rpFootToggle" aria-expanded="false"><i class="grip"></i><span><b>📄 Utwórz raport</b><small>aktualizacja · nowy · końcowy · dla wykonawców · Excel</small></span><em>▴</em></button>
-      <p class="lbl foot-lbl">📋 Raport dla całej inwestycji <small>(wszystkie usterki i wykonawcy – np. na naradę)</small></p>
+      <p class="lbl foot-lbl">📋 Raport dla całego projektu <small>(wszystkie usterki i wykonawcy – np. na naradę)</small></p>
       <p class="small-note hidden" id="rpChoice">Od ostatniego raportu zaszły zmiany. Co zrobić?</p>
-      <button class="btn primary big" id="rpMake">Generuj raport dla całej inwestycji</button>
+      <button class="btn primary big" id="rpMake">Generuj raport dla całego projektu</button>
       <button class="btn primary big hidden" id="rpUpdate">🔄 Zaktualizuj ostatni raport</button>
       <button class="btn big only-defects hidden" id="rpNew">➕ Nowy raport – ponowna weryfikacja</button>
       <button class="btn big only-defects hidden" id="rpFinal">🏁 Zakończ odbiór i scal raporty</button>
@@ -314,7 +317,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
 <div id="siteSheet" class="sheet">
   <div class="sheet-card tall">
     <div class="sheet-head">
-      <h3 aria-label="Zdjęcia"></h3>
+      <h3>Zdjęcia ogólne</h3>
       <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
     </div>
     <div class="sheet-body">
@@ -405,7 +408,8 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <details class="bar" id="asBarApp"><summary><span class="bar-t">Aplikacja</span><small class="bar-s" id="asBarAppS"></small></summary><div class="bar-body">
       <p class="small-note" id="asStorage"></p>
       <p class="small-note">Wszystkie dane (rysunki, zdjęcia, usterki) są zapisywane tylko na tym urządzeniu. Kopię całego projektu zapisujesz na swoim dysku przyciskiem 💾 w projekcie, a raporty przyciskiem „Udostępnij”.</p>
-      <label class="check"><input type="checkbox" id="asSafe"> Tryb oszczędny <small>(mniej pamięci: rysunek mniej ostry przy zbliżeniu; włącz, jeśli aplikacja się zawiesza)</small></label>
+      <label class="check"><input type="checkbox" id="asSafe"> <span class="ct">Tryb oszczędny <small>(mniej pamięci: rysunek mniej ostry przy zbliżeniu; włącz, jeśli aplikacja się zawiesza)</small></span></label>
+      <label class="check"><input type="checkbox" id="asBkRemind" checked> <span class="ct">Przypominaj o kopii projektu <small>(co 7 dni albo po 20 nowych usterkach; nie dotyczy projektów firmowych)</small></span></label>
       </div></details>
       <details class="bar" id="asBarHelp"><summary><span class="bar-t">Licencja i pomoc</span><small class="bar-s" id="asBarHelpS"></small></summary><div class="bar-body">
       <button class="btn" id="asFeedback" type="button" style="width:100%;margin-top:8px">💬 Zgłoś problem lub pomysł</button>
@@ -429,7 +433,8 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
     </div>
     <div class="sheet-body">
-      <p class="small-note">To Twoja baza własnych kategorii, osobna dla każdej branży (jak baza wykonawców). Nowy projekt tej branży dostaje je razem z kategoriami domyślnymi, a do istniejącego projektu dodasz je przyciskiem „+ Dodaj” w formularzu usterki. Każdy projekt ma własną listę, więc zmiany w bazie nie ruszają istniejących projektów. Zmiany zapisują się od razu.</p>
+      <p class="small-note">To Twoja baza własnych kategorii, osobna dla każdej branży. Zmiany zapisują się od razu.</p>
+      <details class="hint"><summary>Jak to działa?</summary><p class="small-note">Nowy projekt tej branży dostaje je razem z kategoriami domyślnymi, a do istniejącego projektu dodasz je przyciskiem „+ Dodaj” w formularzu usterki. Każdy projekt ma własną listę, więc zmiany w bazie nie ruszają istniejących projektów.</p></details>
       <label class="lbl" for="mcInd">Branża</label>
       <select id="mcInd"></select>
       <p class="small-note" id="mcState"></p>
@@ -499,7 +504,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <p class="small-note">Kod jest przypisany do jednej osoby i działa na 2 urządzeniach (np. telefon i iPad): jej imię i nazwisko widać w stopce raportów. Dane w aplikacji są zawsze Twoje i nigdy nie są kasowane.</p>
     </div>
     <div class="sheet-foot">
-      <a class="btn big" id="licBuy" href="kup/" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Kup licencję</a>
+      <a class="btn primary big" id="licBuy" href="kup/" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Kup licencję</a>
       <button class="btn primary big" id="licSave" type="button">Aktywuj</button>
       <button class="btn big hidden" id="licRelease" type="button">Odłącz to urządzenie</button>
     </div>
@@ -609,41 +614,6 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
   </div>
 </div>
 
-<!-- ============ ARKUSZ: RODZAJ RAPORTU ============ -->
-<div id="kindSheet" class="sheet">
-  <div class="sheet-card">
-    <div class="sheet-head">
-      <h3>Jaki to będzie raport?</h3>
-      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
-    </div>
-    <div class="sheet-body">
-      <div class="ind-list">
-        <div class="ind" role="button" data-kind="defects"><span class="ii">⚠️</span><span class="it"><b>Raport usterkowy</b><br><small>Zdjęcia usterek z numerami, statusem „do usunięcia”, terminami i tabelą zestawienia.</small></span></div>
-        <div class="ind" role="button" data-kind="visit"><span class="ii">📋</span><span class="it"><b>Raport z wizyty</b><br><small>Zdjęcia i uwagi z wizyty na budowie, np. BHP. Bez statusów, terminów i tabeli usterek.</small></span></div>
-        <div class="ind" role="button" data-kind="accept"><span class="ii">✅</span><span class="it"><b>Raport odbiorowy</b><br><small>Lista warunków odbioru dla kategorii: przy każdym „zgodne / niezgodne”. Niezgodne punkty łatwo zamienisz w usterki.</small></span></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ============ ARKUSZ: SKĄD RYSUNEK ============ -->
-<div id="srcSheet" class="sheet">
-  <div class="sheet-card">
-    <div class="sheet-head">
-      <h3>Na czym zaznaczać punkty?</h3>
-      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
-    </div>
-    <div class="sheet-body">
-      <label class="fav-box"><input type="checkbox" id="srcFav"> <span>⭐ Zapamiętaj ten wybór</span></label>
-      <div class="ind-list">
-        <div class="ind" role="button" id="srcPdf"><span class="ii">📄</span><span class="it"><b>Rysunek z pliku PDF</b><br><small>Wgraj projekt lub rzut i zaznaczaj punkty na rysunku.</small></span></div>
-        <div class="ind" role="button" data-blank="p"><span class="ii"><svg viewBox="0 0 30 30" width="30" height="30" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="1" width="20" height="28" rx="2"/></svg></span><span class="it"><b>Czysta kartka (A4)</b><br><small>Bez PDF-a: dodajesz pozycje ze zdjęciami z listy, przyciskiem „+ Dodaj”.</small></span></div>
-      </div>
-
-    </div>
-  </div>
-</div>
-
 <!-- ============ ARKUSZ: WYBÓR BRANŻY ============ -->
 <div id="indSheet" class="sheet">
   <div class="sheet-card">
@@ -652,7 +622,8 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
     </div>
     <div class="sheet-body">
-      <p class="small-note">Wybierz branżę — dostaniesz gotową listę kategorii usterek. Stuknij ☆, żeby dodać branżę do ulubionych: będzie na górze listy. Ulubiony szablon (branża + rodzaj raportu + rysunek/kartka) zapiszesz w ostatnim kroku kreatora.</p>
+      <p class="small-note">Wybierz branżę — dostaniesz gotową listę kategorii usterek.</p>
+      <details class="hint"><summary>Jak to działa?</summary><p class="small-note">Stuknij ☆, żeby dodać branżę do ulubionych: będzie na górze listy. Ulubiony szablon (branża + rodzaj raportu + rysunek/kartka) zapiszesz w ostatnim kroku kreatora.</p></details>
       <div id="indList" class="ind-list"></div>
     </div>
   </div>
@@ -682,11 +653,13 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
 <div id="ownCatSheet" class="sheet">
   <div class="sheet-card">
     <div class="sheet-head">
+      <button class="back-btn" id="ocBack" type="button">‹ Wstecz</button>
       <h3>Kategorie usterek</h3>
       <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
     </div>
     <div class="sheet-body">
-      <p class="small-note">Ułóż własną listę kategorii dla tego projektu: zmień nazwy, usuń niepotrzebne, dopisz swoje. Stuknij kolor, żeby go zmienić. Listę można później zmienić w ⚙︎ projektu.</p>
+      <p class="small-note">Ułóż własną listę kategorii dla tego projektu: zmień nazwy, usuń niepotrzebne, dopisz swoje.</p>
+      <details class="hint"><summary>Jak to działa?</summary><p class="small-note">Stuknij kolor, żeby go zmienić. Listę można później zmienić w ⚙︎ projektu.</p></details>
       <div id="ocList" class="cat-edit"></div>
       <button class="btn ghost" id="ocAdd" type="button" style="width:100%;margin-top:8px">+ Dodaj kategorię</button>
       <button class="btn ghost" id="ocReset" type="button" style="width:100%;margin-top:8px">Przywróć listę domyślną</button>
@@ -695,16 +668,44 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
   </div>
 </div>
 
-<!-- ============ ARKUSZ: NAZWA NOWEGO PROJEKTU ============ -->
+<!-- ============ OKNO PYTANIA (zapis usterki: kategoria, brak zdjęcia i opisu, zamknięcie nowej usterki) ============ -->
+<div id="askSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head"><h3 id="askTitle"></h3></div>
+    <div class="sheet-body">
+      <p id="askText" class="small-note" style="font-size:15px;color:var(--ink);margin-top:0"></p>
+      <div class="ask-cats" id="askCats"></div>
+    </div>
+    <div class="sheet-foot col" id="askBtns"></div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: NOWY PROJEKT (krok 2 kreatora) ============ -->
 <div id="nameSheet" class="sheet">
   <div class="sheet-card">
     <div class="sheet-head">
-      <h3>Jak nazwać projekt?</h3>
+      <button class="back-btn" id="nameBack" type="button">‹ Wstecz</button>
+      <h3>Nowy projekt</h3>
       <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
     </div>
     <div class="sheet-body">
-      <p class="small-note">Wpisz nazwę budowy lub zostaw podpowiedź z nazwy pliku. Zmienisz ją później w ⚙︎ projektu.</p>
-      <input id="newProjName" type="text" maxlength="120" autocomplete="off" placeholder="Nazwa projektu">
+      <label class="lbl">Rodzaj raportu <small>(możesz go później zmienić w ⚙︎ projektu)</small></label>
+      <div class="seg" id="kindSeg" role="radiogroup" aria-label="Rodzaj raportu">
+        <button type="button" role="radio" data-kind="defects"><span>⚠️</span>Usterkowy</button>
+        <button type="button" role="radio" data-kind="visit"><span>📋</span>Z wizyty</button>
+        <button type="button" role="radio" data-kind="accept"><span>✅</span>Odbiorowy</button>
+      </div>
+      <p class="small-note" id="kindDesc"></p>
+      <label class="lbl">Na czym zaznaczać punkty?</label>
+      <div class="seg two" id="srcSeg" role="radiogroup" aria-label="Na czym zaznaczać punkty">
+        <button type="button" role="radio" data-src="pdf"><span>📄</span>Rysunek z pliku PDF</button>
+        <button type="button" role="radio" data-src="blank"><span>▭</span>Czysta kartka (A4)</button>
+      </div>
+      <p class="small-note" id="srcDesc"></p>
+      <button class="btn ghost" id="pdfPick" type="button" style="width:100%">Wybierz plik PDF…</button>
+      <label class="lbl" for="newProjName">Nazwa projektu</label>
+      <input id="newProjName" type="text" maxlength="120" autocomplete="off" placeholder="np. Mieszkanie 12, ul. Kwiatowa 3">
+      <p class="small-note">Zostaw puste, a nazwę nadam sama. Zmienisz ją później w ⚙︎ projektu.</p>
       <div id="newProjMode" class="hidden" style="margin-top:12px">
         <label style="display:block;margin:6px 0"><input type="radio" name="newProjMode" id="newProjModeTeam" checked> <span id="newProjModeTeamLabel"></span></label>
         <label class="lbl" for="newProjVis" style="margin:6px 0 2px">Kto widzi ten projekt?</label>
@@ -714,7 +715,9 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
         <p class="small-note">Projekty w trybie firmowym widzi administrator Twojej firmy.</p>
       </div>
       <label id="nameFavBox" class="fav-box hidden"><input type="checkbox" id="nameFav"> <span>⭐ Zapamiętaj ten wybór</span></label>
-      <button id="newProjOk" class="btn" type="button" style="margin-top:12px;width:100%">Utwórz projekt</button>
+    </div>
+    <div class="sheet-foot">
+      <button id="newProjOk" class="btn primary big" type="button">Utwórz projekt</button>
     </div>
   </div>
 </div>
@@ -778,7 +781,8 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
     </div>
     <div class="sheet-body">
-      <p>Zapisz cały projekt w jednym pliku na swoim dysku (Dysk Google, iCloud, OneDrive lub inny). Plik zawiera rysunek, wszystkie usterki, zdjęcia i historię raportów. Same pliki PDF raportów zapisujesz osobno przyciskiem „💾 Zapisz raport” – dzięki temu kopia jest mała i zapisuje się szybko.</p>
+      <p>Zapisz cały projekt w jednym pliku na swoim dysku (Dysk Google, iCloud, OneDrive lub inny).</p>
+      <details class="hint"><summary>Jak to działa?</summary><p class="small-note">Plik zawiera rysunek, wszystkie usterki, zdjęcia i historię raportów. Same pliki PDF raportów zapisujesz osobno przyciskiem „💾 Zapisz na dysku” w oknie Raport – dzięki temu kopia jest mała i zapisuje się szybko.</p></details>
       <p class="small-note">Gdy zgubisz telefon albo wyczyścisz przeglądarkę: otwórz aplikację na nowym urządzeniu → „Wczytaj projekt z kopii” → wybierz ten plik.</p>
       <p class="cs-status" id="bkStatus"></p>
       <div id="bkProgress" class="progress hidden"><div class="bar"><i></i></div><span>Tworzenie kopii…</span></div>
@@ -853,10 +857,10 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
         <input type="file" id="logoInput" accept="image/*" hidden>
         <label class="lbl" for="rpPhotoSize">Wielkość zdjęć</label>
         <select id="rpPhotoSize"><option value="h">Pół strony na usterkę (2 usterki na stronie)</option><option value="l">Duże (jedno pod drugim)</option><option value="m">Średnie</option><option value="s">Małe (dwa obok siebie)</option></select>
-        <label class="check"><input type="checkbox" id="rpShowContr" checked> Pokazuj nazwy wykonawców w raporcie dla całej inwestycji i końcowym <small>(w raporcie dla wykonawcy nazwa jest zawsze)</small></label>
-        <label class="check only-defects"><input type="checkbox" id="rpCard" checked> Karta wykonawcy: instrukcja „Zgłoś do odbioru” na 1. stronie raportu i plik Karty w paczce ZIP oraz w raportach dla wykonawców</label>
-        <label class="check"><input type="checkbox" id="rpVector" checked> Rysunki w pełnej jakości: oryginalny rysunek z PDF-a, ostre napisy przy zbliżeniu <small>(raport jest większy o rozmiar stron rysunku; odznacz, jeśli plik ma być mały)</small></label>
-        <label class="check"><input type="checkbox" id="rpBeforeAfter" checked> Zdjęcia „przed” i „po” obok siebie (gdy jest zdjęcie z weryfikacji)</label>
+        <label class="check"><input type="checkbox" id="rpShowContr" checked> <span class="ct">Pokazuj nazwy wykonawców w raporcie dla całego projektu i końcowym <small>(w raporcie dla wykonawcy nazwa jest zawsze)</small></span></label>
+        <label class="check only-defects"><input type="checkbox" id="rpCard" checked> <span class="ct">Karta wykonawcy: instrukcja „Zgłoś do odbioru” na 1. stronie raportu i plik Karty w paczce ZIP oraz w raportach dla wykonawców</span></label>
+        <label class="check"><input type="checkbox" id="rpVector" checked> <span class="ct">Rysunki w pełnej jakości: oryginalny rysunek z PDF-a, ostre napisy przy zbliżeniu <small>(raport jest większy o rozmiar stron rysunku; odznacz, jeśli plik ma być mały)</small></span></label>
+        <label class="check"><input type="checkbox" id="rpBeforeAfter" checked> <span class="ct">Zdjęcia „przed” i „po” obok siebie (gdy jest zdjęcie z weryfikacji)</span></label>
     </div>
     <div class="sheet-foot">
       <button class="btn primary big" data-close type="button">✓ Gotowe</button>
