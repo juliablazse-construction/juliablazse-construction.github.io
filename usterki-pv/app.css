@@ -708,3 +708,18 @@ html[data-theme] .bk-none .ei,html[data-theme] .warn-txt .ei{color:var(--warn);w
 html[data-theme] .bk-ok .ei{color:var(--ac)}
 html[data-theme] .warn-txt .ei{width:1.1em;height:1.1em}
 html[data-theme] .ind .ii{color:var(--ac)}
+/* v1.98.0: przyciski na dole ekranu startowego są zawsze widoczne (lista projektów przewija się nad nimi) */
+.home-foot{flex:none;width:100%;max-width:720px;margin:0 auto;padding:0 16px calc(10px + var(--safe-b))}
+html[data-theme] .home-foot{background:var(--bg);border-top:1.5px solid var(--line)}
+html[data-theme] .home-foot .home-row{order:0;margin-top:0;border-top:0;border-bottom:1.5px solid var(--line)}
+html[data-theme] .home-foot .home-row .import-btn,html[data-theme] #home .home-foot .btn.ghost.import-btn{flex-direction:row;gap:6px;padding:8px 4px;min-height:44px;font-size:13px}
+html[data-theme] .home-foot .home-row .import-btn .ei{width:20px;height:20px}
+html[data-theme] .home-foot .big-add{margin-top:10px;padding:10px 16px;min-height:56px;align-items:center;gap:8px}
+html[data-theme] .home-foot .big-add .plus{width:32px;height:32px;font-size:30px}
+html[data-theme] .home-foot .big-add small{display:none}
+html[data-theme] .home-foot .big-add b{font-size:17px}
+html[data-theme] #home .home-foot .home-row .import-btn{font-size:12px;line-height:1.15;padding:6px 2px;min-height:42px}
+html[data-theme] #home .home-foot .home-row .import-btn:first-child{flex:1.5}
+html[data-theme] #home .home-foot .home-row .import-btn .ei{width:18px;height:18px}
+html[data-theme] .home-foot .big-add{justify-content:center;min-height:50px;padding:6px 16px;margin-top:8px}
+html[data-theme] .home-foot .big-add .plus{width:28px;height:28px;font-size:28px;line-height:1}
