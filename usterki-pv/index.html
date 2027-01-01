@@ -13,6 +13,13 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="app.css">
+<script>/* motyw: nowi użytkownicy zaczynają od jasnego, dotychczasowi zostają przy ciemnym (wybór zapisany w upv.theme) */
+try { var k = 'upv.theme', m = localStorage.getItem(k); if (m) m = JSON.parse(m);
+  if (m !== 'light' && m !== 'dark' && m !== 'auto') { var old = false; for (var i = 0; i < localStorage.length; i++) { if ((localStorage.key(i) || '').indexOf('upv.') === 0) { old = true; break; } } m = old ? 'dark' : 'light'; localStorage.setItem(k, JSON.stringify(m)); }
+  var r = m === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : m;
+  document.documentElement.setAttribute('data-theme', r);
+  var mt = document.querySelector('meta[name=theme-color]'); if (mt) mt.setAttribute('content', r === 'dark' ? '#0d1216' : '#fcfaf5'); } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
 <script>/* język: jeśli wybrano inny niż polski, ukryj stronę do czasu przetłumaczenia (zabezpieczenie: najdalej 2,5 s) */
 try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { document.documentElement.classList.add('i18n-wait'); setTimeout(function () { document.documentElement.classList.remove('i18n-wait'); }, 2500); } } catch (e) { }
 </script>
@@ -484,6 +491,10 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <label class="lbl" for="asReplyEmail">Mój e-mail i telefon do odpowiedzi wykonawców <small>(wpisują się do instrukcji w raporcie i do Karty wykonawcy – tam wykonawca wyśle swoją odpowiedź)</small></label>
       <input id="asReplyEmail" type="email" placeholder="e-mail" autocomplete="off">
       <input id="asReplyPhone" type="tel" placeholder="telefon (WhatsApp), np. 600 100 200" autocomplete="off" style="margin-top:6px">
+      </div></details>
+      <details class="bar" id="asBarTheme"><summary><span class="bar-t">Motyw aplikacji</span><small class="bar-s">jasny / ciemny</small></summary><div class="bar-body">
+      <div class="seg" id="asTheme" role="group" aria-label="Motyw aplikacji"><button type="button" data-theme="light">Jasny</button><button type="button" data-theme="dark">Ciemny</button><button type="button" data-theme="auto">Jak w telefonie</button></div>
+      <p class="small-note">Jasny jest lepszy w słońcu, ciemny oszczędza baterię i nie razi wieczorem. „Jak w telefonie” dopasuje się sam do ustawień telefonu.</p>
       </div></details>
       <details class="bar" id="asBarApp"><summary><span class="bar-t">Aplikacja</span><small class="bar-s" id="asBarAppS"></small></summary><div class="bar-body">
       <p class="small-note" id="asStorage"></p>
