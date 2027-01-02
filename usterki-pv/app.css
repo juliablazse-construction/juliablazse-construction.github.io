@@ -805,3 +805,40 @@ body.has-ctl .bottombar button.only-ctl{display:flex}
 .tp-req select,.tp-req input{width:100%;min-width:0}
 .tp-add{display:flex;gap:8px}.tp-add input{flex:1}
 .modmark.pre{background:#7a3fd1;border-style:dashed}
+
+/* Kontrole i karty kontrolne (v1.112.0) */
+.ctl-hint{flex:none;margin:0 10px 6px;background:var(--card,#fff);color:var(--ink);border:1px solid var(--mint-d,#14513f);border-radius:12px;padding:8px 12px;font-size:13.5px}
+.ctl-hint b{float:right;margin-left:8px}
+.ctl-h{margin:10px 0 6px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.ctl-empty{display:flex;flex-direction:column;gap:12px;padding:6px 0}.ctl-empty p{margin:0}.ctl-empty ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.ctl-rest>summary,.ctl-own>summary,.card-help>summary,.card-more>summary{cursor:pointer;color:var(--mint-d,#14513f);font-weight:700;padding:8px 0}
+.ctl-own input{width:100%;margin:6px 0}.ctl-own-btns{display:flex;gap:8px}.ctl-own-btns .btn{flex:1}
+.card-row{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--card,#fff)}
+.card-top{display:flex;align-items:center;gap:8px}.card-top b{flex:1;overflow-wrap:anywhere}
+.card-x{border:0;background:transparent;color:var(--muted);min-width:36px;min-height:36px;font-size:16px}
+.card-seg{display:flex;gap:8px;margin-top:8px}.card-seg button{flex:1;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--soft,#f4f1e9);font-size:20px;font-weight:700;color:var(--ink)}
+.card-seg button.on.ok{background:var(--mint);border-color:var(--mint-d,#14513f);color:#0b1a14}
+.card-seg button.on.nok{background:#fde4e4;border-color:#c62828;color:#c62828}
+.card-seg button.on.na{background:var(--soft);border-color:var(--ink);}
+.card-grid{display:grid;grid-template-columns:1fr 1.5fr .8fr;gap:8px;margin-top:8px}.card-grid label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.card-grid input,.card-grid select{width:100%;min-height:42px;font-size:16px}.card-req{display:flex;gap:4px}.card-req select{width:60px;flex:none;padding:0 4px}
+.card-badge{font-weight:800;border-radius:8px;padding:0 8px}.card-badge.ok{background:var(--mint);color:#0b1a14}.card-badge.nok{background:#fde4e4;color:#c62828}
+.card-add{display:flex;gap:8px;margin:8px 0}.card-add input{flex:1;min-width:0}
+.card-more input{width:100%}
+
+.card-link{border:0;background:transparent;color:var(--mint-d,#14513f);font:inherit;font-weight:700;padding:8px 0;min-height:40px}
+.card-grid.g2{grid-template-columns:1.6fr 1fr}
+.card-ph{width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:4px 0;min-height:40px}
+.card-chev{color:var(--muted)}.card-sumline{font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.card-pbody{display:flex;flex-direction:column;gap:8px;margin-top:6px}.card-pbody .lbl input{width:100%;font-size:16px;min-height:42px}
+.card-val{display:flex;flex-direction:column;gap:3px;font-size:13.5px;color:var(--muted)}.card-val small{color:var(--muted)}
+.card-vin{display:flex;align-items:center;gap:6px}.card-vin input{flex:1;min-width:0;min-height:44px;font-size:17px}.card-vin i{font-style:normal;color:var(--muted)}
+.card-vin em{font-style:normal;min-width:30px;text-align:center}
+.card-delp{align-self:flex-start;font-size:14px;color:#c62828}
+.ctl-add[disabled]{opacity:.5}
+.team-note{margin:0;padding:8px 14px;background:#fff6e0;color:#5a4300;border-bottom:1px solid #f0dca0}
+.card-reqbox>summary{cursor:pointer;color:var(--mint-d,#14513f);font-weight:700;padding:10px 0}
+.card-badge .ei,.card-seg .ei{width:20px;height:20px;stroke-width:3;vertical-align:middle}
+.card-badge{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:2px 8px}
+.card-seg button{display:flex;align-items:center;justify-content:center}.card-seg .ei{width:24px;height:24px}
+.card-x .ei{width:20px;height:20px}

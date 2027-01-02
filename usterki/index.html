@@ -97,10 +97,11 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     <div id="modPickBar" class="quick-bar hidden"><span>📍 Dotknij stołu na rysunku.</span><button class="btn primary" id="modPickEnd" type="button">Anuluj</button></div>
     <div id="holdHint" class="hold-hint">Przytrzymaj palec w miejscu usterki</div>
   </div>
+  <div id="ctlHint" class="ctl-hint hidden" role="note">Tu włączysz dodatkowe kontrole (pomiary, listy). Nie są potrzebne do zdjęć i raportu. <b>✕</b></div>
   <nav class="bottombar">
     <button id="btnList"><span class="bi">☰</span>Usterki <b id="defCount">0</b></button>
     <button id="btnSite"><span class="bi">📷</span>Zdjęcie ogólne <b id="siteCount" class="hidden">0</b></button>
-    <button id="btnCtl" class="only-ctl" type="button"><span class="bi">✔︎</span>Kontrole</button>
+    <button id="btnCtl" class="only-ctl" type="button"><span class="bi"><svg class="ei" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Kontrole</button>
     <button id="btnProg" class="ctl-hidden" type="button"><span class="bi">📈</span>Postęp <b id="progCount" class="hidden">0</b></button>
     <button id="btnMod" class="ctl-hidden" type="button"><span class="bi">🔳</span>Moduły</button>
     <button id="btnSru" class="ctl-hidden" type="button"><span class="bi">🔩</span>Śruby</button>
@@ -340,7 +341,19 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <h3 id="sruTitle">Kontrola śrub</h3>
       <button class="icon-btn" id="sruClose" aria-label="Zamknij">✕</button>
     </div>
+    <p class="small-note hidden team-note" id="sruTeamNote">Projekt firmowy: wyniki kontroli śrub zapisują się razem z projektem. Gdy dwie osoby wpisują je w tym samym czasie, zostaje późniejszy zapis, a wcześniejszy może zniknąć. Najlepiej niech wpisuje jedna osoba naraz.</p>
     <div class="sheet-body" id="sruBody"></div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: KARTA KONTROLNA ============ -->
+<div id="cardSheet" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head">
+      <h3 id="cardTitle">Karta</h3>
+      <button class="icon-btn" id="cardClose" aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body" id="cardBody"></div>
   </div>
 </div>
 
@@ -563,6 +576,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
 <div id="tstSheet" class="sheet">
   <div class="sheet-card tall">
     <div class="sheet-head"><h3>Badania i pomiary</h3><button class="icon-btn" data-close aria-label="Zamknij">✕</button></div>
+    <p class="small-note hidden team-note" id="tstTeamNote">Projekt firmowy: wyniki badań i pomiarów są na tym telefonie i na razie nie przechodzą do reszty zespołu (mają się synchronizować w kolejnej wersji).</p>
     <div class="sheet-body">
       <p class="small-note">Dla kategorii (np. warstwy drogi) wybierasz tylko te badania, których potrzebujesz. Nic nie jest obowiązkowe. Wymagania wpisujesz sam(a), np. z projektu.</p>
       <div id="tsOverBox" class="hidden"><label class="lbl">Przegląd</label><div id="tsOver" class="ts-over"></div></div>
@@ -728,6 +742,10 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       </div></details>
       <details class="bar" id="psBarAcc"><summary><span class="bar-t">📋 Warunki odbioru</span><small class="bar-s" id="psBarAccS"></small></summary><div class="bar-body">
       <button class="btn ghost" id="psAcc" style="width:100%;margin-top:8px">📋 Warunki odbioru</button>
+      </div></details>
+      <details class="bar hidden" id="psBarCtl"><summary><span class="bar-t">Kontrole</span></summary><div class="bar-body">
+      <button class="btn ghost" id="psCtlPick" type="button" style="width:100%;margin-top:8px">Wybierz kontrole</button>
+      <label class="chk" style="margin-top:10px"><input type="checkbox" id="psCtlShow"> Pokaż przycisk „Kontrole” na pasku</label>
       </div></details>
       <details class="bar" id="psBarExtra"><summary><span class="bar-t">📝 Pola dodatkowe</span><small class="bar-s" id="psBarExtraS"></small></summary><div class="bar-body">
       <label class="lbl" for="psTables" id="psTablesLbl">Rodzaje stołów <small>(jeden w linii — pojawią się jako podpowiedzi)</small></label>
