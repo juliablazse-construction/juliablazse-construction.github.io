@@ -343,6 +343,15 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
 </div>
 
 <!-- ============ ARKUSZ: SKANOWANIE MODUŁÓW PV (tryb Stół) ============ -->
+<div id="modCam" class="mod-cam" role="dialog" aria-label="Skanowanie aparatem">
+  <video id="modCamVideo" playsinline muted></video>
+  <div class="cam-aim"></div>
+  <div class="cam-top"><b id="modCamTitle"></b><span id="modCamCount"></span></div>
+  <div class="cam-bottom">
+    <div id="modCamMsg" class="cam-msg"></div>
+    <div class="mod-btns"><button class="btn ghost hidden" id="modCamTorch" type="button">🔦 Latarka</button><button class="btn primary" id="modCamDone" type="button">Gotowe</button></div>
+  </div>
+</div>
 <div id="modSheet" class="sheet">
   <div class="sheet-card tall">
     <div class="sheet-head">
@@ -369,7 +378,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
           <input id="modScan" type="text" inputmode="none" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Zeskanuj numer seryjny…">
           <button class="btn primary" id="modAddBtn" type="button">Dodaj</button>
         </div>
-        <p class="small-note"><button class="btn ghost" id="modKbd" type="button">⌨️ Wpisz ręcznie</button></p>
+        <p class="small-note"><button class="btn primary" id="modCamBtn" type="button">📷 Skanuj aparatem telefonu</button> <button class="btn ghost" id="modKbd" type="button">⌨️ Wpisz ręcznie</button></p>
         <p class="small-note">Ocena ręczna numeru z pola, bez skanowania:</p>
         <div class="mod-btns"><button class="btn ghost mod-pl ok" id="modItemOk" type="button">✓ Zgodne z planem</button><button class="btn ghost mod-pl nok" id="modItemNok" type="button">✗ Niezgodne z planem</button></div>
         <div id="modMsg" class="mod-msg hidden"></div>

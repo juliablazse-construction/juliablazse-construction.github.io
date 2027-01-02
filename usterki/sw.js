@@ -1,4 +1,5 @@
-const CACHE = 'usterki-v207';
+const CACHE = 'usterki-v209';
+const ZX_CACHE = 'usterki-czytnik-1'; // czytnik kodów (vendor/zxing*): osobna pamięć, NIE czyszczona przy zwykłej aktualizacji aplikacji; zmień numer tylko przy zmianie samego czytnika
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'i18n.js', 'lang-en.js', 'lang-uk.js', 'guard.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'icons/icon-64.png', 'icons/icon-maskable-512.png',
   'vendor/pdf.min.js', 'vendor/pdf.worker.min.js', 'vendor/jspdf.umd.min.js', 'vendor/jszip.min.js', 'vendor/pdf-lib.min.js',
@@ -10,7 +11,7 @@ self.addEventListener('install', e => {
 self.addEventListener('message', e => { if (e.data === 'skipWaiting') self.skipWaiting(); 
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'usterki-licencja').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'usterki-licencja' && k !== ZX_CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // Biblioteki: najpierw pamięć podręczna. Pliki aplikacji: najpierw sieć (szybkie aktualizacje), offline z pamięci.
 self.addEventListener('fetch', e => {
@@ -18,7 +19,9 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   const isVendor = new URL(req.url).pathname.includes('/vendor/');
   const save = res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(req, cp)); } return res; };
-  if (isVendor) {
+  if (isVendor && /\/vendor\/zxing[-_]reader/.test(new URL(req.url).pathname)) {
+    e.respondWith(caches.open(ZX_CACHE).then(c => c.match(req).then(hit => hit || fetch(req).then(res => { if (res.ok) c.put(req, res.clone()); return res; }))));
+  } else if (isVendor) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(save)));
   } else {
     e.respondWith(fetch(req, { cache: 'no-cache' }).then(save).catch(() => caches.match(req, { ignoreSearch: true }).then(h => h || caches.match('index.html'))));

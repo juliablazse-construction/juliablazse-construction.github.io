@@ -760,6 +760,16 @@ body.kind-pvmod .bottombar button.only-pvmod{display:flex}
 .mod-ck.nok.on{background:#c62828;color:#fff;border-color:transparent}
 #modNokSheet textarea{width:100%}
 .mod-help{margin:12px 0}.mod-help summary{font-weight:700;cursor:pointer;padding:8px 0}.mod-help ol{padding-left:22px;margin:4px 0}
+/* Skanowanie aparatem (src/09-moduly-aparat.js) */
+.mod-cam{position:fixed;inset:0;z-index:400;background:#000;display:none;flex-direction:column}
+.mod-cam.open{display:flex}
+.mod-cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mod-cam .cam-aim{position:absolute;left:10%;right:10%;top:50%;height:22%;transform:translateY(-50%);border:2px solid #7ee2b8;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.35);pointer-events:none}
+.mod-cam.flash .cam-aim{border-color:#fff;background:rgba(126,226,184,.35)}
+.mod-cam .cam-top{position:relative;display:flex;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;color:#fff;background:linear-gradient(#000a,#0000);font-size:18px}
+.mod-cam .cam-bottom{position:relative;margin-top:auto;padding:12px 16px calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(#0000,#000c);color:#fff}
+.mod-cam .cam-msg{min-height:44px;font-size:16px;margin-bottom:8px}
+.mod-cam .cam-msg.ok{color:#7ee2b8}.mod-cam .cam-msg.warn{color:#ffd166}
 
 /* Kontrola śrub (v1.106.0) */
 .sru-card{display:block;width:100%;text-align:left;background:var(--card,#fff);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;color:inherit;font:inherit}
