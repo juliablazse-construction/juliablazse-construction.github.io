@@ -375,6 +375,30 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
   </div>
 </div>
 
+<!-- ============ ARKUSZ: HISTORIA MIEJSCA ============ -->
+<div id="plcSheet" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head">
+      <button class="icon-btn hidden" id="plcBack" aria-label="Wstecz">‹</button>
+      <h3 id="plcTitle">Historia miejsca</h3>
+      <button class="icon-btn" id="plcClose" aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body" id="plcBody"></div>
+  </div>
+</div>
+<div id="plcForm" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head"><h3>Etap miejsca</h3></div>
+    <div class="sheet-body" id="plfBody"></div>
+    <input type="file" id="plfCamInput" accept="image/*" capture="environment" hidden>
+    <input type="file" id="plfGalInput" accept="image/*" multiple hidden>
+    <div class="sheet-foot">
+      <button class="btn ghost" id="plfCancel" type="button">Anuluj</button>
+      <button class="btn primary big" id="plfSave" type="button">Zapisz etap</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ ARKUSZ: KONTROLE ============ -->
 <div id="ctlSheet" class="sheet">
   <div class="sheet-card tall">
