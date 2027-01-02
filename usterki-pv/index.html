@@ -99,6 +99,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     <button id="btnList"><span class="bi">☰</span>Usterki <b id="defCount">0</b></button>
     <button id="btnSite"><span class="bi">📷</span>Zdjęcie ogólne <b id="siteCount" class="hidden">0</b></button>
     <button id="btnProg" class="only-visit" type="button"><span class="bi">📈</span>Postęp <b id="progCount" class="hidden">0</b></button>
+    <button id="btnMod" class="only-pvmod" type="button"><span class="bi">🔳</span>Moduły</button>
     <button id="btnSyncProj" class="hidden" type="button"><span class="bi">🔄</span><span id="syncProjLbl">Wyślij</span></button>
     <button id="btnReport" class="primary"><span class="bi">⎙</span>Raport</button>
   </nav>
@@ -323,6 +324,43 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <p class="lbl foot-lbl">Inne pliki</p>
       <button class="btn ghost" id="rpExcel">📊 Tabela Excel (.xlsx)</button>
       <button class="btn ghost" id="rpZip">Paczka ZIP: raport + zdjęcia + tabela CSV</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: SKANOWANIE MODUŁÓW PV (tryb Stół) ============ -->
+<div id="modSheet" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head">
+      <h3>Moduły – skanowanie</h3>
+      <button class="icon-btn" id="modClose" aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="lbl" for="modTable">Stół</label>
+      <input id="modTable" type="text" list="modDl" autocomplete="off" autocapitalize="characters" placeholder="Numer stołu, np. 57" enterkeyhint="done">
+      <datalist id="modDl"></datalist>
+      <div id="modTableInfo" class="hidden">
+        <p class="small-note" id="modCount"></p>
+        <div id="modBarBox" class="mod-bar hidden"><i id="modBar"></i></div>
+        <label class="lbl" for="modExpect">Ile modułów ma ten stół (opcjonalnie)</label>
+        <input id="modExpect" type="number" inputmode="numeric" min="0" max="999" placeholder="np. 27">
+      </div>
+      <div id="modScanBox" class="hidden">
+        <label class="lbl" for="modScan">Skanuj moduł</label>
+        <div class="mod-scanrow">
+          <input id="modScan" type="text" inputmode="none" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Zeskanuj numer seryjny…">
+          <button class="btn primary" id="modAddBtn" type="button">Dodaj</button>
+        </div>
+        <p class="small-note"><button class="btn ghost" id="modKbd" type="button">⌨️ Wpisz ręcznie</button></p>
+        <div id="modMsg" class="mod-msg hidden"></div>
+        <div id="modMsgBtns" class="mod-btns"></div>
+        <div id="modList"></div>
+      </div>
+      <div id="modAllBox" class="hidden">
+        <p class="small-note"><b id="modTotal"></b>. Dotknij stołu, żeby do niego wrócić.</p>
+        <div id="modTables" class="mod-tables"></div>
+      </div>
+      <p class="small-note">Skaner (np. Zebra) ustaw jako „klawiaturę” z Enterem po kodzie. Aplikacja wyłapie powtórzony numer. Bez listy numerów od inwestora nie sprawdzi jednak, czy moduł stoi na właściwym stole.</p>
     </div>
   </div>
 </div>
