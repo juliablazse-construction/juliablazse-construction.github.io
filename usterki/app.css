@@ -864,3 +864,12 @@ body.has-ctl .bottombar button.only-ctl{display:flex}
  linear-gradient(#e53935,#e53935) center/2px 100% no-repeat,linear-gradient(#e53935,#e53935) center/100% 2px no-repeat;border:2px solid #e53935;border-radius:50%;box-shadow:0 0 0 2px #fff}
 .here-cross.hidden,.here-bar.hidden{display:none}
 .here-bar{flex-wrap:wrap;top:auto;bottom:12px;right:62px;font-size:14px}.here-bar span{flex:1 1 100%}.here-bar small{font-weight:400;opacity:.85}.here-bar .btn{padding:8px 12px}
+
+/* Kilka branż w jednym odbiorze (v1.118.0) */
+.cat-grp,.ctl-grp{flex-basis:100%;width:100%;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#5a6068);margin:10px 0 2px;padding-left:8px;border-left:3px solid var(--accent,#1a8f65)}
+.ctl-grp{font-size:13px;margin:16px 0 6px}
+.br-list{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.br-chip{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line,#c9c9b8);border-radius:18px;padding:5px 10px;font-size:14px;font-weight:600}
+.br-chip.main{background:var(--accent-soft,#eef5f1)}
+.br-chip button{border:0;background:none;padding:0;display:inline-flex;color:inherit;cursor:pointer}
+.br-chip svg{width:16px;height:16px}
