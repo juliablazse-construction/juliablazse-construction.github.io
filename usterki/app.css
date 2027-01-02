@@ -474,8 +474,6 @@ body.blank-list .bl-foot{display:flex}
 body.blank-list .bl-foot .btn{flex:1;min-height:52px;font-size:16px;font-weight:700}
 
 /* Dziennik postępu robót (v1.86.0) */
-.bottombar button.only-visit{display:none}
-body.kind-visit .bottombar button.only-visit{display:flex}
 .prog-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
 .prog-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .prog-name{flex:1;color:#555}
@@ -725,8 +723,14 @@ html[data-theme] .home-foot .big-add{justify-content:center;min-height:50px;padd
 html[data-theme] .home-foot .big-add .plus{width:28px;height:28px;font-size:28px;line-height:1}
 
 /* Skanowanie modułów PV, tryb Stół (v1.100.0) */
-.bottombar button.only-pvmod{display:none}
-body.kind-pvmod .bottombar button.only-pvmod{display:flex}
+.bottombar button.ctl-hidden{display:none}
+.bottombar button.only-ctl{display:none}
+body.has-ctl .bottombar button.only-ctl{display:flex}
+.ctl-card{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card,#fff);color:inherit;border-radius:14px;padding:12px 14px;margin-bottom:10px;font:inherit}
+.ctl-card b{font-size:16px}.ctl-card small{color:var(--muted);font-size:13.5px;display:block}
+.ctl-tag{align-self:flex-start;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-top:3px}
+.ctl-pick{flex-direction:row;gap:12px;align-items:flex-start;cursor:pointer}.ctl-pick input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--mint-d,#14513f)}
+.ctl-add{width:100%;border:1.5px dashed var(--mint-d,#14513f);color:var(--mint-d,#14513f);background:transparent;border-radius:12px;min-height:48px;font:inherit;font-weight:700;margin:4px 0 10px}
 .mod-scanrow{display:flex;gap:8px}
 .mod-scanrow input{flex:1;min-width:0;font-size:18px}
 .mod-msg{margin:8px 0;padding:10px 12px;border-radius:10px;font-weight:600;overflow-wrap:anywhere;background:var(--soft,#f4f1e9)}
@@ -783,3 +787,21 @@ body.kind-pvmod .bottombar button.only-pvmod{display:flex}
 .sru-calc{line-height:1.6}.sru-confirm{background:var(--soft,#f4f1e9);border-radius:12px;padding:12px;margin:10px 0}
 #sruSheet h4{margin:16px 0 4px}#sruSheet .btn.big{width:100%;margin-top:10px}
 .btn.danger-outline{width:100%;margin-top:10px;color:var(--danger);border-color:#f2c4c4;background:var(--card,#fff)}
+
+/* Badania i pomiary (v1.109.0, raport odbiorowy) */
+.only-accept{display:none}body.kind-accept .only-accept{display:flex}
+.ts-over{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.ts-chip{display:flex;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:44px;font-size:14px}
+.ts-chip.on{border-width:2px;border-color:var(--mint-d,#14513f)}.ts-chip.bad{border-color:#c0392b}
+.ts-card{border:1px solid var(--line);background:var(--card,#fff);border-radius:12px;padding:10px 12px;margin:8px 0}
+.ts-card.st-nok{border:2px solid #c0392b}
+.ts-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ts-pill{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.ts-pill.ok{color:#1f7a5a;border-color:#1f7a5a}.ts-pill.nok{color:#c0392b;border-color:#c0392b}.ts-pill.wait{color:#b86e00;border-color:#b86e00}
+.ts-res{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;flex-wrap:wrap}
+.ts-val{font-size:18px;font-weight:800}.ts-rp.ok{color:#1f7a5a}.ts-rp.nok{color:#c0392b}.ts-rp{font-weight:800}
+.ts-add{margin-top:6px;width:100%}
+.tp-row .check{margin:0;padding:0;min-height:0}.tp-req{display:grid;grid-template-columns:72px 1fr 92px;gap:6px;align-items:center;margin-top:8px}.tp-req .small-note{grid-column:1/-1}
+.tp-req select,.tp-req input{width:100%;min-width:0}
+.tp-add{display:flex;gap:8px}.tp-add input{flex:1}
+.modmark.pre{background:#7a3fd1;border-style:dashed}

@@ -93,15 +93,17 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     </div>
     <button id="btnFit" class="fit-btn" type="button" aria-label="Cały rysunek" title="Cały rysunek">⤢</button>
     <div id="quickBar" class="quick-bar hidden"><span>⚡ Szybki tryb. Przytrzymaj miejsce następnej usterki.</span><button class="btn primary" id="quickEnd1" type="button">Zakończ</button></div>
+    <div id="modLayBar" class="quick-bar hidden"><span id="modLayTxt"></span><button class="btn ghost" id="modLayNo" type="button">Anuluj</button><button class="btn primary" id="modLayOk" type="button">Zatwierdź</button></div>
     <div id="modPickBar" class="quick-bar hidden"><span>📍 Dotknij stołu na rysunku.</span><button class="btn primary" id="modPickEnd" type="button">Anuluj</button></div>
     <div id="holdHint" class="hold-hint">Przytrzymaj palec w miejscu usterki</div>
   </div>
   <nav class="bottombar">
     <button id="btnList"><span class="bi">☰</span>Usterki <b id="defCount">0</b></button>
     <button id="btnSite"><span class="bi">📷</span>Zdjęcie ogólne <b id="siteCount" class="hidden">0</b></button>
-    <button id="btnProg" class="only-visit" type="button"><span class="bi">📈</span>Postęp <b id="progCount" class="hidden">0</b></button>
-    <button id="btnMod" class="only-pvmod" type="button"><span class="bi">🔳</span>Moduły</button>
-    <button id="btnSru" class="only-pvmod" type="button"><span class="bi">🔩</span>Śruby</button>
+    <button id="btnCtl" class="only-ctl" type="button"><span class="bi">✔︎</span>Kontrole</button>
+    <button id="btnProg" class="ctl-hidden" type="button"><span class="bi">📈</span>Postęp <b id="progCount" class="hidden">0</b></button>
+    <button id="btnMod" class="ctl-hidden" type="button"><span class="bi">🔳</span>Moduły</button>
+    <button id="btnSru" class="ctl-hidden" type="button"><span class="bi">🔩</span>Śruby</button>
     <button id="btnSyncProj" class="hidden" type="button"><span class="bi">🔄</span><span id="syncProjLbl">Wyślij</span></button>
     <button id="btnReport" class="primary"><span class="bi">⎙</span>Raport</button>
   </nav>
@@ -342,6 +344,18 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
   </div>
 </div>
 
+<!-- ============ ARKUSZ: KONTROLE ============ -->
+<div id="ctlSheet" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head">
+      <button class="icon-btn hidden" id="ctlBack" aria-label="Wstecz">←</button>
+      <h3 id="ctlTitle">Kontrole</h3>
+      <button class="icon-btn" id="ctlClose" aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body" id="ctlBody"></div>
+  </div>
+</div>
+
 <!-- ============ ARKUSZ: SKANOWANIE MODUŁÓW PV (tryb Stół) ============ -->
 <div id="modCam" class="mod-cam" role="dialog" aria-label="Skanowanie aparatem">
   <video id="modCamVideo" playsinline muted></video>
@@ -394,6 +408,9 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
         <p class="small-note">Lista planowana, jak przygotować plik: jeden wiersz = jeden moduł. Kolumny: numer seryjny i stół (obowiązkowe, żeby aplikacja sprawdzała miejsce), rząd i kolumna modułu (opcjonalne). Nagłówki mogą brzmieć dowolnie, aplikacja je rozpozna, a Ty je potwierdzisz.</p>
         <div class="mod-btns"><button class="btn ghost" id="modPlanLoad" type="button">📥 Wczytaj listę planowaną (od inwestora)</button><button class="btn ghost" id="modTplBtn" type="button">📄 Pobierz wzór Excela</button><button class="btn ghost hidden" id="modPlanDel" type="button">Usuń listę</button></div>
         <p class="small-note"><b>Skany ze skanera zapisane w pliku</b><br>Jeśli skaner zapisuje numery do Excela albo CSV, wczytaj ten plik jako skany. Numery liczą się wtedy jak zeskanowane w aplikacji i wchodzą do porównania z listą planowaną.</p>
+        <div class="mod-btns"><button class="btn ghost" id="modLayBtn" type="button">🧩 Rozłóż stoły na rysunku z pliku</button></div>
+        <p class="small-note">Plik z tabelą stołów (numer stołu, rząd, typ konstrukcji). Aplikacja rozkłada numery po napisach z typami na rysunku tylko wtedy, gdy wszystko się zgadza; pokażę podgląd do zatwierdzenia.</p>
+        <input type="file" id="modLayInput" accept=".xlsx,.csv,.txt,.tsv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
         <div class="mod-btns"><button class="btn ghost" id="modScansLoad" type="button">📥 Wczytaj skany z pliku (ze skanera)</button></div>
         <input type="file" id="modScansInput" accept=".xlsx,.csv,.txt,.tsv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
         <input type="file" id="modPlanInput" accept=".xlsx,.csv,.txt,.tsv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
@@ -417,6 +434,29 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
         <p class="small-note">Aplikacja przyjmuje Enter albo Tab po kodzie. Te kroki opisuje dokumentacja Zebry; nie sprawdzono ich na prawdziwym sprzęcie.</p>
       </details>
       <p class="small-note">Skaner (np. Zebra) ustaw jako „klawiaturę” z Enterem po kodzie. Aplikacja wyłapie powtórzony numer. Bez listy numerów od inwestora nie sprawdzi jednak, czy moduł stoi na właściwym stole.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: ROZŁOŻENIE STOŁÓW NA RYSUNKU ============ -->
+<div id="modLaySheet" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head">
+      <h3>Rozłożenie stołów na rysunku</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="small-note"><span>Plik:</span> <b id="layFile"></b></p>
+      <div id="laySheetBox" class="hidden"><label class="lbl" for="laySheetSel">Arkusz</label><select id="laySheetSel"></select></div>
+      <label class="lbl" for="layHead">Nagłówki kolumn są w wierszu nr</label>
+      <input id="layHead" type="number" inputmode="numeric" min="1" max="50" value="1">
+      <label class="lbl" for="layTable">Kolumna z numerem stołu</label><select id="layTable"></select>
+      <label class="lbl" for="layRow">Kolumna z rzędem stołów</label><select id="layRow"></select>
+      <label class="lbl" for="layType">Kolumna z typem konstrukcji (np. K 003)</label><select id="layType"></select>
+      <label class="lbl" for="layPos">Kolumna z miejscem stołu w rzędzie (opcjonalnie)</label><select id="layPos"></select>
+      <p class="small-note" id="layStat"></p>
+      <div id="layMsg" class="mod-msg hidden"></div>
+      <div class="mod-btns"><button class="btn primary" id="layRun" type="button">Sprawdź z rysunkiem</button><button class="btn primary hidden" id="layShow" type="button">Pokaż podgląd na rysunku</button></div>
     </div>
   </div>
 </div>
@@ -513,8 +553,70 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <div id="progList"></div>
     </div>
     <div class="sheet-foot">
+      <button class="btn big only-accept" id="btnTst" type="button">🧪 Badania</button>
       <button class="btn primary big" id="progAdd">+ Dodaj wpis</button>
     </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZE: BADANIA (raport odbiorowy) ============ -->
+<div id="tstSheet" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head"><h3>Badania i pomiary</h3><button class="icon-btn" data-close aria-label="Zamknij">✕</button></div>
+    <div class="sheet-body">
+      <p class="small-note">Dla kategorii (np. warstwy drogi) wybierasz tylko te badania, których potrzebujesz. Nic nie jest obowiązkowe. Wymagania wpisujesz sam(a), np. z projektu.</p>
+      <div id="tsOverBox" class="hidden"><label class="lbl">Przegląd</label><div id="tsOver" class="ts-over"></div></div>
+      <label class="lbl" for="tsCat">Kategoria</label>
+      <select id="tsCat"></select>
+      <label class="lbl" for="tsSec">Sekcja / element <small>(opcjonalnie, np. „km 2+200–2+600”, „ława F-3”)</small></label>
+      <input type="text" id="tsSec" list="tsSecs" maxlength="40" autocomplete="off" placeholder="np. km 2+200–2+600">
+      <datalist id="tsSecs"></datalist>
+      <p class="small-note hidden" id="tsEmpty">Brak wybranych badań dla tej kategorii. Możesz je wybrać przyciskiem poniżej albo pominąć.</p>
+      <div id="tsList"></div>
+    </div>
+    <div class="sheet-foot"><button class="btn primary big" id="tsPickBtn" type="button">Wybierz badania</button></div>
+  </div>
+</div>
+<div id="tstPick" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head"><h3>Wybierz badania</h3></div>
+    <div class="sheet-body">
+      <p class="small-note"><b id="tpTitle"></b></p>
+      <p class="small-note">To tylko podpowiedzi. Zaznacz to, czego potrzebujesz. Możesz też nie zaznaczyć niczego. Niezaznaczone badania nie pojawią się w karcie ani w raporcie.</p>
+      <div id="tpList"></div>
+      <label class="lbl" for="tpNew">Własne badanie</label>
+      <div class="tp-add"><input type="text" id="tpNew" maxlength="80" placeholder="np. Odbiór zbrojenia"><button class="btn" id="tpAddBtn" type="button">+ Dodaj</button></div>
+    </div>
+    <div class="sheet-foot"><button class="btn ghost" id="tpCancel" type="button">Anuluj</button><button class="btn primary big" id="tpDone" type="button">Gotowe</button></div>
+  </div>
+</div>
+<div id="tstForm" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head"><h3>Wynik badania</h3></div>
+    <div class="sheet-body">
+      <p class="small-note"><b id="trName"></b></p>
+      <label class="lbl" for="trDay" id="trDayLbl">Data</label>
+      <input type="date" id="trDay">
+      <label class="lbl" for="trPlace">Miejsce <small>(km, oś, opis)</small></label>
+      <input type="text" id="trPlace" list="trPlaces" maxlength="80" autocomplete="off" placeholder="np. km 2+350">
+      <datalist id="trPlaces"></datalist>
+      <label class="lbl" for="trVal">Wynik <small id="trUnit"></small></label>
+      <input type="text" id="trVal" inputmode="decimal" autocomplete="off" placeholder="wartość">
+      <p class="small-note hidden" id="trLab">Próbki z laboratorium: wynik możesz dopisać później. Do tego czasu badanie ma stan „czeka”.</p>
+      <p class="small-note" id="trReq"></p>
+      <label class="lbl">Ocena</label>
+      <div class="acc-btns" id="trRate"></div>
+      <p class="small-note" id="trAuto"></p>
+      <label class="lbl" for="trNote">Notatka</label>
+      <textarea id="trNote" rows="2" maxlength="500" placeholder="np. E1 = 58, E2 = 151 MPa (opcjonalnie)"></textarea>
+      <label class="lbl">Zdjęcia (np. protokół)</label>
+      <div id="trPhotos" class="site-grid"></div>
+      <div class="photo-btns"><button class="btn" id="trCamera" type="button">📷 Zrób zdjęcie</button><button class="btn ghost" id="trGallery" type="button">🖼 Z galerii</button></div>
+      <input type="file" id="trCamInput" accept="image/*" capture="environment" hidden>
+      <input type="file" id="trGalInput" accept="image/*" multiple hidden>
+      <button class="btn ghost danger hidden" id="trDelete" type="button">🗑 Usuń wynik</button>
+    </div>
+    <div class="sheet-foot"><button class="btn ghost" id="trCancel" type="button">Anuluj</button><button class="btn primary big" id="trSave" type="button">Zapisz</button></div>
   </div>
 </div>
 
