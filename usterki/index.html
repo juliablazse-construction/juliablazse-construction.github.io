@@ -93,6 +93,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     </div>
     <button id="btnFit" class="fit-btn" type="button" aria-label="Cały rysunek" title="Cały rysunek">⤢</button>
     <div id="quickBar" class="quick-bar hidden"><span>⚡ Szybki tryb. Przytrzymaj miejsce następnej usterki.</span><button class="btn primary" id="quickEnd1" type="button">Zakończ</button></div>
+    <div id="modPickBar" class="quick-bar hidden"><span>📍 Dotknij stołu na rysunku.</span><button class="btn primary" id="modPickEnd" type="button">Anuluj</button></div>
     <div id="holdHint" class="hold-hint">Przytrzymaj palec w miejscu usterki</div>
   </div>
   <nav class="bottombar">
@@ -339,9 +340,13 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <label class="lbl" for="modTable">Stół</label>
       <input id="modTable" type="text" list="modDl" autocomplete="off" autocapitalize="characters" placeholder="Numer stołu, np. 57" enterkeyhint="done">
       <datalist id="modDl"></datalist>
+      <p class="small-note"><button class="btn ghost" id="modPickBtn" type="button">📍 Wskaż stół na rysunku</button></p>
       <div id="modTableInfo" class="hidden">
         <p class="small-note" id="modCount"></p>
         <div id="modBarBox" class="mod-bar hidden"><i id="modBar"></i></div>
+        <p class="small-note"><b>Ocena ręczna stołu</b> (bez skanowania)</p>
+        <div class="mod-btns"><button class="btn ghost mod-pl ok" id="modPlaceOk" type="button">✓ Zgodne z planem</button><button class="btn ghost mod-pl nok" id="modPlaceNok" type="button">✗ Niezgodne z planem</button></div>
+        <p class="small-note hidden" id="modPlaceNote"></p>
         <label class="lbl" for="modExpect">Ile modułów ma ten stół (opcjonalnie)</label>
         <input id="modExpect" type="number" inputmode="numeric" min="0" max="999" placeholder="np. 27">
       </div>
@@ -352,6 +357,8 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
           <button class="btn primary" id="modAddBtn" type="button">Dodaj</button>
         </div>
         <p class="small-note"><button class="btn ghost" id="modKbd" type="button">⌨️ Wpisz ręcznie</button></p>
+        <p class="small-note">Ocena ręczna numeru z pola, bez skanowania:</p>
+        <div class="mod-btns"><button class="btn ghost mod-pl ok" id="modItemOk" type="button">✓ Zgodne z planem</button><button class="btn ghost mod-pl nok" id="modItemNok" type="button">✗ Niezgodne z planem</button></div>
         <div id="modMsg" class="mod-msg hidden"></div>
         <div id="modMsgBtns" class="mod-btns"></div>
         <div id="modList"></div>
@@ -360,7 +367,111 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
         <p class="small-note"><b id="modTotal"></b>. Dotknij stołu, żeby do niego wrócić.</p>
         <div id="modTables" class="mod-tables"></div>
       </div>
+      <div class="mod-plan">
+        <p class="small-note"><b>Lista numerów (opcjonalnie)</b><br><span id="modPlanInfo"></span></p>
+        <p class="small-note">Lista planowana, jak przygotować plik: jeden wiersz = jeden moduł. Kolumny: numer seryjny i stół (obowiązkowe, żeby aplikacja sprawdzała miejsce), rząd i kolumna modułu (opcjonalne). Nagłówki mogą brzmieć dowolnie, aplikacja je rozpozna, a Ty je potwierdzisz.</p>
+        <div class="mod-btns"><button class="btn ghost" id="modPlanLoad" type="button">📥 Wczytaj listę planowaną (od inwestora)</button><button class="btn ghost" id="modTplBtn" type="button">📄 Pobierz wzór Excela</button><button class="btn ghost hidden" id="modPlanDel" type="button">Usuń listę</button></div>
+        <p class="small-note"><b>Skany ze skanera zapisane w pliku</b><br>Jeśli skaner zapisuje numery do Excela albo CSV, wczytaj ten plik jako skany. Numery liczą się wtedy jak zeskanowane w aplikacji i wchodzą do porównania z listą planowaną.</p>
+        <div class="mod-btns"><button class="btn ghost" id="modScansLoad" type="button">📥 Wczytaj skany z pliku (ze skanera)</button></div>
+        <input type="file" id="modScansInput" accept=".xlsx,.csv,.txt,.tsv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+        <input type="file" id="modPlanInput" accept=".xlsx,.csv,.txt,.tsv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+      </div>
+      <div class="mod-btns"><button class="btn ghost" id="modCmpBtn" type="button">🔎 Porównanie listy ze skanami</button></div>
+      <details class="mod-help"><summary>Jak podłączyć skaner</summary>
+        <p class="small-note"><b>Skaner Bluetooth (np. Zebra DS2278, CS60)</b></p>
+        <ol class="small-note">
+          <li>Przełącz skaner w tryb klawiatury Bluetooth (HID). W Zebrze robi się to, skanując odpowiedni kod z instrukcji skanera („HID Bluetooth Classic” w DS2278).</li>
+          <li>W telefonie: Ustawienia, Bluetooth, wybierz skaner z listy.</li>
+          <li>W skanerze ustaw Enter po każdym kodzie (w instrukcji Zebry: rozdział „User Preferences”, opcja „Enter Key”; nazwy zależą od modelu).</li>
+          <li>W aplikacji wybierz stół i dotknij pola „Skanuj moduł”: zeskanowany numer wpisze się sam.</li>
+        </ol>
+        <p class="small-note"><b>Urządzenie Zebra z Androidem (np. seria TC, MC)</b></p>
+        <ol class="small-note">
+          <li>Otwórz aplikację DataWedge i profil przypisany do przeglądarki, w której otwierasz Usterki (zwykle Chrome). Bez takiego profilu utwórz nowy.</li>
+          <li>Włącz „Barcode input” i „Keystroke output”.</li>
+          <li>W „Basic data formatting” włącz „Append ENTER key” (nazwy mogą się różnić między wersjami DataWedge).</li>
+          <li>Wróć do Usterek, dotknij pola „Skanuj moduł” i naciśnij spust skanera.</li>
+        </ol>
+        <p class="small-note">Aplikacja przyjmuje Enter albo Tab po kodzie. Te kroki opisuje dokumentacja Zebry; nie sprawdzono ich na prawdziwym sprzęcie.</p>
+      </details>
       <p class="small-note">Skaner (np. Zebra) ustaw jako „klawiaturę” z Enterem po kodzie. Aplikacja wyłapie powtórzony numer. Bez listy numerów od inwestora nie sprawdzi jednak, czy moduł stoi na właściwym stole.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: IMPORT LISTY NUMERÓW MODUŁÓW ============ -->
+<div id="modImpSheet" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head">
+      <h3 id="impTitle">Lista numerów modułów</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="small-note"><span>Plik:</span> <b id="impFile"></b></p>
+      <div id="impSheetBox" class="hidden"><label class="lbl" for="impSheetSel">Arkusz</label><select id="impSheetSel"></select></div>
+      <label class="lbl" for="impHead">Nagłówki kolumn są w wierszu nr</label>
+      <input id="impHead" type="number" inputmode="numeric" min="1" max="50" value="1">
+      <label class="lbl" for="impSerial">Kolumna z numerem seryjnym modułu</label><select id="impSerial"></select>
+      <div id="impScanBox" class="hidden">
+        <label class="lbl" for="impAssign">Do jakiego stołu przypisać numery?</label>
+        <select id="impAssign"><option value="col">Stół jest w kolumnie pliku</option><option value="one">Wszystkie do jednego stołu</option><option value="sep">Podziel według wierszy „Stół 57” w pliku</option></select>
+        <div id="impOneBox" class="hidden"><label class="lbl" for="impOneTable">Numer stołu</label><input id="impOneTable" type="text" autocomplete="off" placeholder="np. 57"></div>
+        <p class="small-note hidden" id="impSepNote">W tej opcji wiersz z samym napisem „Stół 57” (w kolumnie z numerami) oznacza, że następne numery należą do stołu 57, aż do kolejnego takiego wiersza.</p>
+        <label class="lbl" for="impDate">Kolumna z datą skanu (opcjonalnie)</label><select id="impDate"></select>
+      </div>
+      <div id="impTableBox"><label class="lbl" for="impTable">Kolumna ze stołem (opcjonalnie)</label><select id="impTable"></select></div>
+      <div id="impPlanBox"><label class="lbl" for="impRow">Kolumna z rzędem modułów na stole (opcjonalnie)</label><select id="impRow"></select>
+      <label class="lbl" for="impCol">Kolumna z numerem kolumny (opcjonalnie)</label><select id="impCol"></select></div>
+      <p class="small-note"><b id="impStat"></b></p>
+      <p class="small-note" id="impWarn"></p>
+      <div id="impPrev"></div>
+      <p class="small-note">Po wczytaniu każdy skan jest sprawdzany z listą. Numer spoza listy albo moduł z innego stołu niż planowany dostaje ostrzeżenie, ale nic nie jest blokowane. Lista zostaje tylko w tym projekcie, na tym urządzeniu.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn ghost" id="impCancel" type="button">Anuluj</button>
+      <button class="btn primary big" id="impSave" type="button">Wczytaj listę</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: PORÓWNANIE LISTY ZE SKANAMI ============ -->
+<div id="modCmpSheet" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head">
+      <h3>Porównanie listy ze skanami</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="lbl" for="cmpTable">Stół</label>
+      <select id="cmpTable"></select>
+      <div id="cmpChips" class="mod-tables" style="margin:10px 0"></div>
+      <p class="small-note hidden" id="cmpPlace"></p>
+      <p class="small-note hidden" id="cmpEmpty">Brak pozycji w tym widoku.</p>
+      <div id="cmpList"></div>
+      <button class="btn ghost hidden" id="cmpMore" type="button"></button>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary big" id="cmpExport" type="button">📊 Eksport do Excela</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: NIEZGODNE Z PLANEM (ręczna ocena) ============ -->
+<div id="modNokSheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3 id="nokTitle">Niezgodne z planem</h3>
+      <button class="icon-btn" data-close aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="lbl" for="nokText">Komentarz (co jest nie tak?)</label>
+      <textarea id="nokText" rows="4" placeholder="np. stoi o jeden stół dalej niż w projekcie"></textarea>
+    </div>
+    <div class="sheet-foot col">
+      <button class="btn primary big" id="nokSave" type="button">Zapisz ocenę</button>
+      <button class="btn big" id="nokDefect" type="button">Zapisz i zrób z tego usterkę</button>
+      <button class="btn ghost hidden" id="nokClear" type="button">Zdejmij ocenę</button>
+      <button class="btn ghost" id="nokCancel" type="button">Anuluj</button>
     </div>
   </div>
 </div>
