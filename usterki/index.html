@@ -197,6 +197,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       </details>
 
       <div class="meta" id="dfMeta"></div>
+      <div class="meta gps-line hidden" id="dfGps"></div>
     </div>
     <div class="sheet-foot">
       <button class="btn danger ghost hidden" id="dfDelete">Usuń</button>
@@ -809,6 +810,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <label class="check"><input type="checkbox" id="asSafe"> <span class="ct">Tryb oszczędny <small>(mniej pamięci: rysunek mniej ostry przy zbliżeniu; włącz, jeśli aplikacja się zawiesza)</small></span></label>
       <label class="check"><input type="checkbox" id="asBkRemind" checked> <span class="ct">Przypominaj o kopii projektu <small>(co 7 dni albo po 20 nowych usterkach; nie dotyczy projektów firmowych)</small></span></label>
       <label class="check quick-opt"><input type="checkbox" id="asQuick"> <span class="ct">⚡ Szybki tryb „kolejna usterka” <small>(po „Akceptuj” od razu aparat do następnej usterki; na rysunku najpierw wskazujesz miejsce. Wyjdziesz przez „Zakończ” albo „Anuluj” w aparacie. Domyślnie wyłączony)</small></span></label>
+      <label class="check"><input type="checkbox" id="asGps"> <span class="ct">Położenie GPS przy usterce <small>(przy nowej usterce zapisze się pozycja telefonu z dokładnością i odnośnik do mapy; telefon zapyta o zgodę dopiero po włączeniu. Bez sygnału usterka zapisze się normalnie. Domyślnie wyłączone)</small></span></label>
       </div></details>
       <details class="bar" id="asBarHelp"><summary><span class="bar-t">Licencja i pomoc</span><small class="bar-s" id="asBarHelpS"></small></summary><div class="bar-body">
       <button class="btn" id="asHelp" type="button" style="width:100%;margin-top:8px">📖 Krótka instrukcja</button>

@@ -856,3 +856,4 @@ body.has-ctl .bottombar button.only-ctl{display:flex}
 .reg-btns{display:flex;gap:8px;flex-wrap:wrap}
 .reg-priv{display:flex;gap:6px;align-items:center}
 .reg-priv svg{width:16px;height:16px;flex:none}
+.gps-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.gps-line.hidden{display:none}.gps-line .ico{flex:none}.gps-line a{color:inherit;text-decoration:underline}
