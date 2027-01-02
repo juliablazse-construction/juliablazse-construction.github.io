@@ -101,6 +101,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     <button id="btnSite"><span class="bi">📷</span>Zdjęcie ogólne <b id="siteCount" class="hidden">0</b></button>
     <button id="btnProg" class="only-visit" type="button"><span class="bi">📈</span>Postęp <b id="progCount" class="hidden">0</b></button>
     <button id="btnMod" class="only-pvmod" type="button"><span class="bi">🔳</span>Moduły</button>
+    <button id="btnSru" class="only-pvmod" type="button"><span class="bi">🔩</span>Śruby</button>
     <button id="btnSyncProj" class="hidden" type="button"><span class="bi">🔄</span><span id="syncProjLbl">Wyślij</span></button>
     <button id="btnReport" class="primary"><span class="bi">⎙</span>Raport</button>
   </nav>
@@ -326,6 +327,18 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <button class="btn ghost" id="rpExcel">📊 Tabela Excel (.xlsx)</button>
       <button class="btn ghost" id="rpZip">Paczka ZIP: raport + zdjęcia + tabela CSV</button>
     </div>
+  </div>
+</div>
+
+<!-- ============ ARKUSZ: KONTROLA ŚRUB (PV) ============ -->
+<div id="sruSheet" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head">
+      <button class="icon-btn hidden" id="sruBack" aria-label="Wstecz">←</button>
+      <h3 id="sruTitle">Kontrola śrub</h3>
+      <button class="icon-btn" id="sruClose" aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body" id="sruBody"></div>
   </div>
 </div>
 

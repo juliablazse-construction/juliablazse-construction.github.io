@@ -760,3 +760,16 @@ body.kind-pvmod .bottombar button.only-pvmod{display:flex}
 .mod-ck.nok.on{background:#c62828;color:#fff;border-color:transparent}
 #modNokSheet textarea{width:100%}
 .mod-help{margin:12px 0}.mod-help summary{font-weight:700;cursor:pointer;padding:8px 0}.mod-help ol{padding-left:22px;margin:4px 0}
+
+/* Kontrola śrub (v1.106.0) */
+.sru-card{display:block;width:100%;text-align:left;background:var(--card,#fff);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;color:inherit;font:inherit}
+.sru-card>*{display:block;margin:3px 0}.sru-card.static{cursor:default}
+.sru-big{font-size:30px;font-weight:800;text-align:center}.sru-sub{font-size:13px;color:var(--muted)}.sru-sub.warn,.small-note.warn{color:#7a4b00}
+.sru-row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0}
+.sru-row>.btn{flex:1}.sru-kv{display:flex!important;justify-content:space-between;font-size:14px}.sru-kv .okc{color:var(--ok)}
+.sru-trow{display:flex;width:100%;justify-content:space-between;align-items:center;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left}
+.sru-line{display:flex;gap:8px;align-items:flex-end;margin:6px 0}.sru-line input,.sru-line select{min-width:0;flex:1}.sru-line .lbl.grow{flex:1;margin:0}
+.sru-group{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.sru-calc{line-height:1.6}.sru-confirm{background:var(--soft,#f4f1e9);border-radius:12px;padding:12px;margin:10px 0}
+#sruSheet h4{margin:16px 0 4px}#sruSheet .btn.big{width:100%;margin-top:10px}
+.btn.danger-outline{width:100%;margin-top:10px;color:var(--danger);border-color:#f2c4c4;background:var(--card,#fff)}
