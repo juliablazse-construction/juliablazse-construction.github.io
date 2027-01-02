@@ -1,4 +1,4 @@
-const CACHE = 'usterki-v221';
+const CACHE = 'usterki-v223';
 const ZX_CACHE = 'usterki-czytnik-1'; // czytnik kodów (vendor/zxing*): osobna pamięć, NIE czyszczona przy zwykłej aktualizacji aplikacji; zmień numer tylko przy zmianie samego czytnika
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'i18n.js', 'lang-en.js', 'lang-uk.js', 'guard.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'icons/icon-64.png', 'icons/icon-maskable-512.png',
