@@ -842,3 +842,17 @@ body.has-ctl .bottombar button.only-ctl{display:flex}
 .card-badge{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:2px 8px}
 .card-seg button{display:flex;align-items:center;justify-content:center}.card-seg .ei{width:24px;height:24px}
 .card-x .ei{width:20px;height:20px}
+/* Rejestry i odbiory (v1.115.0) */
+.reg-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line,#d8dee6);border-radius:12px;padding:8px 10px;margin:6px 0;background:#fff}
+.reg-row input[type=checkbox]{width:24px;height:24px;flex:none}
+.reg-row.late{border-color:#c62828}
+.reg-main{flex:1;min-width:0;text-align:left;background:none;border:0;font:inherit;padding:4px 0;display:flex;flex-direction:column;gap:2px}
+.reg-main small{color:#6b7684;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reg-st{font-size:12px;font-weight:700;color:#6b7684;flex:none}
+.reg-st.ok{color:#1f7a5a}.reg-st.late{color:#c62828}
+.reg-files{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.reg-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,#d8dee6);border-radius:999px;padding:4px 4px 4px 10px;font-size:13px}
+.reg-chip button{border:0;background:none;padding:4px;display:inline-flex}
+.reg-btns{display:flex;gap:8px;flex-wrap:wrap}
+.reg-priv{display:flex;gap:6px;align-items:center}
+.reg-priv svg{width:16px;height:16px;flex:none}

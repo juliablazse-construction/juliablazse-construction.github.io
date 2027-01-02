@@ -357,6 +357,20 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
   </div>
 </div>
 
+<!-- ============ ARKUSZ: REJESTR (odbiory i protokoły, szelki…) ============ -->
+<div id="regSheet" class="sheet">
+  <div class="sheet-card tall">
+    <div class="sheet-head">
+      <button class="icon-btn hidden" id="regBack" aria-label="Wstecz">‹</button>
+      <h3 id="regTitle">Rejestr</h3>
+      <button class="icon-btn" id="regClose" aria-label="Zamknij">✕</button>
+    </div>
+    <div class="sheet-body" id="regBody"></div>
+    <input type="file" id="regCamInput" accept="image/*" capture="environment" hidden>
+    <input type="file" id="regFileInput" accept="image/*,application/pdf" multiple hidden>
+  </div>
+</div>
+
 <!-- ============ ARKUSZ: KONTROLE ============ -->
 <div id="ctlSheet" class="sheet">
   <div class="sheet-card tall">
