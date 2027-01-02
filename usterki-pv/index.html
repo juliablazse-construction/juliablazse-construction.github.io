@@ -91,6 +91,9 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
     <div id="pageNav" class="page-nav hidden">
       <button id="btnPrevPage">‹</button><span id="pageLabel">1/1</span><button id="btnNextPage">›</button>
     </div>
+    <button id="hereBtn" class="fit-btn here-btn hidden" type="button" aria-label="Jesteś tu" title="Jesteś tu"></button>
+    <div id="hereCross" class="here-cross hidden" aria-hidden="true"></div>
+    <div id="hereBar" class="quick-bar here-bar hidden"></div>
     <button id="btnFit" class="fit-btn" type="button" aria-label="Cały rysunek" title="Cały rysunek">⤢</button>
     <div id="quickBar" class="quick-bar hidden"><span>⚡ Szybki tryb. Przytrzymaj miejsce następnej usterki.</span><button class="btn primary" id="quickEnd1" type="button">Zakończ</button></div>
     <div id="modLayBar" class="quick-bar hidden"><span id="modLayTxt"></span><button class="btn ghost" id="modLayNo" type="button">Anuluj</button><button class="btn primary" id="modLayOk" type="button">Zatwierdź</button></div>
@@ -811,6 +814,7 @@ try { var l = localStorage.getItem('usterki-lang'); if (l && l !== 'pl') { docum
       <label class="check"><input type="checkbox" id="asBkRemind" checked> <span class="ct">Przypominaj o kopii projektu <small>(co 7 dni albo po 20 nowych usterkach; nie dotyczy projektów firmowych)</small></span></label>
       <label class="check quick-opt"><input type="checkbox" id="asQuick"> <span class="ct">⚡ Szybki tryb „kolejna usterka” <small>(po „Akceptuj” od razu aparat do następnej usterki; na rysunku najpierw wskazujesz miejsce. Wyjdziesz przez „Zakończ” albo „Anuluj” w aparacie. Domyślnie wyłączony)</small></span></label>
       <label class="check"><input type="checkbox" id="asGps"> <span class="ct">Położenie GPS przy usterce <small>(przy nowej usterce zapisze się pozycja telefonu z dokładnością i odnośnik do mapy; telefon zapyta o zgodę dopiero po włączeniu. Bez sygnału usterka zapisze się normalnie. Domyślnie wyłączone)</small></span></label>
+      <label class="check"><input type="checkbox" id="asHere"> <span class="ct">Kropka „jesteś tu” na rysunku <small>(na rysunku pojawia się przycisk celownika; za pierwszym razem dopasujesz rysunek do GPS, stając w dwóch miejscach. Kropka tylko podpowiada okolicę. Domyślnie wyłączone)</small></span></label>
       </div></details>
       <details class="bar" id="asBarHelp"><summary><span class="bar-t">Licencja i pomoc</span><small class="bar-s" id="asBarHelpS"></small></summary><div class="bar-body">
       <button class="btn" id="asHelp" type="button" style="width:100%;margin-top:8px">📖 Krótka instrukcja</button>

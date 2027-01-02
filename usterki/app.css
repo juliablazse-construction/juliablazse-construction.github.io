@@ -857,3 +857,10 @@ body.has-ctl .bottombar button.only-ctl{display:flex}
 .reg-priv{display:flex;gap:6px;align-items:center}
 .reg-priv svg{width:16px;height:16px;flex:none}
 .gps-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.gps-line.hidden{display:none}.gps-line .ico{flex:none}.gps-line a{color:inherit;text-decoration:underline}
+.here-btn{bottom:64px}.here-btn.hidden{display:none}.here-btn .ico{width:24px;height:24px}.here-btn.on{background:#1a73e8;color:#fff}
+.here-dot{position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 1px 5px rgba(0,0,0,.5);pointer-events:none;z-index:2}
+.here-ring{position:absolute;left:0;top:0;border-radius:50%;background:rgba(26,115,232,.16);border:1px solid rgba(26,115,232,.55);pointer-events:none}
+.here-cross{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;z-index:3;background:
+ linear-gradient(#e53935,#e53935) center/2px 100% no-repeat,linear-gradient(#e53935,#e53935) center/100% 2px no-repeat;border:2px solid #e53935;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.here-cross.hidden,.here-bar.hidden{display:none}
+.here-bar{flex-wrap:wrap;top:auto;bottom:12px;right:62px;font-size:14px}.here-bar span{flex:1 1 100%}.here-bar small{font-weight:400;opacity:.85}.here-bar .btn{padding:8px 12px}
